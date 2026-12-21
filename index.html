@@ -444,7 +444,7 @@ return channels
 }
 const mixKey='wio.mix.v1',sounds=new Map()
 let mix={volume:58,muted:g.sound===false},bus,lastNote=0,lastHit=0
-try{let v=JSON.parse(localStorage.getItem(mixKey));if(v&&Number.isFinite(v.volume))mix={volume:clamp6(v.volume),muted:!!v.muted}}catch{}
+try{let v=JSON.parse(localStorage.getItem(mixKey));if(v&&Number.isFinite(v.volume))mix={volume:Math.min(100,Math.max(0,v.volume)),muted:!!v.muted}}catch{}
 function armSound(){
  if(typeof window==='undefined'||document.hidden||mix.muted||!mix.volume)return
  try{
