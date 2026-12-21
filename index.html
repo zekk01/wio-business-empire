@@ -116,9 +116,10 @@ if(rank()>old){r.unlock=perks[rank()-1];g.prizes=(g.prizes||0)+250*rank()}
 evolve6(g,r);if(g.day%30===0&&g.world.items.includes(8))g.world.personal+=250;r.end=g.cash;g.earned+=r.profit;g.history.unshift(r);g.history.length=Math.min(90,g.history.length);g.day++;return r
 }
 </script><script>
-const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('en-US'),money=n=>'AED '+fmt(n),key='wio.uae.demo.1'
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('en-US'),money=n=>'AED '+fmt(n),key=typeof location!=='undefined'&&location.search==='?demo=1'?'wio.v6.practice':'wio.uae.demo.1'
 let g=fresh(),page=0,i=0,timer,offline=false
 try{g=JSON.parse(localStorage.getItem(key))||g}catch{}
+if(key==='wio.v6.practice'&&!g.started){g.started=true;g.day=7;g.cash=35000;g.shops=[shop(0,0)];g.name='Demo Empire';g.decision={day:7,name:'Demo',fee:0,pct:0}}
 function save(){try{localStorage.setItem(key,JSON.stringify(g))}catch{offline=true}}
 function msg(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2600)}
 const btn=(label,action,cls='',disabled=false)=>`<button class="${cls}" onclick="${action}" ${disabled?'disabled':''}>${label}</button>`,line=(a,b)=>`<div class="row line"><span>${a}</span><b>${b}</b></div>`,card=x=>'<div class=card>'+x+'</div>',stats=(...pairs)=>'<div class=stats>'+pairs.map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('')+'</div>',profit=n=>`<span class="${n<0?'neg':'green'}">${n>0?'+':''}${fmt(n)}</span>`
@@ -552,11 +553,11 @@ function action6(label,k,j=0,cls='wide'){return btn(label,"phone('"+k+"',"+j+")"
 function devices(){
 let w=g.world,s=g.shops[branch6],a=apps6.find(v=>v[0]===screen6)
 let head='<div class=row>'+btn('‹ Apps','phone()')+'<h3>'+(a?.[1]||'')+'</h3><small>Day '+g.day+'</small></div>'
-if(!a)return '<div class=phone6><div class=row><b>'+g.name+'</b><small>Day '+g.day+'</small></div><h1>'+money(g.cash)+'</h1><p>Business balance</p><div class=apps6>'+apps6.map(([k,n,ic],j)=>action6('<b style="background:'+colors6[j%6]+'">'+ic+'</b>'+n+(k==='messages'&&w.unread?' •':''),k,0,'app6')).join('')+'</div></div>'+billBrief()+missions6(true)
+if(!a)return '<div class=phone6><div class=row><b>'+g.name+'</b><small>Day '+g.day+'</small></div><h1>'+money(g.cash)+'</h1><p>Business balance</p><div class=apps6>'+apps6.map(([k,n,ic],j)=>action6('<b style="background:'+colors6[j%6]+'">'+ic+'</b>'+n+(k==='messages'&&w.unread?' •':''),k,0,'app6')).join('')+'</div></div>'+billBrief()+missions6(true).html
 let select=['team','brand','supply'].includes(screen6)
 if(select&&!s)return head+card('Open your first business to get started.'+btn('Find premises','go(1)','wide primary'))
 if(select)head+='<div class=select6>'+g.shops.map((x,j)=>action6(title6(x)+' · '+areas[x.a][0],screen6,j,j===branch6?'primary':'')).join('')+'</div>'
-return head+({bank:()=>billBrief()+action6('Wio Personal →','personal')+bank()+finance(),messages:()=>w.mail.map(v=>card('<small>Day '+v.d+'</small><h3>'+v.text+'</h3>'+action6('View details →',v.app==='messages'?'news':v.app))).join('')||card('Messages from staff, suppliers and rivals appear here.'),news:()=>w.news.map(v=>card('<small>Dubai Daily · Day '+v.d+'</small><h3>'+v.text+'</h3>')).join('')||card('Trade your first day to generate headlines.'),team:()=>careers(s),brand:()=>studio(s),property:()=>market(),supply:()=>supplies(s),reviews:review6,rivals:ranking,dues:calendar6,personal:personal6,mission:()=>missions6(false)})[screen6]()
+return head+({bank:()=>billBrief()+action6('Wio Personal →','personal')+bank()+finance(),messages:()=>w.mail.map(v=>card('<small>Day '+v.d+'</small><h3>'+v.text+'</h3>'+action6('View details →',v.app==='messages'?'news':v.app))).join('')||card('Messages from staff, suppliers and rivals appear here.'),news:()=>w.news.map(v=>card('<small>Dubai Daily · Day '+v.d+'</small><h3>'+v.text+'</h3>')).join('')||card('Trade your first day to generate headlines.'),team:()=>careers(s),brand:()=>studio(s),property:()=>market(),supply:()=>supplies(s),reviews:review6,rivals:ranking,dues:calendar6,personal:personal6,mission:()=>missions6(false).html})[screen6]()
 }
 function billBrief(){
 let a=forecast6(g);if(!a.length)return ''
