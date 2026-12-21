@@ -23,50 +23,117 @@ button{transition:transform .16s,filter .2s}
 .car{animation:drive 9s linear infinite}.cloud{animation:drift 6s ease-in-out infinite alternate}.lights{animation:blink 2s ease-in-out infinite alternate}.steam{animation:steam 2s ease-out infinite}
 }
 </style>
-<main></main><footer></footer><dialog></dialog><div id=toast role=status></div>
+<style>
+header .daytag{background:#211441;color:white;box-shadow:0 3px 10px #39107820;border-radius:15px;min-height:40px;padding:9px 12px;font-variant-numeric:tabular-nums}
+footer .primary{font-size:16px;min-height:50px;letter-spacing:.1px}
+#receipt{padding:0;width:min(94vw,425px);max-height:94dvh;background:#fbfaff;box-shadow:0 24px 70px #13043566;overscroll-behavior:contain}
+#receipt::backdrop{background:#150931aa;backdrop-filter:blur(7px)}
+#receipt .strip{background:radial-gradient(ellipse at right bottom,#7a42ff,#31106d 80%);color:white;padding:18px 20px 16px;position:relative;overflow:hidden}
+.strip svg{position:absolute;right:-8px;bottom:-2px;width:43%;opacity:.58}
+.strip div,.strip strong{position:relative}.strip strong{display:block;font-size:clamp(26px,8vw,36px);letter-spacing:-1.2px;line-height:1.25}
+.strip .kicker{color:#dfd1ff}.strip button{background:#ffffff20;color:white;font-size:12px;min-height:36px;padding:8px 10px}
+#receipt section{padding:12px 18px 6px}#receipt .row{font-variant-numeric:tabular-nums}
+.entry{padding:7px 0;font-size:14px;gap:10px;display:flex;align-items:center;justify-content:space-between}
+.entry b{white-space:nowrap}.entry span{overflow-wrap:anywhere}
+.entry:before{content:'';width:7px;height:7px;border-radius:100%;background:#f57977;flex-shrink:0}
+.entry.in:before{background:#11bc88}.entry span{flex:1}
+#entries{border-bottom:1px dashed #c9c1dd;padding:6px 0}
+#cashline{padding:9px 0;font-size:13px}
+#receipt .next{padding:10px 13px;background:#ede6ff;border-radius:13px;font-size:13px;line-height:1.4;color:#422774}
+#receipt .dock{position:sticky;bottom:0;padding:5px 18px 10px;background:#fbfaff}
+#receipt .dock button{min-height:48px}
+#receipt .meter{height:5px;background:#ffffff31;border-radius:6px;margin-top:12px;overflow:hidden}
+#barfill{background:#a4ffca;height:100%;transform-origin:left;transform:scaleX(0)}
+#receipt [hidden]{display:none}body:has(dialog[open]){overflow:hidden}
+.week{display:flex;gap:4px;margin:0 0 12px}.week span{flex:1;text-align:center;font-size:10px;letter-spacing:.3px;font-weight:750;color:#776d8c;padding:7px 0;border-radius:10px;background:#fff}.week b{display:block;font-size:13px;margin-top:3px}
+.week .now{background:#6424ef;color:white}.week .done{background:#dff8eb;color:#166348}
+@keyframes arrive{from{opacity:0;transform:translateX(18px)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.97)}}
+@keyframes bounce{50%{transform:translateY(-3px) scale(1.09)}}
+@media(prefers-reduced-motion:no-preference){
+#receipt[open]{animation:rise .28s ease-out}.entry:not([hidden]),#cashline:not([hidden]),.next:not([hidden]){animation:arrive .22s ease-out}
+nav .on svg{animation:bounce .34s ease-out}.week .now{animation:bounce .42s ease-out}
+button:not(:disabled):active{transform:scale(.95)}
+}
+@media(max-height:740px){#receipt .strip{padding:10px 16px}.entry{padding:4px 0}#receipt section{padding-top:6px}}
+</style>
+<main></main><footer></footer><dialog></dialog><dialog id="receipt" aria-label="Daily revenue and costs"></dialog><div id=toast role=status></div>
 <script>
 const types=[['Karak Corner',15000,8,3,190,85,'#fa9349','KARAK'],['Gulf Car Wash',25000,48,12,41,16,'#43bada','WASH'],['Palm Market',35000,32,18,137,52,'#29bc95','MARKET'],['Dune Burger',45000,39,15,99,39,'#ed6267','BURGER']]
 const areas=[['Deira',160,1],['JVC',220,1.12],['Business Bay',390,1.34],['Dubai Marina',480,1.45]]
 const events=[['Tourist rush',1.35],['Nearby rival opens',.72],['Rain slows arrivals',.65],['Viral review',1.6],['Weekend crowds',1.24],['Roadworks',.74],['Festival traffic',1.42],['Summer lull',.81],['Office outing',1.2],['Local market day',1.29],['Competitor discount',.83],['Metro delays',.88],['School holiday',1.12],['Street fair',1.5],['Hotel referral',1.18],['Heatwave',.77],['Concert crowd',1.26],['New parking',1.16],['Sports final',1.25],['Quiet morning',.92]]
 const fresh=()=>({name:'My Empire',cash:50000,save:0,day:1,shops:[],history:[],bills:[],earned:0,goal:0})
-const shop=(t,a)=>({t,a,price:types[t][2],staff:2,stock:types[t][4]*3,ads:0,auto:false,up:[false,false,false],rep:85,last:0,lost:0})
+const shop=(t,a)=>({t,a,price:types[t][2],staff:2,stock:types[t][4]*3,ads:0,up:[false,false,false],rep:85,last:0,lost:0})
 const rent=s=>areas[s.a][1],cap=s=>Math.floor(types[s.t][5]*s.staff*(s.up[0]?1.4:1)),cost=s=>types[s.t][3],fixed=s=>rent(s)+s.staff*105+s.ads
 function tick(g,random=Math.random){
-let e=g.guide?[['Opening rush',1.4],['Festival',1.6],['Price war',.72]][g.day-1]:random()<.23?events[Math.floor(random()*events.length)]:null,r={units:0,missed:0,fees:0,delivered:0,repayment:0,day:g.day,factor:e?.[1],event:e?.[0],sales:0,goods:0,ops:0,paid:0,orders:0,start:g.cash}
+let e=g.guide?[['Opening rush',1.4],['Festival',1.6],['Price war',.72]][g.day-1]:random()<.23?events[Math.floor(random()*events.length)]:null,r={branches:[],wages:0,rent:0,ads:0,units:0,missed:0,fees:0,delivered:0,repayment:0,day:g.day,factor:e?.[1],event:e?.[0],sales:0,goods:0,ops:0,paid:0,orders:0,start:g.cash}
 g.bills=g.bills.filter(b=>{if(b.due>g.day)return true;g.cash+=b.amount;r.paid+=b.amount;return false})
 for(const s of g.shops){
 let [, ,base,c,d]=types[s.t],demand=Math.round((g.day%7===6||g.day%7===0?1.2:1)*d*areas[s.a][2]*(.84+.32*random())*(e?.[1]||1)*(s.rep/100+.1)*(1+s.ads/650)*(s.up[1]?1.24:1)*Math.exp(1.8*(1-s.price/base)))
-if(s.auto){let n=Math.max(0,Math.min(2*d-s.stock,Math.floor((g.cash-fixed(s))/c)));s.stock+=n;g.cash-=n*c;r.orders+=n*c}
+
 let extra=s.delivery?Math.floor(demand*.3):0,n=Math.min(demand+extra,s.stock,cap(s)),delivered=Math.max(0,n-demand),fee=delivered*Math.ceil(s.price*.18)
 s.stock-=n;s.lost=demand+extra-n;r.units+=n;r.missed+=s.lost;r.delivered+=delivered;r.fees+=fee;r.ops+=fee;g.cash-=fee;s.rep=Math.max(55,Math.min(100,s.rep+(n<.75*demand?-3:2)))
+r.branches.push({name:types[s.t][0]+' · '+areas[s.a][0],sales:n*s.price});r.wages+=s.staff*105;r.rent+=rent(s);r.ads+=s.ads
 s.last=-fee+n*(s.price-c)-fixed(s);r.sales+=n*s.price;r.goods+=n*c;r.ops+=fixed(s);g.cash+=n*s.price-fixed(s)
 }
 if(g.debt){g.debt-=350;g.cash-=350;r.repayment=350}r.profit=r.sales-r.goods-r.ops-(r.repayment?16:0);r.end=g.cash;g.earned+=r.profit;g.history.unshift(r);g.history.length=Math.min(90,g.history.length);g.day++;return r
 }
 </script><script>
 const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('en-US'),money=n=>'AED '+fmt(n),key='wio.uae.demo.1'
-let g=fresh(),page=0,i=0,timer,auto,offline=false
+let g=fresh(),page=0,i=0,timer,offline=false
 try{g=JSON.parse(localStorage.getItem(key))||g}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(g))}catch{offline=true}}
 function msg(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2600)}
 const btn=(label,action,cls='',disabled=false)=>`<button class="${cls}" onclick="${action}" ${disabled?'disabled':''}>${label}</button>`,line=(a,b)=>`<div class="row line"><span>${a}</span><b>${b}</b></div>`,card=x=>'<div class=card>'+x+'</div>',stats=(...pairs)=>'<div class=stats>'+pairs.map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('')+'</div>',profit=n=>`<span class="${n<0?'neg':'green'}">${n>0?'+':''}${fmt(n)}</span>`
 function modal(s){stop();$('dialog').innerHTML=s+btn('Close','closeBox()','wide');$('dialog').showModal();$('dialog').scrollTop=0}
 function closeBox(){$('dialog').close()}
-function go(p,j=0){stop();closeBox();page=p;i=j;render();scrollTo(0,0)}
-function stop(){clearInterval(auto);auto=null;if($('footer').innerHTML)foot()}
+function go(p,j=0){stop();closeBox();page=p;i=j;render();enter();scrollTo(0,0)}
+function stop(){}
 const skyline=`<svg viewBox="0 0 210 160" preserveAspectRatio="xMaxYMax slice"><circle cx="154" cy="69" r="41" fill="#ffce89"/><path fill="#b593ff" d="M0 160V119H30V95H49V113H61V80L75 71V115H94V100H165V84H184V56L197 69V100H210V160"/><path fill="#5421bf" d="M0 160V145H42V123H58V133H80V93L96 83V129H108V110H115V87H120V68H124V48H128L131 6L134 55H138V75H143V92H148V123H159V101H171V142H184V111H210V160"/><path stroke="#e7ceff" stroke-width="2" stroke-dasharray="3 5" d="M88 95v44m38-66v70m8-73v71m31-31v30m29-20v24"/><path fill="#381291" d="M0 160Q93 137 210 150V160"/></svg>`
 const tabs=['Empire','Expand','Bank','Reports','Goals'],icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M4 4H20V20H4ZM12 8V16M8 12H16','M2 9L12 3L22 9ZM5 12V18M12 12V18M19 12V18M2 21H22','M4 20V12M12 20V4M20 20V8','M7 3H17V10Q17 16 12 16Q7 16 7 10ZM7 5H3Q3 12 7 12M17 5H21Q21 12 17 12M12 16V21M8 21H16']
-function foot(){$('footer').innerHTML='<div class=row>'+(g.shops.length?btn(auto?'Pause':'Auto','toggle()')+btn('+7 days','advance(7)')+btn('Next day →','advance(1)','primary'):btn('Choose your first business →','go(1)','primary'))+'</div><nav>'+tabs.map((x,j)=>btn(`<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[j]}"/></svg>${x}`,'go('+j+')',page==j||page==5&&!j?'on':'')).join('')+'</nav>'}
-function advance(n){
-let r,count=0
-while(n--){if(!g.shops.length){stop();msg('Restore your cash balance in Bank');break}
-r=tick(g);count++;if(g.shops.some(s=>!s.stock&&!s.auto)){stop();break}}
-render();if(g.shops.some(s=>!s.stock&&!s.auto))return msg('Out of stock · Restock in Manage');if(r&&!auto)msg('Day '+r.day+' · '+(r.event||'Profit')+' · '+money(r.profit)+(count>1?' on final day':''))}
-function toggle(){if(auto)stop();else auto=setInterval(()=>advance(1),1150);foot()}
+function foot(){$('footer').innerHTML='<div class=row>'+(g.shops.length?btn('Trade day '+fmt(g.day)+' →','advance()','primary'):btn('Choose your first business →','go(1)','primary'))+'</div><nav>'+tabs.map((x,j)=>btn(`<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[j]}"/></svg>${x}`,'go('+j+')',page==j||page==5&&!j?'on':'')).join('')+'</nav>'}
+function week(){
+let start=g.day-(g.day-1)%7
+return '<div class=week>'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((name,j)=>'<span class="'+(start+j===g.day?'now':start+j<g.day?'done':'')+'">'+name+'<b>'+(start+j)+'</b></span>').join('')+'</div>'}
+const reduced=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches
+function enter(){
+if(reduced()||!$('main').animate)return
+$('main').animate([{opacity:.5,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:245,easing:'ease-out'})
+}
+let frame,finishCount
+function advance(){if(!g.shops.length||g.pending||g.guide)return;tick(g);g.pending=true;save();receipt()}
+function nextPlan(){
+cancelAnimationFrame(frame);$('#receipt').close();delete g.pending;render();enter();scrollTo(0,0)}
+function receipt(){
+const r=g.history[0],box=$('#receipt'),items=r.branches.map(x=>[x.name,x.sales])
+items.push(['Stock used',-r.goods],['Staff wages',-r.wages],['Rent',-r.rent])
+if(r.ads)items.push(['Advertising',-r.ads])
+if(r.fees)items.push(['Delivery fees',-r.fees])
+if(r.repayment)items.push(['Loan interest',-16])
+let tip=g.shops.some(s=>!s.stock)?'Stock is empty. Buy more in Manage before trading again.':r.missed?'You missed '+r.missed+' orders. Check stock and staffing in Manage.':r.profit<0?'You spent more than you earned. Review prices and your break-even target in Manage.':'You filled every order. Check your stock before the next rush.'
+if(g.guide)tip=['32 customers left without buying. Hire another employee for tomorrow’s festival.','Only 165 servings left. Refill stock before the next shift.','Your savings are intact. Review the three-day recap.'][r.day-1]
+const action=g.guide===10?'See three-day recap':('Plan day '+g.day+' →')
+box.innerHTML='<div class=strip>'+skyline+'<div class=row><b>Day '+r.day+' · Daily report</b>'+btn('Show totals','finishCount()')+'</div><div class=kicker id=stage>REVENUE</div><strong id=count>AED 0</strong><div class=meter><div id=barfill></div></div></div><section><div class=row><b>'+r.units+' orders</b><small>'+(r.event||'Regular trade')+'</small></div><div id=entries>'+items.map(([label,n],j)=>'<div hidden class="entry '+(j<r.branches.length?'in':'')+'"><span>'+label+'</span><b class="'+(j<r.branches.length?'green':'neg')+'">0</b></div>').join('')+'</div><div id=summary hidden>'+line('Total revenue',money(r.sales))+line('Total costs',money(r.sales-r.profit))+line(r.profit<0?'Net loss':'Net profit',profit(r.profit)+' AED')+'<div id=cashline>Cash '+fmt(r.start)+' → <b>'+money(r.end)+'</b>'+(r.paid?'<br>Includes invoice payment '+money(r.paid):'')+(r.repayment?'<br>Includes AED 334 principal repayment':'')+'<br><small>Stock was paid for when purchased.</small></div><div class=next>'+tip+'</div></div></section><div class=dock>'+btn(action,'nextPlan()','wide primary',true)+'</div>'
+box.oncancel=e=>{e.preventDefault();finishCount()}
+box.showModal();box.scrollTop=0
+let rows=Array.from(box.querySelectorAll('.entry')),total=0,j=0,start=performance.now()+170
+function paint(k,n){let el=rows[k];el.hidden=false;el.querySelector('b').textContent=(n>0?'+':'')+fmt(n)}
+finishCount=()=>{
+cancelAnimationFrame(frame);items.forEach((x,k)=>paint(k,x[1]));$('#stage').textContent=r.profit<0?'NET LOSS':'NET PROFIT';$('#count').textContent=money(r.profit);$('#count').style.color=r.profit<0?'#ffbcae':'#afffd1';$('#barfill').style.transform='scaleX(1)';$('#summary').hidden=false;box.querySelector('.strip button').hidden=true;box.querySelector('.dock button').disabled=false
+}
+function update(now){
+if(now<start){frame=requestAnimationFrame(update);return}
+let f=Math.min(1,(now-start)/(j===0?700:Math.min(400,2600/items.length))),n=Math.round(items[j][1]*(1-(1-f)**3))
+paint(j,n);$('#stage').textContent=j<r.branches.length?'REVENUE':'AFTER '+items[j][0].toUpperCase();$('#count').textContent=money(total+n);$('#barfill').style.transform='scaleX('+((j+f)/items.length)+')'
+if(f===1){total+=items[j++][1];start=now+100;if(j===items.length)return finishCount()}
+frame=requestAnimationFrame(update)}
+if(reduced())finishCount();else frame=requestAnimationFrame(update)
+}
+
 function goals(){return [['Open your first business',g.shops.length,1],['Earn AED 5,000 operating profit',g.earned,5000],['Save AED 10,000',g.save,10000],['Run two locations',g.shops.length,2],['Reach day 100',g.day,100],['Earn AED 1 million',g.earned,1e6]]}
 function objective([name,n,target]){return card('<div class=row><b>'+name+'</b><span class=chip>'+(n>=target?'Done':Math.max(0,Math.floor(n/target*100))+'%')+'</span></div><progress max="'+target+'" value="'+Math.max(0,n)+'"></progress>')}
 function home(){let r=g.history[0]
-return '<div class=hero>'+skyline+'<div><small>Available balance</small><strong>'+money(g.cash)+'</strong><small>Last day’s profit</small><b>'+money(r?.profit||0)+'</b></div></div>'+(r?.event?'<div class=notice>'+r.event+' · Demand '+Math.round((r.factor||events.find(e=>e[0]==r.event)?.[1]||1)*100)+'% of normal</div>':'')+brief()+'<h2>Next objective</h2>'+objective(goals().find(x=>x[1]<x[2])||['Empire established · keep growing',1,1])+'<h2>'+g.name+'</h2>'+(g.shops.length?g.shops.map((s,j)=>card(art(s.t)+'<div class=row><div><h3>'+types[s.t][0]+'</h3><small>'+areas[s.a][0]+' · '+s.staff+' staff</small></div>'+btn('Manage →','go(5,'+j+')')+'</div>'+stats(['Daily profit',profit(s.last)],['Stock',s.stock||'Empty'],['Reputation',s.rep+'%'])+(s.lost?'<small>'+s.lost+' missed sales last day. Check stock and capacity.</small>':''))).join(''):card(art(0)+'<h3>Start small in Dubai</h3><p>Open a karak café for AED 15,000 or explore three other businesses. Your first team and starter stock are included.</p>'+btn('Explore businesses →','go(1)','wide primary')))}
+return week()+'<div class=hero>'+skyline+'<div><small>Available balance</small><strong>'+money(g.cash)+'</strong><small>Last day’s profit</small><b>'+money(r?.profit||0)+'</b></div></div>'+(r?.event?'<div class=notice>'+r.event+' · Demand '+Math.round((r.factor||events.find(e=>e[0]==r.event)?.[1]||1)*100)+'% of normal</div>':'')+brief()+'<h2>Next objective</h2>'+objective(goals().find(x=>x[1]<x[2])||['Empire established · keep growing',1,1])+'<h2>'+g.name+'</h2>'+(g.shops.length?g.shops.map((s,j)=>card(art(s.t)+'<div class=row><div><h3>'+types[s.t][0]+'</h3><small>'+areas[s.a][0]+' · '+s.staff+' staff</small></div>'+btn('Manage →','go(5,'+j+')')+'</div>'+stats(['Daily profit',profit(s.last)],['Stock',s.stock||'Empty'],['Reputation',s.rep+'%'])+(s.lost?'<small>'+s.lost+' missed sales last day. Check stock and capacity.</small>':''))).join(''):card(art(0)+'<h3>Start small in Dubai</h3><p>Open a karak café for AED 15,000 or explore three other businesses. Your first team and starter stock are included.</p>'+btn('Explore businesses →','go(1)','wide primary')))}
 function market(){return '<h1>Expand in Dubai</h1><p>'+money(g.cash)+' available · Setup includes two staff and initial stock.</p>'+types.map(([name,price,base,c,d],j)=>card(art(j)+'<div class=row><h3>'+name+'</h3><b>'+money(price)+'</b></div>'+stats(['Base price',money(base)],['Unit cost',money(c)],['Base demand',d+'/day'])+btn('Choose location →','choose('+j+')','wide primary',price>g.cash))).join('')}
 function choose(j){modal('<h2>'+types[j][0]+'</h2><p>'+money(types[j][1])+' setup · AED 210 daily wages. Higher footfall attracts more customers.</p>'+areas.map(([a,r,m],k)=>btn(a+' · '+money(r)+'/day · '+Math.round(m*100)+'% traffic','openShop('+j+','+k+')','wide')).join(''))}
 function openShop(j,k){if(g.cash<types[j][1])return;g.cash-=types[j][1];g.shops.push(shop(j,k));go(5,g.shops.length-1)}
@@ -74,7 +141,7 @@ function modify(k,d,p=0){let s=g.shops[i];if(p>g.cash&&p>0)return msg('Insuffici
 function upgrade(j,p){let s=g.shops[i];if(g.cash<p||s.up[j])return;s.up[j]=true;g.cash-=p;render()}
 function manage(){let s=g.shops[i],d=types[s.t][4]
 function step(label,k,delta,min,max){return '<div class="line row"><b>'+label+'</b><div class=row>'+btn('−',`modify('${k}',-${delta})`,'',s[k]<=min)+'<b>'+s[k]+'</b>'+btn('+',`modify('${k}',${delta})`,'',s[k]>=max)+'</div></div>'}
-return btn('← Empire','go(0)')+'<h2>'+types[s.t][0]+' · '+areas[s.a][0]+'</h2>'+card(art(s.t)+stats(['Cash',fmt(g.cash)],['Capacity',cap(s)+'/day'],['Stock',s.stock])+line('Last profit',profit(s.last))+line('Missed sales',s.lost)+step('Price (AED)','price',1,cost(s)+1,types[s.t][2]*4)+step('Staff','staff',1,1,100)+step('Ads (AED/day)','ads',50,0,300)+line('Daily overhead',money(fixed(s)))+'<p>Rent '+rent(s)+' + wages '+s.staff*105+' + ads '+s.ads+'. Each unit costs AED '+cost(s)+'.</p>'+btn('Buy '+d+' units · '+money(d*cost(s)),`modify('stock',${d},${d*cost(s)})`,'wide primary')+btn('Auto-restock · '+(s.auto?'On':'Off'),'g.shops[i].auto=!g.shops[i].auto;render()','wide')+'<small>Auto-restock targets two days of base demand before sales.</small>')+outlook(s)+'<h2>Upgrades</h2>'+[['Equipment · +40% capacity',3500],['Signage · +24% demand',4500],['Corporate orders · unlock invoicing',2000]].map(([x,p],j)=>btn(x+' · '+(s.up[j]?'Owned':money(p)),'upgrade('+j+','+p+')','wide',s.up[j]||p>g.cash)).join('')+btn('Sell for '+money(resale(s)),'sell()','wide')}
+return btn('← Empire','go(0)')+'<h2>'+types[s.t][0]+' · '+areas[s.a][0]+'</h2>'+card(art(s.t)+stats(['Cash',fmt(g.cash)],['Capacity',cap(s)+'/day'],['Stock',s.stock])+line('Last profit',profit(s.last))+line('Missed sales',s.lost)+step('Price (AED)','price',1,cost(s)+1,types[s.t][2]*4)+step('Staff','staff',1,1,100)+step('Ads (AED/day)','ads',50,0,300)+line('Daily overhead',money(fixed(s)))+'<p>Rent '+rent(s)+' + wages '+s.staff*105+' + ads '+s.ads+'. Each unit costs AED '+cost(s)+'.</p>'+btn('Buy '+d+' units · '+money(d*cost(s)),`modify('stock',${d},${d*cost(s)})`,'wide primary')+'<small>Order manually before you run out. '+s.stock+' units available.</small>')+outlook(s)+'<h2>Upgrades</h2>'+[['Equipment · +40% capacity',3500],['Signage · +24% demand',4500],['Corporate orders · unlock invoicing',2000]].map(([x,p],j)=>btn(x+' · '+(s.up[j]?'Owned':money(p)),'upgrade('+j+','+p+')','wide',s.up[j]||p>g.cash)).join('')+btn('Sell for '+money(resale(s)),'sell()','wide')}
 const resale=s=>Math.floor(types[s.t][1]*.5+s.stock*cost(s)*.7)
 function sell(){modal('<h2>Sell this branch?</h2><p>Includes 70% of remaining stock cost. Upgrades are lost.</p>'+btn('Sell for '+money(resale(g.shops[i])),'g.cash+=resale(g.shops[i]);g.shops.splice(i,1);go(0)','wide primary'))}
 function transfer(sign){let n=Number($('#amount').value);if(!Number.isSafeInteger(n)||n<=0||n>(sign>0?g.cash:g.save))return msg('Check transfer amount');g.cash-=sign*n;g.save+=sign*n;render()}
@@ -84,8 +151,8 @@ function renameBox(){modal('<h2>Company name</h2><input id=company maxlength=24 
 function renameGame(){let n=$('#company').value.trim().replace(/[<>&]/g,'');if(n)g.name=n;go(0)}
 function resetBox(){modal('<h2>Start over?</h2><p>This erases the saved empire on this device.</p>'+btn('Erase & restart','g=fresh();go(0)','wide primary'))}
 function reports(){let h=g.history.slice(0,14).reverse(),m=Math.max(1,...h.map(r=>Math.abs(r.profit)))
-return '<h1>Reports</h1>'+card(line('Lifetime shop profit',money(g.earned))+'<p>Daily shop profit · last 14 days</p><div style="height:82px;display:flex;align-items:end;gap:4px">'+h.map(r=>`<div title="${r.profit}" style="flex:1;background:${r.profit<0?'#dc5066':'#7441ee'};height:${Math.max(2,80*Math.abs(r.profit)/m)}px;border-radius:5px"></div>`).join('')+'</div><small>Red bars show loss amounts.</small>')+'<h2>Daily ledger</h2>'+(g.history.map((r,j)=>card('<details '+(!j?'open':'')+'><summary>Day '+r.day+' · '+profit(r.profit)+' AED</summary><p>'+(r.event||'Regular trade')+'</p>'+line('Sales',fmt(r.sales))+line('Cost of goods sold',fmt(-r.goods))+line('Overhead',fmt(-r.ops+(r.fees||0)))+line('Delivery fees',fmt(-(r.fees||0)))+line('Loan interest',r.repayment?-16:0)+line('Shop profit',profit(r.profit))+line('Opening cash',fmt(r.start))+line('Auto orders',fmt(-r.orders))+line('Invoices collected',fmt(r.paid))+line('Loan payment incl. interest',-(r.repayment||0))+line('Closing cash',fmt(r.end))+'</details>')).join('')||'<p>Advance a day to see your first report.</p>')}
-function render(){save();$('footer').hidden=!g.started||!!g.guide;if($('footer').hidden){$('main').innerHTML='<header><span class=logo>wio</span><b>Business Empire</b></header>'+(!g.started?welcome():walkthrough())+'<p>Unofficial Wio concept · Simulated money only</p>';return}$('main').innerHTML='<header><div class=row><span class=logo>wio</span><b>Business Empire</b></div>'+btn('Day '+fmt(g.day),'go(3)')+'</header>'+(offline?'<div class=notice>Storage unavailable. Keep this tab open.</div>':'')+(g.cash<0||(!g.shops.length&&g.cash<15000)?'<div class=notice>Withdraw savings, sell a branch or restart in Bank.</div>':'')+[home,market,()=>bank()+finance(),reports,()=>'<h1>Goals</h1>'+goals().map(objective).join('')+'<p>Play continues after every milestone.</p>',manage][page]()+'<p>UAE business simulator · Unofficial Wio concept</p>';foot()}
+return '<h1>Reports</h1>'+card(line('Lifetime shop profit',money(g.earned))+'<p>Daily shop profit · last 14 days</p><div style="height:82px;display:flex;align-items:end;gap:4px">'+h.map(r=>`<div title="${r.profit}" style="flex:1;background:${r.profit<0?'#dc5066':'#7441ee'};height:${Math.max(2,80*Math.abs(r.profit)/m)}px;border-radius:5px"></div>`).join('')+'</div><small>Red bars show loss amounts.</small>')+'<h2>Daily ledger</h2>'+(g.history.map((r,j)=>card('<details '+(!j?'open':'')+'><summary>Day '+r.day+' · '+profit(r.profit)+' AED</summary><p>'+(r.event||'Regular trade')+'</p>'+line('Sales',fmt(r.sales))+line('Cost of goods sold',fmt(-r.goods))+line('Overhead',fmt(-r.ops+(r.fees||0)))+line('Delivery fees',fmt(-(r.fees||0)))+line('Loan interest',r.repayment?-16:0)+line('Shop profit',profit(r.profit))+line('Opening cash',fmt(r.start))+(r.orders?line('Stock bought',fmt(-r.orders)):'')+line('Invoices collected',fmt(r.paid))+line('Loan payment incl. interest',-(r.repayment||0))+line('Closing cash',fmt(r.end))+'</details>')).join('')||'<p>Advance a day to see your first report.</p>')}
+function render(){save();$('footer').hidden=!g.started||!!g.guide;if($('footer').hidden){$('main').innerHTML='<header><span class=logo>wio</span><b>Business Empire</b></header>'+(!g.started?welcome():walkthrough())+'<p>Unofficial Wio concept · Simulated money only</p>';return}$('main').innerHTML='<header><div class=row><span class=logo>wio</span><b>Business Empire</b></div>'+btn('Day '+fmt(g.day),'go(3)','daytag')+'</header>'+(offline?'<div class=notice>Storage unavailable. Keep this tab open.</div>':'')+(g.cash<0||(!g.shops.length&&g.cash<15000)?'<div class=notice>Withdraw savings, sell a branch or restart in Bank.</div>':'')+[home,market,()=>bank()+finance(),reports,()=>'<h1>Goals</h1>'+goals().map(objective).join('')+'<p>Play continues after every milestone.</p>',manage][page]()+'<p>UAE business simulator · Unofficial Wio concept</p>';foot()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 function city(t=0){
 let id='dubai'+t,[,,,,,,color,label]=types[t]
@@ -119,10 +186,10 @@ ${Array.from({length:13},(_,k)=>`<path fill="${k%2?'#fff1c2':color}" d="M${74+k*
 <path fill="#201345" d="M0 239h400v15H0Z"/></svg>`}
 function art(t){return '<div style="overflow:hidden;border-radius:16px;margin-bottom:12px">'+city(t)+'</div>'}
 function welcome(){
-return '<div class=intro>'+city()+'<section><div class=kicker>DUBAI · UAE</div><h1>Welcome to<br>Business Empire</h1><p>Start with <strong>AED 50,000</strong>. Turn a neighbourhood shop into a citywide business.</p>'+ (g.shops.length||g.day>1?btn('Continue · Day '+g.day,'freePlay()','wide primary'):'')+btn('Play the first 3 days →','beginGuide()','wide '+(g.shops.length?'ghost':'primary'))+(g.shops.length||g.day>1?'<small>The walkthrough runs separately from your save.</small>':btn('Skip tutorial · Free play','freePlay()','wide ghost'))+btn('▶ Watch the 3-day demo','watch()','wide ghost')+'</section></div>'}
-let reel;function watch(){beginGuide();reel=setInterval(()=>{if(!g.guide||g.guide===10){clearInterval(reel);reel=null;render()}else lesson(true)},3800);render()}function freePlay(){g.started=true;go(0)}
+return '<div class=intro>'+city()+'<section><div class=kicker>DUBAI · UAE</div><h1>Welcome to<br>Business Empire</h1><p>Start with <strong>AED 50,000</strong>. Turn a neighbourhood shop into a citywide business.</p>'+ (g.shops.length||g.day>1?btn('Continue · Day '+g.day,'freePlay()','wide primary'):'')+btn('Play the first 3 days →','beginGuide()','wide '+(g.shops.length?'ghost':'primary'))+(g.shops.length||g.day>1?'<small>The walkthrough runs separately from your save.</small>':btn('Skip tutorial · Free play','freePlay()','wide ghost'))+'</section></div>'}
+function freePlay(){g.started=true;go(0)}
 function beginGuide(){let previous=g.shops.length||g.day>1||g.name!=='My Empire'?g:null;g=fresh();g.previous=previous;g.started=true;g.guide=1;go(0)}
-function exitGuide(){clearInterval(reel);reel=null;g=g.previous||g;delete g.previous;delete g.guide;freePlay()}
+function exitGuide(){g=g.previous||g;delete g.previous;delete g.guide;freePlay()}
 function walkthrough(){
 let s=g.shops[0],r=g.history[0],k=g.guide
 let lessons=[
@@ -135,10 +202,10 @@ let lessons=[
 ['Protect your rent','Move AED 1,000 into a Wio Savings Space before a slow day. It remains yours, separate from operating cash.','Set aside AED 1,000'],
 ['Respond to a rival','A nearby competitor cuts traffic by 28%. Spend AED 50 a day on ads to recover some sales.','Start local ads'],
 ['Review the result','Your daily overhead is now AED 525. You need 88 sales to turn a profit. See how the shop handles the slowdown.','Run day 3 →'],
-['You’re ready to expand','Over three days you earned '+money(g.earned)+' in shop profit. Your AED 1,000 reserve is intact. In free play, enable auto-restock in Manage and check Reports for margins.',g.previous?'Return to my empire':'Continue to day 4 →']]
+['You’re ready to expand','Over three days you earned '+money(g.earned)+' in shop profit. Your AED 1,000 reserve is intact. In free play, order stock in Manage and check Reports for margins.',g.previous?'Return to my empire':'Continue to day 4 →']]
 let [title,copy,action]=lessons[k-1]
-return '<div class=kicker>GUIDED PLAY · DAY '+Math.min(3,g.day)+' OF 3</div><progress max=9 value="'+(k-1)+'"></progress><h2>'+title+'</h2>'+art(0)+stats(['Cash',fmt(g.cash)],['Stock',s?.stock??'—'],['Staff',s?.staff??'—'])+'<div class=coach><p>'+copy+'</p>'+btn(action,'lesson()','wide primary')+(reel?btn('Pause walkthrough','clearInterval(reel);reel=null;render()','wide'):'')+'</div>'+(r?card('<b>Day '+r.day+' · '+r.event+'</b>'+stats(['Sales',fmt(r.sales)],['Costs',fmt(r.ops+r.goods)],['Profit',profit(r.profit)])+line('Missed orders',s.lost)):'')+(k===10?card('<h3>Three-day recap</h3>'+g.history.slice().reverse().map(a=>line('Day '+a.day+' · '+a.units+' orders',profit(a.profit))).join('')+line('Total profit',money(g.earned))):'')+(k<10?btn(g.previous?'Return to my empire':'Skip to free play','exitGuide()','wide'):'')}
-function lesson(play=false){if(!play){clearInterval(reel);reel=null}
+return '<div class=kicker>GUIDED PLAY · DAY '+Math.min(3,g.day)+' OF 3</div><progress max=9 value="'+(k-1)+'"></progress><h2>'+title+'</h2>'+art(0)+stats(['Cash',fmt(g.cash)],['Stock',s?.stock??'—'],['Staff',s?.staff??'—'])+'<div class=coach><p>'+copy+'</p>'+btn(action,'lesson()','wide primary')+'</div>'+(r?card('<b>Day '+r.day+' · '+r.event+'</b>'+stats(['Sales',fmt(r.sales)],['Costs',fmt(r.ops+r.goods)],['Profit',profit(r.profit)])+line('Missed orders',s.lost)):'')+(k===10?card('<h3>Three-day recap</h3>'+g.history.slice().reverse().map(a=>line('Day '+a.day+' · '+a.units+' orders',profit(a.profit))).join('')+line('Total profit',money(g.earned))):'')+(k<10?btn(g.previous?'Return to my empire':'Skip to free play','exitGuide()','wide'):'')}
+function lesson(){if(g.pending)return;
 let s=g.shops[0]
 switch(g.guide){
 case 1:g.cash-=15000;g.shops.push(shop(0,0));break
@@ -148,9 +215,9 @@ case 6:s.stock+=380;g.cash-=1140;break
 case 7:g.cash-=1000;g.save+=1000;break
 case 8:s.ads=50;break
 case 10:return exitGuide()
-default:tick(g,()=>.5)
+default:tick(g,()=>.5);g.pending=true
 }
-g.guide++;render();scrollTo(0,0)}
+g.guide++;if(g.pending){save();receipt();return}render();enter();scrollTo(0,0)}
 function finance(){
 return card('<h3>Working capital</h3>'+(g.debt?line('Remaining repayments',money(g.debt))+'<p>AED 350 per trading day including AED 16 interest. '+g.debt/350+' days left.</p>': '<p>Receive AED 10,020. Repay AED 350 for 30 trading days. Total cost AED 480. Fictional game terms.</p>'+btn('Borrow AED 10,020','borrow()','wide',!g.shops.length)))+btn('Replay 3-day walkthrough','beginGuide()','wide')}
 function borrow(){if(g.debt||!g.shops.length)return;g.cash+=10020;g.debt=10500;render()}
@@ -160,6 +227,6 @@ return '<div class=coach><span class=kicker>UNIT ECONOMICS</span>'+stats(['Per s
 function brief(){let r=g.history[0];return '<div class="coach result"><span class=kicker>'+(['MON','TUE','WED','THU','FRI','SAT','SUN'][(g.day-1)%7])+' · '+(g.day%7<1||g.day%7===6?'WEEKEND +20% DEMAND':'MARKET UPDATE')+'</span><b>'+(r?'Day '+r.day+' · '+profit(r.profit)+' AED':'Your first trading week')+'</b><small>'+(r?(r.units||0)+' units sold · '+(r.delivered||0)+' delivered · '+(r.missed||0)+' missed':'Choose a district and launch your shop.')+'</small></div>'}
 
 
-render()
+render();if(g.pending)receipt()
 </script></html>
 
