@@ -26,8 +26,8 @@ button{transition:transform .16s,filter .2s}
 <style>
 header .daytag{background:#211441;color:white;box-shadow:0 3px 10px #39107820;border-radius:15px;min-height:40px;padding:9px 12px;font-variant-numeric:tabular-nums}
 footer .primary{font-size:16px;min-height:50px;letter-spacing:.1px}
-#receipt{padding:0;width:min(94vw,425px);max-height:94dvh;background:#fbfaff;box-shadow:0 24px 70px #13043566;overscroll-behavior:contain}
-#receipt::backdrop{background:#150931aa;backdrop-filter:blur(7px)}
+body:has(#shade:not([hidden])){overflow:hidden}#receipt{overflow-y:auto;border-radius:24px;padding:0;width:min(94vw,425px);max-height:94dvh;background:#fbfaff;box-shadow:0 24px 70px #13043566;overscroll-behavior:contain}
+#shade:not([hidden]){display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#150931aa;backdrop-filter:blur(7px)}
 #receipt .strip{background:radial-gradient(ellipse at right bottom,#7a42ff,#31106d 80%);color:white;padding:18px 20px 16px;position:relative;overflow:hidden}
 .strip svg{position:absolute;right:-8px;bottom:-2px;width:43%;opacity:.58}
 .strip div,.strip strong{position:relative}.strip strong{display:block;font-size:clamp(26px,8vw,36px);letter-spacing:-1.2px;line-height:1.25}
@@ -51,13 +51,13 @@ footer .primary{font-size:16px;min-height:50px;letter-spacing:.1px}
 @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.97)}}
 @keyframes bounce{50%{transform:translateY(-3px) scale(1.09)}}
 @media(prefers-reduced-motion:no-preference){
-#receipt[open]{animation:rise .28s ease-out}.entry:not([hidden]),#cashline:not([hidden]),.next:not([hidden]){animation:arrive .22s ease-out}
+#shade:not([hidden]) #receipt{animation:rise .28s ease-out}.entry:not([hidden]),#cashline:not([hidden]),.next:not([hidden]){animation:arrive .22s ease-out}
 nav .on svg{animation:bounce .34s ease-out}.week .now{animation:bounce .42s ease-out}
 button:not(:disabled):active{transform:scale(.95)}
 }
 @media(max-height:740px){#receipt .strip{padding:10px 16px}.entry{padding:4px 0}#receipt section{padding-top:6px}}
 </style>
-<main></main><footer></footer><dialog></dialog><dialog id="receipt" aria-label="Daily revenue and costs"></dialog><div id=toast role=status></div>
+<main></main><footer></footer><dialog></dialog><div id="shade" hidden><div id="receipt" role="dialog" aria-modal="true" aria-label="Daily revenue and costs"></div></div><div id=toast role=status></div>
 <script>
 const types=[['Karak Corner',15000,8,3,190,85,'#fa9349','KARAK'],['Gulf Car Wash',25000,48,12,41,16,'#43bada','WASH'],['Palm Market',35000,32,18,137,52,'#29bc95','MARKET'],['Dune Burger',45000,39,15,99,39,'#ed6267','BURGER']]
 const areas=[['Deira',160,1],['JVC',220,1.12],['Business Bay',390,1.34],['Dubai Marina',480,1.45]]
@@ -103,7 +103,7 @@ $('main').animate([{opacity:.5,transform:'translateY(10px)'},{opacity:1,transfor
 let frame,finishCount
 function advance(){if(!g.shops.length||g.pending||g.guide)return;tick(g);g.pending=true;save();receipt()}
 function nextPlan(){
-cancelAnimationFrame(frame);$('#receipt').close();delete g.pending;render();enter();scrollTo(0,0)}
+cancelAnimationFrame(frame);$('#shade').hidden=true;$('main').inert=false;$('footer').inert=false;delete g.pending;render();enter();scrollTo(0,0)}
 function receipt(){
 const r=g.history[0],box=$('#receipt'),items=r.branches.map(x=>[x.name,x.sales])
 items.push(['Stock used',-r.goods],['Staff wages',-r.wages],['Rent',-r.rent])
@@ -114,12 +114,12 @@ let tip=g.shops.some(s=>!s.stock)?'Stock is empty. Buy more in Manage before tra
 if(g.guide)tip=['32 customers left without buying. Hire another employee for tomorrow’s festival.','Only 165 servings left. Refill stock before the next shift.','Your savings are intact. Review the three-day recap.'][r.day-1]
 const action=g.guide===10?'See three-day recap':('Plan day '+g.day+' →')
 box.innerHTML='<div class=strip>'+skyline+'<div class=row><b>Day '+r.day+' · Daily report</b>'+btn('Show totals','finishCount()')+'</div><div class=kicker id=stage>REVENUE</div><strong id=count>AED 0</strong><div class=meter><div id=barfill></div></div></div><section><div class=row><b>'+r.units+' orders</b><small>'+(r.event||'Regular trade')+'</small></div><div id=entries>'+items.map(([label,n],j)=>'<div hidden class="entry '+(j<r.branches.length?'in':'')+'"><span>'+label+'</span><b class="'+(j<r.branches.length?'green':'neg')+'">0</b></div>').join('')+'</div><div id=summary hidden>'+line('Total revenue',money(r.sales))+line('Total costs',money(r.sales-r.profit))+line(r.profit<0?'Net loss':'Net profit',profit(r.profit)+' AED')+'<div id=cashline>Cash '+fmt(r.start)+' → <b>'+money(r.end)+'</b>'+(r.paid?'<br>Includes invoice payment '+money(r.paid):'')+(r.repayment?'<br>Includes AED 334 principal repayment':'')+'<br><small>Stock was paid for when purchased.</small></div><div class=next>'+tip+'</div></div></section><div class=dock>'+btn(action,'nextPlan()','wide primary',true)+'</div>'
-box.oncancel=e=>{e.preventDefault();finishCount()}
-box.showModal();box.scrollTop=0
+box.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();finishCount()}} 
+$('#shade').hidden=false;$('main').inert=true;$('footer').inert=true;box.scrollTop=0;box.querySelector('.strip button').focus({preventScroll:true})
 let rows=Array.from(box.querySelectorAll('.entry')),total=0,j=0,start=performance.now()+170
 function paint(k,n){let el=rows[k];el.hidden=false;el.querySelector('b').textContent=(n>0?'+':'')+fmt(n)}
 finishCount=()=>{
-cancelAnimationFrame(frame);items.forEach((x,k)=>paint(k,x[1]));$('#stage').textContent=r.profit<0?'NET LOSS':'NET PROFIT';$('#count').textContent=money(r.profit);$('#count').style.color=r.profit<0?'#ffbcae':'#afffd1';$('#barfill').style.transform='scaleX(1)';$('#summary').hidden=false;box.querySelector('.strip button').hidden=true;box.querySelector('.dock button').disabled=false
+cancelAnimationFrame(frame);items.forEach((x,k)=>paint(k,x[1]));$('#stage').textContent=r.profit<0?'NET LOSS':'NET PROFIT';$('#count').textContent=money(r.profit);$('#count').style.color=r.profit<0?'#ffbcae':'#afffd1';$('#barfill').style.transform='scaleX(1)';$('#summary').hidden=false;box.querySelector('.strip button').hidden=true;box.querySelector('.dock button').disabled=false;box.querySelector('.dock button').focus({preventScroll:true})
 }
 function update(now){
 if(now<start){frame=requestAnimationFrame(update);return}
