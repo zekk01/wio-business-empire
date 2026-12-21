@@ -89,7 +89,7 @@ button:not(:disabled):active{transform:scale(.95)}
 .compare6{display:grid;grid-template-columns:1fr 1fr;gap:8px}.compare6 .brand6{font-size:7px}.compare6 .shopview span{font-size:8px;padding:3px;top:2px;left:2px}.compare6 .shopview{margin-top:6px}.phone6+.due6{margin-top:10px}
 @media(prefers-reduced-motion:no-preference){.compare6>div+div{animation:rise .8s ease-out}.xp{animation:bounce .48s ease-out}#salesBurst b{animation:fly6 1s ease-out forwards}@keyframes fly6{to{transform:translate(-55px,-110px) scale(.65);opacity:0}}}
 </style>
-<div id=party6></div><main></main><footer></footer><dialog></dialog><div id="shade" hidden><div id="receipt" role="dialog" aria-modal="true" aria-label="Daily revenue and costs"></div></div><div id=toast role=status></div>
+<div id=party6></div><style>#soundButton{width:40px;height:40px;min-height:40px;display:grid;place-items:center;padding:0;flex-shrink:0;background:#e7dfff;margin-left:auto;color:#5922be}.samples{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}.samples button{font-size:13px;text-align:left;padding:10px 8px}#mixSlider{accent-color:#6424ef;padding:0}header{gap:6px}@media(max-width:390px){header b{font-size:12px}header .logo{font-size:30px;margin-right:3px}header .daytag{font-size:12px;padding:8px}}@media(max-width:339px){header .row b{max-width:64px}}</style><main></main><footer></footer><dialog></dialog><div id="shade" hidden><div id="receipt" role="dialog" aria-modal="true" aria-label="Daily revenue and costs"></div></div><div id=toast role=status></div>
 <script>
 const types=[['Karak Corner',15000,8,3,190,85,'#fa9349','KARAK'],['Gulf Car Wash',25000,48,12,41,16,'#43bada','WASH'],['Palm Market',35000,32,18,137,52,'#29bc95','MARKET'],['Dune Burger',45000,39,15,99,39,'#ed6267','BURGER']]
 const areas=[['Deira',160,1],['JVC',220,1.12],['Business Bay',390,1.34],['Dubai Marina',480,1.45]]
@@ -121,7 +121,7 @@ let g=fresh(),page=0,i=0,timer,offline=false
 try{g=JSON.parse(localStorage.getItem(key))||g}catch{}
 if(key==='wio.v6.practice'&&!g.started){g.started=true;g.day=7;g.cash=35000;g.shops=[shop(0,0)];g.name='Demo Empire';g.decision={day:7,name:'Demo',fee:0,pct:0}}
 function save(){try{localStorage.setItem(key,JSON.stringify(g))}catch{offline=true}}
-function msg(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2600)}
+function msg(s){if(/insufficient|check transfer|check the available/i.test(s))cue('warning');$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2600)}
 const btn=(label,action,cls='',disabled=false)=>`<button class="${cls}" onclick="${action}" ${disabled?'disabled':''}>${label}</button>`,line=(a,b)=>`<div class="row line"><span>${a}</span><b>${b}</b></div>`,card=x=>'<div class=card>'+x+'</div>',stats=(...pairs)=>'<div class=stats>'+pairs.map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('')+'</div>',profit=n=>`<span class="${n<0?'neg':'green'}">${n>0?'+':''}${fmt(n)}</span>`
 function modal(s){stop();$('dialog').innerHTML=s+btn('Close','closeBox()','wide');$('dialog').showModal();$('dialog').scrollTop=0}
 function closeBox(){$('dialog').close()}
@@ -156,14 +156,14 @@ box.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();finishCount()}}
 $('#shade').hidden=false;$('main').inert=true;$('footer').inert=true;box.scrollTop=0;box.querySelector('.strip button').focus({preventScroll:true})
 let rows=Array.from(box.querySelectorAll('.entry')),total=0,j=0,start=performance.now()+170
 function paint(k,n){let el=rows[k];el.hidden=false;el.querySelector('b').textContent=(n>0?'+':'')+fmt(n)}
-finishCount=()=>{
+let resolved=false;finishCount=()=>{if(!resolved){resolved=true;cue(r.unlock?'level':r.profit<0?'loss':r.profit>0?'profit':'paper')}
 cancelAnimationFrame(frame);items.forEach((x,k)=>paint(k,x[1]));$('#stage').textContent=r.profit<0?'NET LOSS':'NET PROFIT';$('#count').textContent=money(r.profit);$('#count').style.color=r.profit<0?'#ffbcae':'#afffd1';$('#barfill').style.transform='scaleX(1)';$('#summary').hidden=false;box.querySelector('.strip button').hidden=true;box.querySelector('.dock button').disabled=false;box.querySelector('.dock button').focus({preventScroll:true})
 }
 function update(now){
 if(now<start){frame=requestAnimationFrame(update);return}
 let f=Math.min(1,(now-start)/(j===0?700:Math.min(400,2600/items.length))),n=Math.round(items[j][1]*(1-(1-f)**3))
 paint(j,n);$('#stage').textContent=j<r.branches.length?'REVENUE':'AFTER '+items[j][0].toUpperCase();$('#count').textContent=money(total+n);$('#barfill').style.transform='scaleX('+((j+f)/items.length)+')'
-if(f===1){total+=items[j++][1];start=now+100;if(j===items.length)return finishCount()}
+if(f===1){if(j<items.length-1)cue(j<r.branches.length?'register':'cost');total+=items[j++][1];start=now+100;if(j===items.length)return finishCount()}
 frame=requestAnimationFrame(update)}
 if(reduced())finishCount();else frame=requestAnimationFrame(update)
 }
@@ -175,22 +175,22 @@ return dashboard()+missions6(true).html+'<h2>'+g.name+'</h2>'+(g.shops.length?g.
 function market(){return '<h1>Expand in Dubai</h1><p>'+money(g.cash)+' available · Setup includes two staff and initial stock.</p>'+types.map(([name,price,base,c,d],j)=>card(art(j)+'<div class=row><h3>'+name+'</h3><b>'+money(price)+'</b></div>'+stats(['Base price',money(base)],['Unit cost',money(c)],['Base demand',d+'/day'])+btn(rank()<needs[j]?'Unlock at level '+needs[j]:'Choose location →','choose('+j+')','wide primary',price>g.cash||rank()<needs[j]))).join('')}
 function choose(j){properties(j)}
 function openShop(j,k){properties(j,k)}
-function modify(k,d,p=0){let s=g.shops[i];if(p>g.cash&&p>0)return msg('Insufficient cash');g.cash-=p;if(k==='stock'){if(g.world.partner)d+=Math.floor(types[s.t][4]*.1);s.gift=(s.gift||0)+d-types[s.t][4]};s[k]+=d;render()}
+function modify(k,d,p=0){let s=g.shops[i];if(p>g.cash&&p>0)return msg('Insufficient cash');g.cash-=p;if(k==='stock'){if(g.world.partner)d+=Math.floor(types[s.t][4]*.1);s.gift=(s.gift||0)+d-types[s.t][4]};s[k]+=d;cue(k==='stock'?'stock':d>0?'plus':'minus');render()}
 function upgrade(j,p){let s=g.shops[i];if(g.cash<p||s.up[j])return;let previous=shopArt(s);s.up[j]=true;g.cash-=p;render();celebrate('Tier '+tier(s)+' · Upgrade complete');modal('<div class=kicker>UPGRADE COMPLETE</div><h2>'+title6(s)+'</h2><div class=compare6><div>Before'+previous+'</div><div>After'+shopArt(s)+'</div></div>'+line('New tier',tier(s)+' / 5'))}
 function manage(){let s=g.shops[i],d=types[s.t][4]
 function step(label,k,delta,min,max){return '<div class="line row"><b>'+label+'</b><div class=row>'+btn('−',`modify('${k}',-${delta})`,'',s[k]<=min)+'<b>'+s[k]+'</b>'+btn('+',`modify('${k}',${delta})`,'',s[k]>=max)+'</div></div>'}
 return btn('← Empire','go(0)')+'<h2>'+title6(s)+' · '+areas[s.a][0]+'</h2>'+action6('Brand studio','brand',i)+card(shopArt(s)+stats(['Cash',fmt(g.cash)],['Capacity',cap(s)+'/day'],['Stock',s.stock])+line('Last profit',profit(s.last))+line('Missed sales',s.lost)+step('Price (AED)','price',1,cost(s)+1,types[s.t][2]*4)+action6('Manage team · '+s.staff+' staff','team',i)+(rank()>=2?step('Ads (AED/day)','ads',50,0,300):line('Marketing','Level 2'))+line('Daily overhead',money(fixed(s)+34))+'<p>Rent '+rent(s)+' + wages '+wages6(s)+' + ads '+s.ads+' + 34 utilities and provisions. Each unit costs AED '+cost(s)+'.</p>'+btn('Buy '+(d+(s.warehouse?Math.ceil(d*.15):0))+' units · '+money(d*cost(s)),`modify('stock',${d+(s.warehouse?Math.ceil(d*.15):0)},${d*cost(s)})`,'wide primary')+action6('Supplier credit & bulk orders','supply',i)+'<small>Order manually before you run out. '+s.stock+' units available.</small>')+line('Location',s.location||areas[s.a][0])+line('Customer rating',s.stars+' ★')+(s.owned?'':line('Renewal','Day '+s.lease)+btn('Relocate · from AED 900',"properties(g.shops[i].t,-1,i,'move')",'wide'))+outlook(s)+assets(s)+'<h2>Upgrades</h2><p>Each upgrade raises your storefront tier. Add a manager or buy the premises to reach tier 5.</p>'+[['Equipment · +40% capacity',3500],['Signage · +24% demand',4500],['Corporate orders · unlock invoicing',2000]].map(([x,p],j)=>btn(x+' · '+(s.up[j]?'Owned':money(p)),'upgrade('+j+','+p+')','wide',s.up[j]||p>g.cash)).join('')+btn('Sell for '+money(resale(s)),'sell()','wide')}
 const resale=s=>Math.floor((s.owned?s.rate*60:0)+types[s.t][1]*.5+s.stock*cost(s)*.7)
 function sell(){modal('<h2>Sell this branch?</h2><p>Includes 70% of remaining stock cost. Upgrades are lost.</p>'+btn('Sell for '+money(resale(g.shops[i])),'g.cash+=resale(g.shops[i]);g.shops.splice(i,1);go(0)','wide primary'))}
-function transfer(sign){let n=Number($('#amount').value);if(!Number.isSafeInteger(n)||n<=0||n>(sign>0?g.cash:g.save))return msg('Check transfer amount');g.cash-=sign*n;g.save+=sign*n;render()}
-function invoice(){if(g.cash<1200||g.bills.length)return;g.cash-=1200;g.bills.push({amount:1900,due:g.day+6});render()}
+function transfer(sign){let n=Number($('#amount').value);if(!Number.isSafeInteger(n)||n<=0||n>(sign>0?g.cash:g.save))return msg('Check transfer amount');g.cash-=sign*n;g.save+=sign*n;cue('bank');render()}
+function invoice(){if(g.cash<1200||g.bills.length)return;g.cash-=1200;cue('paper');g.bills.push({amount:1900,due:g.day+6});render()}
 function bank(){return '<h1>Wio Business</h1>'+card(line('Current account',money(g.cash))+line('Expansion Space',money(g.save))+'<p>Protect your expansion budget from daily spending.</p><input id=amount type=number placeholder="Amount in AED" min=1><div class=bar>'+btn('Set aside','transfer(1)')+btn('Withdraw','transfer(-1)')+'</div>')+card('<h3>Corporate invoicing</h3>'+(g.bills.length?line('AED 1,900 due','Day '+g.bills[0].due):g.shops.some(s=>s.up[2])?'<p>Spend AED 1,200 to fulfill a corporate order. Collect AED 1,900 on day '+(g.day+6)+'. Tracked separately from shop profit.</p>'+btn('Accept & invoice','invoice()','wide',g.cash<1200):'<p>Unlock corporate orders in a branch’s upgrades.</p>'))+'<p>Unofficial concept. All money, accounts and transactions are simulated.</p>'+btn('Rename company','renameBox()','wide')+(g.sandbox?'':btn('Restart game','resetBox()','wide'))}
 function renameBox(){modal('<h2>Company name</h2><input id=company maxlength=24 placeholder="My Empire">'+btn('Save name','renameGame()','wide primary'))}
 function renameGame(){let n=$('#company').value.trim().replace(/[<>&]/g,'');if(n)g.name=n;go(0)}
 function resetBox(){modal('<h2>Start over?</h2><p>This erases the saved empire on this device.</p>'+btn('Erase & restart','g=fresh();go(0)','wide primary'))}
 function reports(){let h=g.history.slice(0,14).reverse(),m=Math.max(1,...h.map(r=>Math.abs(r.profit)))
 return '<h1>Reports</h1>'+card(line('Lifetime shop profit',money(g.earned))+'<p>Daily shop profit · last 14 days</p><div style="height:82px;display:flex;align-items:end;gap:4px">'+h.map(r=>`<div title="${r.profit}" class=chart6 style="flex:1;background:${r.profit<0?'#dc5066':'#7441ee'};height:${Math.max(2,80*Math.abs(r.profit)/m)}px;border-radius:5px"></div>`).join('')+'</div><small>Red bars show loss amounts.</small>')+'<h2>Daily ledger</h2>'+(g.history.map((r,j)=>card('<details '+(!j?'open':'')+'><summary>Day '+r.day+' · '+profit(r.profit)+' AED</summary><p>'+(r.event||'Regular trade')+'</p>'+line('Sales',fmt(r.sales))+line('Cost of goods sold',fmt(-r.goods))+line('Overhead & provisions',fmt(-r.ops+(r.fees||0)))+line('Delivery fees',fmt(-(r.fees||0)))+line('Loan interest',r.repayment?-16:0)+(r.choice?line(r.choice,fmt(-r.deal)):'')+line('Shop profit',profit(r.profit))+line('Opening cash',fmt(r.start))+(r.orders?line('Stock bought',fmt(-r.orders)):'')+line('Invoices collected',fmt(r.paid))+line('Loan payment incl. interest',-(r.repayment||0))+(r.deferred?line('Accrued expenses',fmt(r.deferred+r.provision)):'')+(r.billed?line('Bills paid',fmt(-r.billed)):'')+line('Closing cash',fmt(r.end))+'</details>')).join('')||'<p>Advance a day to see your first report.</p>')}
-function render(){prepare6(g);migrate();save();$('footer').hidden=!g.started||!!g.guide;if($('footer').hidden){$('main').innerHTML='<header><span class=logo>wio</span><b>Business Empire</b></header>'+(!g.started?welcome():walkthrough())+'<p>Unofficial Wio concept · Simulated money only</p>';return}$('main').innerHTML='<header><div class=row><span class=logo>wio</span><b>Business Empire</b></div>'+btn('Day '+fmt(g.day),'go(3)','daytag')+'</header>'+(page===6?'':btn('▣ Business phone <span>'+(g.world.unread?'● New messages':'12 apps')+' →</span>','phone()','phoneswitch'))+(offline?'<div class=notice>Storage unavailable. Keep this tab open.</div>':'')+(g.cash<0||(!g.shops.length&&g.cash<15000)?'<div class=notice>Withdraw savings, sell a branch or restart in Bank.</div>':'')+[home,market,()=>billBrief()+action6('Wio Personal →','personal')+bank()+finance(),reports,()=>'<h1>Goals</h1>'+missions6(false).html+reward()+roadmap()+earnedBadge()+goals().map(objective).join('')+'<p>Play continues after every milestone.</p>',manage,devices][page]()+'<p>UAE business simulator · Unofficial Wio concept</p>';foot()}
+function render(){prepare6(g);migrate();save();$('footer').hidden=!g.started||!!g.guide;if($('footer').hidden){$('main').innerHTML='<header><span class=logo>wio</span><b>Business Empire</b>'+soundIcon()+'</header>'+(!g.started?welcome():walkthrough())+'<p>Unofficial Wio concept · Simulated money only</p>';return}$('main').innerHTML='<header><div class=row><span class=logo>wio</span><b>Business Empire</b></div>'+soundIcon()+btn('Day '+fmt(g.day),'go(3)','daytag')+'</header>'+(page===6?'':btn('▣ Business phone <span>'+(g.world.unread?'● New messages':'12 apps')+' →</span>','phone()','phoneswitch'))+(offline?'<div class=notice>Storage unavailable. Keep this tab open.</div>':'')+(g.cash<0||(!g.shops.length&&g.cash<15000)?'<div class=notice>Withdraw savings, sell a branch or restart in Bank.</div>':'')+[home,market,()=>billBrief()+action6('Wio Personal →','personal')+bank()+finance(),reports,()=>'<h1>Goals</h1>'+missions6(false).html+reward()+roadmap()+earnedBadge()+goals().map(objective).join('')+'<p>Play continues after every milestone.</p>',manage,devices][page]()+'<p>UAE business simulator · Unofficial Wio concept</p>';foot()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 function city(t=0){
 let id='dubai'+t,[,,,,,,color,label]=types[t]
@@ -246,11 +246,11 @@ return '<div class=kicker>GUIDED PLAY · DAY '+Math.min(3,g.day)+' OF 3</div><pr
 function lesson(){if(g.pending)return;
 let s=g.shops[0]
 switch(g.guide){
-case 1:g.cash-=15000;g.shops.push(shop(0,0));break
+case 1:cue('build');g.cash-=15000;g.shops.push(shop(0,0));break
 case 2:s.price=9;break
-case 4:s.staff++;break
-case 6:s.stock+=380;g.cash-=1140;break
-case 7:g.cash-=1000;g.save+=1000;break
+case 4:cue('staff');s.staff++;break
+case 6:cue('stock');s.stock+=380;g.cash-=1140;break
+case 7:cue('bank');g.cash-=1000;g.save+=1000;break
 case 8:s.ads=50;break
 case 10:return exitGuide()
 default:return begin5(true)
@@ -258,7 +258,7 @@ default:return begin5(true)
 g.guide++;if(g.pending){save();receipt();return}render();enter();scrollTo(0,0)}
 function finance(){
 return card('<h3>Working capital</h3>'+(g.debt?line('Remaining repayments',money(g.debt))+'<p>AED 350 per trading day including AED 16 interest. '+g.debt/350+' days left.</p>': '<p>Receive AED 10,020. Repay AED 350 for 30 trading days. Total cost AED 480. Fictional game terms.</p>'+btn(rank()<4?'Financing · Level 4':'Borrow AED 10,020','borrow()','wide',!g.shops.length||rank()<4)))+(g.sandbox?btn('Return to my empire','leavePractice()','primary wide'):btn('Try a practice shift','practice5()','wide primary')+'<p>Handle a lunch rush in a separate demo shop. Your current empire is preserved.</p>'+btn('Replay 3-day walkthrough','beginGuide()','wide'))}
-function borrow(){if(rank()<4||g.debt||!g.shops.length)return;g.cash+=10020;g.debt=10500;render()}
+function borrow(){if(rank()<4||g.debt||!g.shops.length)return;g.cash+=10020;g.debt=10500;cue('bank');render()}
 function outlook(s){
 let margin=s.price-cost(s),fee=Math.ceil(s.price*.18),need=Math.ceil((fixed(s)+34)/margin)
 return '<div class=coach><span class=kicker>UNIT ECONOMICS</span>'+stats(['Per sale',money(margin)],['Break-even',need+' units'],['Reputation',s.rep+'%'])+'<small>Before delivery fees. '+(need>cap(s)?'Your capacity is too low to break even.':'Weekend demand rises 20% on days 6 and 7 of each week.')+'</small></div>'+(s.t===1?'':card('<h3>Delivery partner</h3><p>Fill spare capacity with up to 30% extra orders. Each delivery costs AED '+fee+' in fees. Walk-ins come first.</p>'+btn(s.delivery?'Disconnect delivery':'Enable delivery','g.shops[i].delivery=!g.shops[i].delivery;render()','wide')))}
@@ -282,7 +282,7 @@ function reward(){
 if(!g.prizes)return ''
 return card('<div class=kicker>★ LEVEL REWARD</div><h3>'+money(g.prizes)+' available</h3>'+btn('Collect reward','collect()','primary wide'))
 }
-function collect(){if(!g.prizes)return;closeBox();g.cash+=g.prizes;g.prizes=0;render();msg('Reward added to cash')}
+function collect(){if(!g.prizes)return;closeBox();g.cash+=g.prizes;g.prizes=0;cue('reward');render();msg('Reward added to cash')}
 const opportunities=[
 ['Local creator','A Dubai creator wants to feature your business. How much exposure can you afford?',['Sponsor a video',1100,35],['Offer a sample',140,9],['Pass',0,0]],
 ['A rival cuts prices','A new neighbour is pulling customers away.',['Launch a loyalty drive',480,15],['Print local flyers',90,1],['Hold firm',0,-15]],
@@ -303,7 +303,7 @@ return '<section class=deal><div class=kicker>DAY '+g.day+' · YOUR CALL</div><h
 let a=g.decision
 return a&&g.day<a.day+3?'<div class=coach><b>'+a.name+'</b><small>'+impact(a.pct)+' · '+(a.day+3-g.day)+' days left</small></div>':''
 }
-function decide(j){if(!due())return;closeBox();let [name,fee,pct]=scenario()[j+2];if(fee&&fee>g.cash)return;g.cash-=fee;g.decision={day:g.day,name,pct,fee};render();enter();msg(name+' · '+impact(pct))}
+function decide(j){if(!due())return;closeBox();let [name,fee,pct]=scenario()[j+2];if(fee&&fee>g.cash)return;cue(fee?'bank':'close');g.cash-=fee;g.decision={day:g.day,name,pct,fee};render();enter();msg(name+' · '+impact(pct))}
 function assets(s){
 let offers=[['manager',6,4200,'Manager · +30% capacity'],['warehouse',8,12500,'Warehouse · 15% more stock per order'],['owned',9,Math.round(s.rate*120),'Buy premises · eliminate rent'],['hq',10,48000,'HQ · +20% demand at all shops']]
 return '<h2>Expansion</h2>'+offers.map(([k,l,v,n],j)=>btn(n+' · '+((k==='hq'?g:s)[k]?'Owned':rank()<l?'Level '+l:money(v)),'acquire('+j+')','wide',!!(k==='hq'?g:s)[k]||rank()<l||v>g.cash)).join('')}
@@ -313,7 +313,7 @@ if(owner[k]||rank()<[6,8,9,10][j]||g.cash<p)return;owner[k]=true;g.cash-=p;rende
 function earnedBadge(){let n=g.shops.length
 if(!g.badges)g.badges=[]
 return card('<h3>Achievements</h3>'+[['First profit',g.earned>0,200],['Two branches',n>=2,500],['Rainy day fund',g.save>=10000,750],['Flagship store',g.shops.some(s=>tier(s)===5),1500]].map(([label,ok,value],j)=>btn(label+' · '+(g.badges.includes(j)?'✓ Claimed':(ok?'Claim ':'')+money(value)),'claimBadge('+j+')','wide',!ok||g.badges.includes(j))).join(''))}
-function claimBadge(j){if(g.badges.includes(j)||![g.earned>0,g.shops.length>=2,g.save>=10000,g.shops.some(s=>tier(s)===5)][j])return;g.badges.push(j);g.cash+=[200,500,750,1500][j];render();msg('Achievement collected!')}
+function claimBadge(j){if(g.badges.includes(j)||![g.earned>0,g.shops.length>=2,g.save>=10000,g.shops.some(s=>tier(s)===5)][j])return;cue('reward');g.badges.push(j);g.cash+=[200,500,750,1500][j];render();msg('Achievement collected!')}
 function tier(s){return 1+s.up.filter(Boolean).length+(s.manager||s.owned?1:0)}
 function person(x,y,c,cls,delay=0){
 return `<g transform="translate(${x} ${y})"><g class="${cls}" style="animation-delay:${delay}s"><path d="M-3-9l-2 9m7-9 2 9" stroke="#251634" stroke-width="4"/><rect x="-6" y="-22" width="12" height="15" rx="4" fill="${c}"/><circle cy="-26" r="5" fill="#ffb78a"/><path d="M-6-26q0-12 12-4l1 5-9-3Z" fill="#28183c"/></g></g>`}
@@ -382,9 +382,125 @@ function zoomCity(){modal('<h3>Dubai · District map</h3><p>Swipe across the map
 
 
 let session5,clock5,audio5
-function ding(freq=660){
-if(!g.sound||typeof AudioContext==='undefined')return
-try{audio5??=new AudioContext();audio5.resume();let o=audio5.createOscillator(),a=audio5.createGain(),t=audio5.currentTime;o.frequency.value=freq;o.connect(a);a.connect(audio5.destination);a.gain.setValueAtTime(.048,t);a.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start();o.stop(t+.25)}catch{}}
+// Original sound palette. Render short percussion and pitched layers once, on demand.
+function makeSound(id){
+const rate=24000, tau=2*Math.PI, sine=Math.sin, exp=Math.exp
+let seed=9137, length=0, b=new Float32Array(rate*2)
+function layer(at,d,fn,attack=.001){
+ let start=Math.round(at*rate),n=Math.floor(rate*d)
+ length=Math.max(length,start+n)
+ for(let j=0;j<n;j++){let t=j/rate;b[start+j]+=fn(t,j)*Math.min(1,t/attack,(n-j)/Math.min(.028*rate,n*.22))}
+}
+function tone(at,f,d,g,kind='key'){
+ layer(at,d,t=>{
+ let p=tau*f*t,env=exp(-5*t/d)
+ if(kind==='bell')return g*env*(sine(p)+.34*sine(p*2.012)*exp(-12*t)+.19*sine(p*3.97)*exp(-20*t)+.13*sine(p*.997))
+ if(kind==='round')return g*env*(sine(p+.65*exp(-22*t)*sine(p*2))+.18*sine(2*p))
+ return g*env*(sine(p+.8*exp(-31*t)*sine(p*3))+.16*sine(p*2.005)+.16*sine(p*4.24)*exp(-27*t))
+ },kind==='round'?.006:.002)
+}
+function drop(at,f,d,g){layer(at,d,t=>g*sine(tau*f*(t+.011*(1-exp(-110*t))))*exp(-6*t/d))}
+function air(at,d,g,k=.3,swish=false){
+ let l=0,h=0
+ layer(at,d,t=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0
+ let x=seed/2147483648-1;l+=(x-l)*k;h+=(l-h)*(.12*k)
+ return (l-h)*g*(swish?sine(Math.PI*t/d)**2:exp(-6*t/d))})
+}
+function glint(t,f,g){air(t,.035,.19*g,.92);tone(t,f,.27,.27*g,'bell');tone(t+.008,f*1.455,.17,.11*g,'bell');tone(t+.047,f*1.014,.16,.12*g,'bell')}
+function pop(t,f,g){drop(t,f,.095,.33*g);air(t,.027,.15*g,.66)}
+function chord(ns,dt,g,k='key',start=0){ns.forEach((x,j)=>tone(start+j*dt,440*2**((x-69)/12),.55,g*(1-.055*j),k))}
+if(id==='tap'){pop(0,375,.53);tone(.005,830,.042,.053)}
+else if(id==='nav'){air(0,.135,.16,.16,true);pop(.022,315,.52);tone(.04,622,.12,.09,'round')}
+else if(id==='close'){pop(0,295,.45);air(.01,.105,.1,.18,true)}
+else if(id==='plus'||id==='minus'){pop(0,id==='plus'?518:345,.55);tone(.012,id==='plus'?784:523,.089,.075)}
+else if(id==='start'){air(0,.31,.27,.15,true);drop(.04,147,.25,.29);chord([62,69,74,78],.063,.21,'key',.058);glint(.28,1174,.36)}
+else if(id.startsWith('sale')){let f=[784,880,1046.5,1174.7,1318.5][+id.slice(-1)];pop(0,f/3,.43);glint(.015,f,.51)}
+else if(id==='register'){
+ drop(0,123,.18,.41);air(.003,.082,.38,.74)
+ for(let j=0;j<6;j++)pop(.035+j*.015,300+j*34,.44)
+ air(.04,.16,.29,.34,true);drop(.169,182,.15,.34);glint(.1,1318,.86);tone(.104,2637,.58,.07,'bell')
+}
+else if(id==='cost'){air(0,.058,.11,.65);drop(0,260,.095,.19);drop(.025,184,.08,.11)}
+else if(id==='paper'){air(0,.14,.21,.55,true);for(let j=0;j<5;j++)pop(.022*j,440+j*10,.33);drop(.126,192,.13,.23)}
+else if(id==='bank'){tone(0,392,.35,.18,'round');air(.004,.16,.18,.18,true);chord([71,78,83],.074,.2,'bell',.04)}
+else if(id==='stock'){air(0,.15,.26,.23,true);drop(.078,126,.2,.42);air(.08,.08,.29,.69);pop(.168,258,.93);tone(.2,587,.19,.14)}
+else if(id==='alert'){chord([76,71],.135,.28,'round');tone(.13,392,.33,.14);air(0,.06,.09)}
+else if(id==='warning'){pop(0,220,.85);tone(0,440,.21,.2,'round');tone(.16,370,.28,.21,'round')}
+else if(id==='profit'){drop(0,131,.29,.28);chord([60,67,72,76],.077,.225);glint(.25,1568,.46)}
+else if(id==='loss'){chord([60,55,52],.135,.215,'round');tone(.275,130.81,.46,.17,'round')}
+else if(id==='reward'){glint(0,988,.72);glint(.083,1175,.75);glint(.176,1480,.74);chord([59,66,71],.025,.15,'round',.13)}
+else if(id==='level'){air(0,.49,.32,.19,true);chord([55,62,67,71,74,79],.082,.235,'key');chord([55,62,71,79],.014,.146,'round',.53);glint(.604,1760,.64);tone(.645,1175,.72,.105,'bell')}
+else if(id==='build'){drop(0,106,.23,.43);pop(.083,224,.74);air(.03,.33,.34,.15,true);chord([62,69,78,81],.071,.235,'key',.14);glint(.425,1479,.68)}
+else if(id==='staff'){pop(0,294,.7);chord([66,73,78],.06,.19,'round',.028)}
+else if(id==='message'){tone(0,784,.28,.19,'round');tone(.085,1046.5,.36,.18,'bell')}
+else throw Error('Unknown SFX '+id)
+let channels=[0,1].map(side=>{
+ let out=new Float32Array(length+5300)
+ for(let i=0;i<out.length;i++){let x=b[i]||0
+ for(let n=1;n<=4;n++)x+=(b[i-n*(713+side*151+n*37)]||0)*(.105/n)
+ out[i]=Math.tanh(x*1.22)*.82}
+ return out})
+return channels
+}
+const mixKey='wio.mix.v1',sounds=new Map()
+let mix={volume:58,muted:g.sound===false},bus,lastNote=0,lastHit=0
+try{let v=JSON.parse(localStorage.getItem(mixKey));if(v&&Number.isFinite(v.volume))mix={volume:clamp6(v.volume),muted:!!v.muted}}catch{}
+function armSound(){
+ if(typeof window==='undefined'||document.hidden||mix.muted||!mix.volume)return
+ try{
+ if(!audio5){let A=window.AudioContext||window.webkitAudioContext;if(!A)return
+ audio5=new A({latencyHint:'interactive'});bus=audio5.createGain();bus.gain.value=mix.volume/100;let limiter=audio5.createDynamicsCompressor()
+ limiter.threshold.value=-7;limiter.knee.value=5;limiter.ratio.value=8;limiter.attack.value=.002;limiter.release.value=.12
+ bus.connect(limiter);limiter.connect(audio5.destination)}
+ if(audio5.state==='suspended'||audio5.state==='interrupted')audio5.resume().catch(()=>{})
+ }catch{}
+}
+function cue(id,preview=false){
+ if(!audio5||!bus||mix.muted||!mix.volume||document.hidden)return
+ try{
+ let t=audio5.currentTime
+ if(!preview&&['tap','nav','close','cost','plus','minus'].includes(id)&&t-lastHit<.052&&lastHit)return
+ if(!preview&&id==='level'&&lastNote&&t-lastNote<1.7)return
+ if(id==='level')lastNote=t
+ lastHit=t
+ if(!sounds.has(id)){
+ let pair=makeSound(id),data=audio5.createBuffer(2,pair[0].length,24000)
+ pair.forEach((a,j)=>data.getChannelData(j).set(a));sounds.set(id,data)}
+ let src=audio5.createBufferSource();src.buffer=sounds.get(id);src.connect(bus);src.start()
+ }catch{}
+}
+function storeMix(){
+ try{localStorage.setItem(mixKey,JSON.stringify(mix))}catch{}
+ armSound()
+ if(bus)bus.gain.setTargetAtTime(mix.muted?0:mix.volume/100,audio5.currentTime,.012)
+ let el=$('#soundButton');if(el){el.innerHTML=speaker();el.setAttribute('aria-label','Sound settings · '+(mix.muted||!mix.volume?'Muted':mix.volume+'%'))}
+}
+function speaker(){return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="'+(mix.muted||!mix.volume?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8m3-11q7 7 0 14')+'"/></svg>'}
+function soundIcon(){return '<button id="soundButton" aria-label="Sound settings · '+(mix.muted||!mix.volume?'Muted':mix.volume+'%')+'" onclick="audioPanel()">'+speaker()+'</button>'}
+function changeMix(n){
+ mix.volume=clamp6(+n);mix.muted=!mix.volume;storeMix()
+ $('#volumeLabel').textContent=mix.volume+'%';$('#muteMix').textContent=mix.muted?'Enable sound':'Mute sound'
+}
+function toggleMix(){if(mix.muted||!mix.volume){changeMix(mix.volume||58);$('#mixSlider').value=mix.volume;cue('bank',true)}else{mix.muted=true;storeMix();$('#muteMix').textContent='Enable sound'}}
+function hear(id){if(mix.muted||!mix.volume)toggleMixQuiet();cue(id,true)}
+function toggleMixQuiet(){changeMix(mix.volume||58);$('#mixSlider').value=mix.volume}
+function audioPanel(){
+ closeBox()
+ modal('<div class=kicker>GAME AUDIO</div><h2>Sound effects</h2><div class=row><label for=mixSlider>Volume</label><b id=volumeLabel>'+mix.volume+'%</b></div><input id=mixSlider type=range min=0 max=100 value="'+mix.volume+'" oninput="changeMix(this.value)" onchange="cue(\'sale2\',true)"><button id=muteMix class="wide primary" onclick="toggleMix()">'+(mix.muted||!mix.volume?'Enable sound':'Mute sound')+'</button><h3>Preview sounds</h3><small>Playing a sample enables game sound.</small><div class=samples>'+[['register','Cash register'],['stock','Delivery'],['profit','Profit'],['loss','Loss'],['bank','Transfer'],['alert','Alert'],['build','Upgrade'],['level','Level up']].map(([a,b])=>btn('▷ '+b,"hear('"+a+"')")).join('')+'</div>')
+}
+document.addEventListener('pointerdown',armSound,{passive:true,capture:true})
+document.addEventListener('keydown',armSound,true)
+document.addEventListener('visibilitychange',()=>{if(audio5){if(document.hidden)audio5.suspend().catch(()=>{});else armSound()}})
+document.addEventListener('click',ev=>{
+ armSound()
+ const b=ev.target.closest('button');if(!b||b.disabled)return
+ let a=b.getAttribute('onclick')||''
+ if(a.startsWith("phone('messages'")&&g.world?.unread)return
+ if(/^(hear|toggleMix|advance|lease6|respond5|begin5|order6|transfer|collect|claimBadge|dividend6|invoice|staff6|upgrade|quest6|luxBuy|style6|decide|finishCount|borrow|modify|skip5)/.test(a))return
+ cue(/^(go|phone|audioPanel|district|zoomCity|alerts)/.test(a)?'nav':/^(closeBox|nextPlan)/.test(a)?'close':'tap')
+},true)
+
+
 function practice5(){
 if(g.sandbox||g.pending)return
 let orig=g;g=fresh();g.sandbox=orig;g.started=true;g.day=5;g.shops=[shop(0,0)];g.shops[0].stock=65;g.cash=35000;go(0);begin5()}
@@ -402,17 +518,17 @@ if(g.prizes)w.push(['Collect '+money(g.prizes)+' in rewards','go(4)'])
 return w}
 function alerts(){
 let w=warnings()
-modal('<div class=kicker>DAY '+g.day+'</div><h2>Business alerts</h2>'+(w.length?w.map(([t,a])=>btn(t+' →',a,'wide')).join(''):'<p>You’re all caught up.</p>')+btn('Sound · '+(g.sound?'On':'Off'),'g.sound=!g.sound;save();ding();alerts()','wide'))}
-function eventBox(){if(!due())return;closeBox();modal(opportunity());ding(520)}
+modal('<div class=kicker>DAY '+g.day+'</div><h2>Business alerts</h2>'+(w.length?w.map(([t,a])=>btn(t+' →',a,'wide')).join(''):'<p>You’re all caught up.</p>')+btn('Sound settings','audioPanel()','wide'))}
+function eventBox(){if(!due())return;closeBox();modal(opportunity());cue('alert')}
 function prompt5(){
 if(g.sandbox||g.guide||g.pending||!g.started||!g.shops.length)return
 let soon=forecast6(g).filter(v=>v.due-g.day<=3),total=sum6(soon.map(v=>v.amount))
 if((g.day-1)%30===0&&g.world.paid){celebrate('Month complete');return modal('<div class=month6><h2>Month '+((g.day-1)/30)+' closed</h2><b>'+money(g.world.month)+' profit</b></div>'+line('Cash',money(g.cash))+action6('Review payments','dues'))}
-if(total>g.cash&&soon.length)return modal('<h2>Payment shortfall</h2>'+line('Next four days',money(total))+line('Shortfall',money(total-g.cash))+action6('See calendar','dues')+action6('Savings & financing','bank'))
+if(total>g.cash&&soon.length)cue('warning');if(total>g.cash&&soon.length)return modal('<h2>Payment shortfall</h2>'+line('Next four days',money(total))+line('Shortfall',money(total-g.cash))+action6('See calendar','dues')+action6('Savings & financing','bank'))
 if(due())return eventBox()
 let r=g.history[0]
-if(r?.unlock&&g.prizes){ding(990);modal('<div class=kicker>★ LEVEL '+rank()+'</div><h2>'+r.unlock+' unlocked</h2>'+reward().replace('collect()','closeBox();collect()'));return}
-if(g.shops.some(s=>!s.stock)||g.cash<0)alerts()}
+if(r?.unlock&&g.prizes){cue('level');modal('<div class=kicker>★ LEVEL '+rank()+'</div><h2>'+r.unlock+' unlocked</h2>'+reward().replace('collect()','closeBox();collect()'));return}
+if(g.shops.some(s=>!s.stock)||g.cash<0){cue('warning');alerts()}}
 function random5(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 function preview5(){
 let x=JSON.parse(JSON.stringify({...g,history:[],previous:null,sandbox:g.sandbox?true:null}))
@@ -426,7 +542,7 @@ session5={...preview5(),ms:a.answered?5000:0,prev:0,last:0}
 $('main').inert=true;$('footer').inert=true
 let v=$('#stage5');v.hidden=false
 v.innerHTML='<section class=cinema><div class=row><b>Day '+g.day+' · Dubai</b>'+btn('Skip animation','skip5()','skip')+'</div><h1 id=time5>08:00</h1><p id=status5>Doors open</p>'+town(true)+'<div class=row><div><small>Sales so far</small><strong id=sum5>AED 0</strong></div><div><small>Orders</small><strong id=orders5>0</strong></div></div><progress id=timeline5 max=11000 value=0></progress><div id=ask5></div></section>'
-ding();if(reduced())skip5();else clock5=requestAnimationFrame(run5)}
+cue('start');if(reduced())skip5();else clock5=requestAnimationFrame(run5)}
 function run5(t){
 let q=session5;if(!q||q.paused)return
 if(q.prev)q.ms+=Math.min(t-q.prev,200)
@@ -436,7 +552,7 @@ $('#time5').textContent=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(m
 $('#status5').textContent=['Opening shift','Morning orders','Lunch rush','Afternoon trade','Evening rush','Closing the tills'][k]
 $('#sum5').textContent=money(cash);$('#orders5').textContent=fmt(sold);$('#timeline5').value=q.ms
 $('#stage5 .twilight').style.opacity=Math.max(0,(f-.64)*1.45)
-if(q.bucket!==Math.floor(f*10)){if(cash>q.last){$('#stage5 #salesBurst').innerHTML='<b>+ '+money(cash-q.last)+'</b>';ding(620+k*90)}q.bucket=Math.floor(f*10);q.last=cash}
+if(q.bucket!==Math.floor(f*10)){if(cash>q.last){$('#stage5 #salesBurst').innerHTML='<b>+ '+money(cash-q.last)+'</b>';cue('sale'+Math.min(k,4))}q.bucket=Math.floor(f*10);q.last=cash}
 if(q.ms>=4320&&!g.shift.answered&&!g.shift.guide)return question5()
 if(f>=1)return settle5()
 clock5=requestAnimationFrame(run5)}
@@ -446,13 +562,13 @@ let j=q.shops.findIndex(s=>s.lost>0);if(j<0)j=0
 let s=g.shops[j],lost=q.shops[j].lost,low=lost&&s.stock<=cap(s),key=low?'restock':lost?'capacity':'promo',n=types[s.t][4],fee=low?40:lost?95:65,p=fee+(low?n*cost(s):0)
 q.option={key,j,fee,n,p};$('#time5').textContent='13:30';$('#status5').textContent='Lunch rush · Paused'
 $('#stage5 .skip').hidden=true
-$('#ask5').innerHTML='<div class=callout role=alertdialog aria-label="Trading decision"><div class=kicker>LIVE ALERT · '+areas[s.a][0]+'</div><h2>'+(low?'Stock running low':lost?'The queue is growing':'A chance to boost sales')+'</h2><p>'+types[s.t][0]+' · '+(low?'Get '+n+' units now. Includes AED 40 rush delivery.':lost?'Add 40% capacity for this shift with an extra counter.':'Run a flash promotion for 20% more demand today.')+'</p>'+btn((low?'Restock':lost?'Open counter':'Promote')+' · '+money(p),'respond5(true)','wide primary',p>g.cash)+btn('Continue without spending','respond5(false)','wide')+'</div>';ding(880)}
+$('#ask5').innerHTML='<div class=callout role=alertdialog aria-label="Trading decision"><div class=kicker>LIVE ALERT · '+areas[s.a][0]+'</div><h2>'+(low?'Stock running low':lost?'The queue is growing':'A chance to boost sales')+'</h2><p>'+types[s.t][0]+' · '+(low?'Get '+n+' units now. Includes AED 40 rush delivery.':lost?'Add 40% capacity for this shift with an extra counter.':'Run a flash promotion for 20% more demand today.')+'</p>'+btn((low?'Restock':lost?'Open counter':'Promote')+' · '+money(p),'respond5(true)','wide primary',p>g.cash)+btn('Continue without spending','respond5(false)','wide')+'</div>';cue('alert')}
 function respond5(yes){
 let q=session5;if(!q?.paused||g.shift.answered)return
 let a=q.option,s=g.shops[a.j]
 if(yes&&g.cash<a.p)return
 if(yes){if(a.key==='restock'){s.stock+=a.n;g.cash-=a.n*cost(s)}g.shift.action=a}
-g.shift.answered=true;save()
+if(!q.skip)cue(!yes?'close':a.key==='restock'?'stock':'staff');g.shift.answered=true;save()
 let updated=preview5()
 q.r=updated.r;q.shops=updated.shops;q.paused=false;q.prev=0
 $('#ask5').innerHTML='';$('#stage5 .skip').hidden=false
@@ -462,7 +578,7 @@ function settle5(){
 if(!session5||!g.shift)return
 cancelAnimationFrame(clock5);session5=null
 let a=g.shift;tick(g,a.guide?()=>.5:random5(a.seed));if(a.guide)g.guide++;delete g.shift;g.pending=true;save()
-$('#stage5').hidden=true;$('#stage5').innerHTML='';ding(880);receipt()}
+$('#stage5').hidden=true;$('#stage5').innerHTML='';cue('paper');receipt()}
 
 
 const people6=['Ahmed','Sara','Daniel','Maha','Omar','Ria','Hana','Ibrahim','Farah','Sam','Aisha','Bilal','Jana','Luis','Noor','Rami']
@@ -548,7 +664,7 @@ w.news.unshift({d,text:(r.event||'Dubai market closes')+' · '+r.units+' orders 
 
 let screen6='home',branch6=0,filter6=-1
 const apps6=[['bank','Wio','◈'],['messages','Messages','✉'],['property','Properties','⌂'],['team','Careers','♟'],['news','News','▤'],['supply','Suppliers','▦'],['reviews','Reviews','★'],['rivals','Rankings','♛'],['dues','Calendar','◷'],['personal','Personal','♢'],['brand','Studio','✦'],['mission','Missions','⚑']]
-function phone(k='home',j=0){screen6=k;branch6=j;if(k==='messages')g.world.unread=false;go(6)}
+function phone(k='home',j=0){if(k==='messages'&&g.world.unread)cue('message');screen6=k;branch6=j;if(k==='messages')g.world.unread=false;go(6)}
 function action6(label,k,j=0,cls='wide'){return btn(label,"phone('"+k+"',"+j+")",cls)}
 function devices(){
 let w=g.world,s=g.shops[branch6],a=apps6.find(v=>v[0]===screen6)
@@ -574,7 +690,7 @@ function partner6(){if(g.world.partner||g.cash<3000)return;g.cash-=3000;g.world.
 function order6(j){let s=g.shops[branch6],w=g.world,n=types[s.t][4]*(j===2?3:1),p=n*cost(s)
 if(j===1){if(w.dues[0]+p>8000)return;w.dues[0]+=p}else{if(g.cash<p)return;g.cash-=p}
 let extra=Math.floor(n*((j===2?.1:0)+(w.partner?.1:0)+(s.warehouse?.15:0)))
-s.stock+=n+extra;s.gift=(s.gift||0)+extra;render();msg('Received '+(n+extra)+' units')}
+s.stock+=n+extra;s.gift=(s.gift||0)+extra;render();cue('stock');msg('Received '+(n+extra)+' units')}
 function profile(e){return '<div class=row><span class=face6 style="background:'+colors6[e.id%6]+'">'+['👨🏽','👩🏽','👨🏻','👩🏻','🧑🏾','👩🏿'][e.id%6]+'</span><div><h3>'+e.name+(e.lead?' · Lead':'')+'</h3><small>'+money(e.pay*30)+' / month</small></div></div>'+stats(['Speed',e.speed],['Service',e.service],['Reliability',e.reliable])}
 function candidates(){return [0,1,2].map(j=>worker(g.world.staff+Math.floor(g.day/3)*3+j,false))}
 function careers(s){return '<h2>Team · '+s.team.length+'</h2>'+s.team.map((e,j)=>card(profile(e)+line('Morale '+e.mood+'%',e.sick?'Sick leave':e.exp+' days worked')+(e.ask?'<div class=notice>Raise requested. Unresolved requests reduce morale.</div>':'')+btn('Train · AED 350','staff6('+j+',0)','wide',g.cash<350||e.speed>=100&&e.service>=100)+btn('Raise · +AED 300/month','staff6('+j+',1)','wide')+btn('Promote · +AED 600/month','staff6('+j+',2)','wide',e.lead||e.exp<3)+btn('Release employee','staff6('+j+',3)','wide',s.team.length===1))).join('')+'<h2>Recruitment</h2>'+candidates().map((e,j)=>card(profile(e)+btn('Hire '+e.name,'staff6('+j+',4)','primary wide',s.staff>=100))).join('')}
@@ -583,7 +699,7 @@ if(k===4){if(s.staff>=100)return;let a=candidates()[j];a.id=g.world.staff++;s.te
 if(k===0){if(g.cash<350)return;g.cash-=350;e.service=clamp6(e.service+8);e.speed=clamp6(e.speed+8)}
 if(k===1||k===2){if(k===2){if(e.lead||e.exp<3)return;e.lead=true}e.pay+=10*k;e.mood=clamp6(e.mood+20);e.ask=false}
 if(k===3&&s.team.length>1){s.team.splice(j,1);s.staff--}
-render();msg(['Training complete','Raise approved','Promoted','Team updated','New employee hired'][k])}
+render();cue(k===3?'close':'staff');msg(['Training complete','Raise approved','Promoted','Team updated','New employee hired'][k])}
 function review6(){return '<h2>Customer feedback</h2>'+g.shops.map(s=>line(title6(s),s.stars.toFixed(1)+' ★')).join('')+g.world.reviews.map((r,j)=>card('<b>'+r.who+' · '+'★'.repeat(r.grade)+'</b><p>'+r.name+' · Day '+r.day+'</p>'+r.text+(r.reply?'<p>'+r.reply+'</p>':g.shops.some(x=>x.uid===r.id)?btn('Reply','reply6('+j+',0)','wide')+btn('Refund AED 50','reply6('+j+',50)','wide',g.cash<50||r.grade>3):''))).join('')}
 function reply6(j,p){let r=g.world.reviews[j],s=g.shops.find(x=>x.uid===r.id);if(!s||r.reply||g.cash<p&&p)return;r.reply=p?'Refund sent with our apologies.':'Thank you for the feedback. Our team is listening.';g.cash-=p;s.rep=clamp6(s.rep+(p?5:1));s.stars=Math.min(5,s.stars+(p?.15:.03));render();msg('Reputation improved')}
 function ranking(){let w=g.world
@@ -604,7 +720,7 @@ function wealth6(){let w=g.world;return w.personal+sum6(w.items.map(j=>lux6[j][1
 function net6(){return wealth6()+g.cash+g.save+sum6(g.shops.map(resale))-sum6(g.world.dues)-(g.debt||0)}
 function personal6(){let w=g.world
 return '<div class=hero><small>Wio Personal · simulated</small><strong>'+money(w.personal)+'</strong>Personal assets & cash · '+money(wealth6())+'</div>'+card(line('Combined net worth',money(net6()))+line('Business cash',money(g.cash))+'<p>Dividends move cash out of your business. Retain enough for upcoming bills.</p><input type=number id=div6 placeholder="Amount in AED">'+btn('Withdraw dividend','dividend6(1)','wide primary')+btn('Reinvest in business','dividend6(-1)','wide'))+'<h2>Lifestyle</h2><p>Assets count at purchase value. The private investment pays AED 250 every 30 days in this simulation.</p>'+lux6.map(([n,p],j)=>card('<h3>'+n+'</h3>'+btn(w.items.includes(j)?'Owned':money(p),'luxBuy('+j+')','wide',w.items.includes(j)||w.personal<p))).join('')}
-function dividend6(d){let n=Number($('#div6').value);if(!Number.isSafeInteger(n)||n<=0||n>(d>0?g.cash:g.world.personal))return msg('Check the available balance');g.cash-=n*d;g.world.personal+=n*d;render();ding()}
+function dividend6(d){let n=Number($('#div6').value);if(!Number.isSafeInteger(n)||n<=0||n>(d>0?g.cash:g.world.personal))return msg('Check the available balance');g.cash-=n*d;g.world.personal+=n*d;render();cue('bank')}
 function luxBuy(j){let w=g.world,p=lux6[j][1];if(w.personal<p||w.items.includes(j))return;w.personal-=p;w.items.push(j);render();celebrate(lux6[j][0])}
 function studio(s){
 return card(shopArt(s)+'<h3>Brand studio</h3><input id=brand6 maxlength=22 value="'+title6(s)+'"><label>Logo</label><select id=logo6>'+logos6.map((x,k)=>'<option value="'+k+'" '+(s.logo===k?'selected':'')+'>'+x+'</option>').join('')+'</select><label>Storefront colour</label><select id=color6>'+colors6.map((x,k)=>'<option value="'+k+'" '+(s.color===k?'selected':'')+'>'+['Apricot','Mint','Violet','Rose','Ocean','Honey'][k]+'</option>').join('')+'</select><input id=signature6 maxlength=22 placeholder="Signature product or service" value="'+(s.signature||'')+'"><p>A signature offering adds 6% demand.</p>'+btn('Apply identity','style6()','wide primary')+btn(s.decor?'Interior upgraded':'Renovate interior · +7% demand · AED 1,500','decor6()','wide',s.decor||g.cash<1500)+btn('Franchise this brand','franchise6()','wide',s.rep<90)+'<small>Franchising requires 90 reputation. A new location inherits your identity and signature offering.</small>')}
@@ -645,7 +761,7 @@ function quest6(j){let w=g.world,{m,goals}=missions6(false),p=150
 if(j===-1){if(!w.challenge||w.daily===g.day)return;w.daily=g.day}
 else{if(m!==j||goals[j][2]<goals[j][3])return;w.claimed.push(j);p=goals[j][4]}
 g.cash+=p;render();celebrate('+'+money(p))}
-function celebrate(t){msg(t);ding(970);let layer=$('#party6');if(!layer)return
+function celebrate(t){msg(t);cue(/tier|upgrade|✂|acquisition|interior/i.test(t)?'build':'reward');let layer=$('#party6');if(!layer)return
 layer.innerHTML=Array.from({length:22},(_,j)=>'<i style="left:'+((j*71)%100)+'%;background:'+colors6[j%6]+';animation-delay:'+(j%5)*.08+'s"></i>').join('');setTimeout(()=>layer.innerHTML='',1800)}
 
 
