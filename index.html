@@ -24,6 +24,23 @@ h1,h2,h3,p{margin:0 0 9px}h1,h2{letter-spacing:-1px;line-height:1.12}h1{font-siz
 .invoice .row:last-child{border:0;font-size:19px;padding:12px 0;color:#5615cd}
 @media(max-width:360px){.catalogCard strong,.trio button{font-size:11px}.duo button{padding:5px}}
 
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:#f3efff;border-radius:16px;padding:15px 10px;font-size:12px;margin:16px 0;color:#695a83}.route b{display:block;color:#261b41;margin:3px 0}.route i{font:700 22px system-ui;color:#6019ee}.success{display:grid;place-items:center;height:60px;width:60px;background:#baffde;color:#006b46;border-radius:50%;font-size:32px;margin-bottom:14px}.opening{position:relative;overflow:hidden}.opening i{position:absolute;top:-15px;width:6px;height:12px;pointer-events:none}.fundInfo{padding:13px 15px;border-radius:16px;margin:10px 0;background:#f4f0ff}.fundInfo p{margin:6px 0 0;font-size:13px}.fundInfo .split{color:#4813bc}
+@media(prefers-reduced-motion:no-preference){
+@keyframes springIn{0%{opacity:0;transform:translateY(18px) scale(.85)}70%{transform:translateY(-3px) scale(1.025)}100%{opacity:1;transform:none}}
+@keyframes driftDown{to{transform:translate(12px,320px) rotate(520deg)}}
+@keyframes hoverGear{50%{transform:translateY(-4px)}}
+@keyframes sendArrow{0%{transform:translateX(-6px);opacity:.4}100%{transform:translateX(6px);opacity:1}}
+@keyframes lightTrace{0%{transform:translateX(-130%) skew(-25deg)}100%{transform:translateX(180%) skew(-25deg)}}
+.route i{animation:sendArrow 1s ease-in-out infinite alternate}
+.opening i{animation:driftDown 1.45s ease-in both}
+.success,.opening .asset,.feature .asset,.catalogCard,.sample{animation:springIn .42s both}
+.opening .asset:nth-child(2),.catalogCard:nth-child(2){animation-delay:.07s}.catalogCard:nth-child(3){animation-delay:.14s}
+.feature .asset{animation:springIn .4s both,hoverGear 3s .42s ease-in-out infinite}
+.catalogCard .asset{transition:transform .22s}.catalogCard:hover .asset{transform:scale(1.04)}
+.catalogCard.chosen{position:relative;overflow:hidden}.catalogCard.chosen:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent,#ffffff40,transparent);animation:lightTrace .75s both}
+.invoice .row{animation:up .35s both}.invoice .row:nth-child(2){animation-delay:.05s}.invoice .row:nth-child(3){animation-delay:.10s}.invoice .row:last-child{animation-delay:.2s}
+dialog[open]::backdrop{animation:fadeGlass .25s both}@keyframes fadeGlass{from{opacity:0}}}
+
 </style>
 <div id=map><div id=world></div></div><header id=topbar></header><div id=zoom></div><div id=hint></div><footer id=dock></footer><dialog id=sheet></dialog>
 <script>
@@ -120,7 +137,7 @@ function estimate(s,noise=1){
  return {name,demand,cups,sales,beans,pay,rent,net:sales-beans-pay-rent,capacity,labor,machine}
 }
 
-function moveCash(n){if(!Number.isSafeInteger(n)||!n||(n>0&&n>g.cash)||-n>g.fund)return false;post(n>0?'To expansion fund':'From expansion fund',-n);g.fund+=n;save();return true}
+function moveCash(n){if(!Number.isSafeInteger(n)||!n||(n>0&&n>g.cash)||-n>g.fund)return false;return commit(()=>{post(n>0?'To expansion fund':'From expansion fund',-n);g.fund+=n})}
 function settle(persist=true){
  if(!g.shops.length)return
  const rows=g.shops.map(s=>estimate(s,.88+Math.random()*.24)),sum=k=>rows.reduce((a,b)=>a+b[k],0)
@@ -319,6 +336,7 @@ function checkout(amountDue,fromFund){
  }))return
  draft=null;paint();cue('level')
  panel(d.existing?'Renovation complete':'Grand opening','<h2>'+sites[i][0]+(d.existing?' updated':' is open')+'</h2>'+interior(s)+row('Paid today',aed(total))+row('Available balance',aed(g.cash))+cta('Manage café','site('+i+')')+btn('Return to map','closePanel()','wide soft'))
+ celebrateBuild()
 }
 function studio(i){setup(i,false,1)}
 function equipment(i){setup(i,false,2)}
@@ -377,7 +395,7 @@ function trade(){
  panel('Closing report · Day '+r.day,'<h2>Today’s takings</h2><div class=hero><small>Running total</small><h2 id=total>AED 0</h2></div><div id=lines></div><div id=finish>'+btn('Show full report','finishReport()','wide soft')+'</div>')
  let i=0,sum=0
  reportTimer=setInterval(()=>{if(i===4)return finishReport()
- let [name,n]=r.items[i++];sum+=n;$('#total').textContent=aed(sum);$('#lines').insertAdjacentHTML('beforeend','<div class=reveal>'+row(name,amount(n))+'</div>');cue(i===1?'sale3':'cost')},480)
+ let [name,n]=r.items[i++];sum+=n;countCash($('#total'),sum-n,sum,325);$('#lines').insertAdjacentHTML('beforeend','<div class=reveal>'+row(name,amount(n))+'</div>');cue(i===1?'sale3':'cost')},480)
 }
 function breakdown(r){return r.rows.map(a=>row('<b>'+a.name+'</b><small>'+a.cups+' served · '+(a.demand-a.cups)+' missed</small>',amount(a.net))).join('')}
 function finishReport(){
@@ -389,14 +407,51 @@ function reports(){let rs=g.reports.slice(0,7).reverse(),max=Math.max(1,...rs.ma
 function ledger(n){return g.log.slice(0,n).map(([d,t,v])=>row('<span>'+t+'<small>Day '+d+' · Settled</small></span>',amount(v))).join('')}
 function bank(){
  let last=g.reports[0]
- panel('Simulated account · AED','<h2><span class="logo purple">wio</span> Business</h2><p>Café District LLC · Dubai</p><div class=hero><small>Available balance</small><h2>'+aed(g.cash)+'</h2><div class=split><span>Current account</span><b>•••• 2048</b></div></div><div class=opts>'+btn(icon('send')+'Save','transfer(1)')+btn(icon('receive')+'Withdraw','transfer(-1)')+btn(icon('bill')+'Activity','activity()')+'</div>'+btn('Account statements','archive()','wide soft')+'<h3>Saving Space</h3>'+btn('<div>Expansion fund<small>Reserved for your next café</small></div>'+aed(g.fund)+' ›','transfer(1)','row cell')+(last?'<h3>Cash flow · Day '+last.day+'</h3><div class=split><div><small>Sales in</small>'+amount(last.items[0][1])+'</div><div><small>Costs out</small>'+amount(last.net-last.items[0][1])+'</div><div><small>Net</small>'+amount(last.net)+'</div></div>':'')+'<h3>Recent transactions</h3>'+ledger(4)+soon(icon('card')+' Business cards')+soon('Invoices & payment links')+'<small>Game simulation only · No real banking services.</small>')
+ panel('Simulated account · AED','<h2><span class="logo purple">wio</span> Business</h2><p>Café District LLC · Dubai</p><div class=hero><small>Available to spend</small><h2>'+aed(g.cash)+'</h2><div class=split><span>Current account</span><b>•••• 2048</b></div></div><div class=fundInfo><div class=split><b>Expansion fund</b><b>'+aed(g.fund)+'</b></div><p>Money reserved for opening cafés. Move it back to spend it on everyday costs.</p></div><div class=opts>'+btn(icon('send')+'Set aside','transfer(1)')+btn(icon('receive')+'Move back','transfer(-1)')+btn(icon('bill')+'Activity','activity()')+'</div>'+row('Total cash',aed(g.cash+g.fund))+btn('Account statements','archive()','wide soft')+(last?'<h3>Cash flow · Day '+last.day+'</h3><div class=split><div><small>Sales in</small>'+amount(last.items[0][1])+'</div><div><small>Costs out</small>'+amount(last.net-last.items[0][1])+'</div><div><small>Net</small>'+amount(last.net)+'</div></div>':'')+'<h3>Recent transactions</h3>'+ledger(4)+soon(icon('card')+' Business cards')+soon('Invoices & payment links')+'<small>Game simulation only · No real banking services.</small>')
 }
 function activity(){panel('Wio Business','<h2>Account activity</h2><p>Latest 120 current account entries</p>'+ledger(120),'bank()')}
-function transfer(dir){
- let limit=dir===1?g.cash:g.fund
- panel('Wio Business · Internal transfer','<h2>'+(dir===1?'Save for expansion':'Withdraw to account')+'</h2><p>Available '+aed(limit)+'</p><label>Amount in AED<input id=amt type=number inputmode=numeric min=1 max="'+limit+'" value="'+Math.max(0,Math.min(1000,limit))+'"></label><p id=error role=alert></p>'+cta('Confirm transfer','confirmMove('+dir+')')+btn(dir===1?'Withdraw instead':'Save instead','transfer('+(-dir)+')','wide soft'),'bank()')
+function previewMove(dir){
+ const n=Number($('#amt').value),max=dir===1?g.cash:g.fund
+ const ok=Number.isSafeInteger(n)&&n>0&&n<=max
+ $('#error').textContent=ok?'':'Choose a whole amount from AED 1 to '+aed(max)+'.'
+ $('#preview').innerHTML=ok?row('Current account',aed(g.cash-dir*n))+row('Expansion fund',aed(g.fund+dir*n)):''
+ $('#moveButton').disabled=!ok
+ $('#moveButton').textContent=ok?'Move '+aed(n)+(dir===1?' to fund':' to account'):'Enter an amount'
 }
-function confirmMove(dir){let n=Number($('#amt').value);if(n>0&&moveCash(n*dir)){cue('bank');paint();bank()}else $('#error').textContent='Enter a whole amount within the available balance.'}
+function transfer(dir){
+ const saving=dir===1,limit=saving?g.cash:g.fund,from=saving?'Current account':'Expansion fund',to=saving?'Expansion fund':'Current account'
+ const back=btn(saving?'Move money back instead':'Set money aside instead','transfer('+(-dir)+')','wide soft')
+ const intro='<h2>'+(saving?'Set money aside':'Move money back')+'</h2><p>'+(saving?'Reserve cash for your next café. You can move it back at any time.':'Return savings to your current account for upgrades, rent or payroll.')+' Your total cash stays the same.</p>'
+ if(limit<1)return panel('Wio Business · Transfer',intro+'<div class=box>'+from+' is '+(limit===0?'empty.':'overdrawn.')+' '+(saving?'Trade to earn cash or move savings back.':'Set aside cash first to use this option.')+'</div>'+back,'bank()')
+ panel('Wio Business · Transfer',intro+'<div class=route><span>From<b>'+from+'</b>'+aed(limit)+'</span><i>→</i><span>To<b>'+to+'</b>'+aed(saving?g.fund:g.cash)+'</span></div><label>Amount in AED<input id=amt type=number inputmode=numeric min=1 max="'+limit+'" value="'+Math.min(1000,limit)+'" oninput="previewMove('+dir+')"></label><div class=opts>'+[25,50,100].map(n=>btn(n===100?'All':n+'%','fractionMove('+dir+','+n+')')).join('')+'</div><small id=error role=alert></small><h3>Balances after transfer</h3><div id=preview aria-live=polite></div><button id=moveButton class="wide primary" onclick="confirmMove('+dir+')">Move</button>'+back,'bank()')
+ previewMove(dir)
+}
+function fractionMove(dir,pct){$('#amt').value=Math.max(1,Math.floor((dir===1?g.cash:g.fund)*pct/100));previewMove(dir)}
+function countCash(el,start,end,duration=550){
+ if(!el||!window.requestAnimationFrame||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){if(el)el.textContent=aed(end);return}
+ let t0=performance.now()
+ function frame(t){if(!el.isConnected)return
+ let f=Math.min(1,Math.max(0,(t-t0)/duration))
+ el.textContent=aed(start+(end-start)*(1-(1-f)**3))
+ if(f<1)requestAnimationFrame(frame)}
+ requestAnimationFrame(frame)
+}
+function confirmMove(dir){
+ const input=$('#amt');if(!input)return
+ const n=Number(input.value)
+ if(!(n>0&&moveCash(n*dir))){if($('#amt'))previewMove(dir);return}
+ cue('bank');paint()
+ panel('Wio Business · Completed','<div class=success>✓</div><h2>'+aed(n)+(dir===1?' set aside':' moved back')+'</h2><p>'+(dir===1?'Current account → Expansion fund':'Expansion fund → Current account')+'</p>'+row('Current account','<span id=afterCash>'+aed(g.cash)+'</span>')+row('Expansion fund','<span id=afterFund>'+aed(g.fund)+'</span>')+row('Total cash · unchanged',aed(g.cash+g.fund))+cta('Back to Wio Business','bank()')+btn('Return to map','closePanel()','wide soft'))
+ countCash($('#afterCash'),g.cash+n*dir,g.cash);countCash($('#afterFund'),g.fund-n*dir,g.fund)
+}
+function celebrateBuild(){
+ const box=sheet.querySelector('.showroom')
+ if(!box?.insertAdjacentHTML)return
+ box.classList.add('opening')
+ box.insertAdjacentHTML('beforeend',Array.from({length:22},(_,j)=>'<i aria-hidden="true" style="left:'+((j*37)%100)+'%;animation-delay:'+((j%6)*.06)+'s;background:'+['#ae91ff','#ffc55b','#61ffd2','#ff83bb'][j%4]+'"></i>').join(''))
+}
+
+
 function more(){panel('Café District · Demo','<h2>Company</h2>'+btn('How to play','welcome()','wide soft')+btn(mix.muted?'Enable sound':'Mute sound','toggleSound()','wide soft')+'<label>Volume<input type=range min=1 max=100 value="'+mix.volume+'" oninput="mix.volume=+this.value;mix.muted=!mix.muted;toggleSoundLevel()" onchange="cue(\'sale2\',true)"></label>' +btn('Real estate','estate()','wide soft')+'<h3>Next chapters</h3>'+soon('Roastery & sourcing')+soon('Head office & managers')+soon('Franchising')+btn('Restart café demo','restart()','wide')+'<small>Unofficial Wio concept · Progress saved on this device.</small>')}
 function toggleSound(){toggleSoundLevel();more()}
 function toggleSoundLevel(){mix.muted=!mix.muted;localStorage.setItem(mixKey,JSON.stringify(mix));armSound();if(bus)bus.gain.value=mix.muted?0:mix.volume/100;}
