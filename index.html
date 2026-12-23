@@ -2003,6 +2003,294 @@ body:has(#sheet[open]) .pin,
 body:has(#sheet[open]) #layerChip {
   visibility: hidden;
 }
+
+#sheet.weekAsk,
+#sheet.weekMode {
+  margin: auto;
+  background: #211937;
+  color: white;
+  border-radius: 0;
+  padding: 0;
+  width: min(100%, 510px);
+  height: 100dvh;
+  max-height: 100dvh;
+  font-variant-numeric: tabular-nums;
+  background:
+    repeating-linear-gradient(90deg, #ffffff02 0 5px, transparent 5px 10px),
+    linear-gradient(#302356, #1f1933 45%);
+}
+#sheet.weekAsk {
+  width: min(86%, 385px);
+  height: fit-content;
+  border: 1px solid #ffffff36;
+  border-radius: 18px;
+}
+#sheet.weekMode::backdrop,
+#sheet.weekAsk::backdrop {
+  background: #110a25a8;
+}
+.weekBar {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #191329;
+  padding: env(safe-area-inset-top) 14px 0;
+  height: calc(66px + env(safe-area-inset-top));
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.07em;
+}
+.weekBar .logo {
+  position: absolute;
+  left: 14px;
+  border-radius: 50%;
+  background: #702bff;
+  text-transform: lowercase;
+  font-size: 19px;
+  letter-spacing: -1.5px;
+  padding: 10px 5px;
+  width: 39px;
+  text-align: center;
+}
+.weekBar button {
+  position: absolute;
+  right: 5px;
+  background: none;
+}
+.weekAsk .weekBar {
+  justify-content: start;
+  padding: 0 18px;
+  height: 53px;
+}
+.weekQuestion,
+.weekOptions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 23px 18px;
+  justify-content: space-evenly;
+}
+.weekQuestion {
+  background: #1713219c;
+  font-size: 14px;
+}
+.weekQuestion small {
+  color: #cbb8ff;
+  margin-top: 7px;
+}
+.weekOptions button {
+  min-width: 38%;
+  border-radius: 12px;
+  background: #493d64;
+}
+.weekOptions .primary {
+  background: #702bff;
+}
+.weekPage {
+  padding: 0 5% calc(32px + env(safe-area-inset-bottom));
+}
+.weekCount {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: right;
+  gap: 8px;
+  padding: clamp(36px, 6vh, 60px) 0 24px;
+  background: none;
+  border-radius: 0;
+  font-weight: 400;
+}
+.weekCount span {
+  display: block;
+  text-transform: uppercase;
+  font-size: clamp(9px, 2.7vw, 12px);
+  letter-spacing: 0.03em;
+  color: #c3b6df;
+}
+.weekCount b {
+  display: block;
+  letter-spacing: -0.045em;
+  font-size: clamp(17px, 5.3vw, 26px);
+  font-weight: 550;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.weekCount small {
+  margin-top: 3px;
+  color: #ddcef9;
+  font-size: 10px;
+  visibility: hidden;
+}
+.counted .weekCount small {
+  visibility: visible;
+}
+.counted .weekCount {
+  cursor: default;
+}
+.weekFlows {
+  font-size: 13px;
+  color: #c6badd;
+  padding: 0 8% 34px;
+}
+.weekFlows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 0;
+}
+.weekFlows b {
+  font-weight: 500;
+  color: white;
+}
+.weekFlows > div:last-child {
+  border-top: 1px solid #ffffff4a;
+  padding-top: 8px;
+  margin-top: 7px;
+  color: white;
+}
+.weekPaper {
+  background: #f7f5e9;
+  color: #1c1922;
+  padding: 12px 3%;
+  box-shadow: 0 6px 20px #0c072252;
+}
+.weekMast {
+  text-align: center;
+  font:
+    700 clamp(22px, 7.4vw, 38px) / 1.05 Georgia,
+    serif;
+  text-transform: uppercase;
+  letter-spacing: -0.054em;
+  white-space: nowrap;
+  transform: scaleX(0.87);
+  width: 115%;
+  margin-left: -7.5%;
+}
+.weekDateline {
+  display: flex;
+  justify-content: space-between;
+  margin: 3px 0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.weekPaper nav {
+  display: flex;
+  border-top: 3px double;
+  border-bottom: 1px solid;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.weekPaper nav button {
+  background: none;
+  font-size: clamp(10px, 2.9vw, 14px);
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  padding: 12px 1.3% 9px;
+  font-weight: 500;
+}
+.weekPaper nav button[aria-pressed="true"] {
+  border-color: #6726e8;
+  color: #5414cb;
+  font-weight: 800;
+}
+#weekColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+#weekColumns > div {
+  padding: 0 9% 0 5%;
+}
+#weekColumns > div + div {
+  border-left: 1px solid #221c213d;
+  padding: 0 5% 0 9%;
+}
+.weekStory {
+  display: block;
+  width: 100%;
+  background: none;
+  border-radius: 0;
+  padding: 0 0 17px;
+  text-align: left;
+  font:
+    400 clamp(11px, 2.85vw, 14px) / 1.28 Arial,
+    sans-serif;
+}
+.weekStory + .weekStory {
+  border-top: 1px solid #221c213d;
+  padding-top: 13px;
+}
+.weekStory strong {
+  display: block;
+  font-size: 1.24em;
+  line-height: 1.12;
+  margin: 9px 0 6px;
+}
+.weekStory svg {
+  width: 100%;
+  height: auto;
+  max-height: 78px;
+}
+.weekStory .avatar {
+  width: 58px;
+  margin: auto;
+}
+.weekInk {
+  color: #6422e5;
+  text-align: center;
+  font: bold 44px/1.3 Arial;
+  letter-spacing: -4px;
+}
+.weekLinks {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+}
+.weekLinks button {
+  flex: 1;
+  background: #ffffff17;
+  font-size: 13px;
+}
+.weekLinks .primary {
+  background: #6924f9;
+}
+.weekLinks .wide {
+  flex-basis: 100%;
+}
+#dock .primary {
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weekFlows > div,
+  .weekPaper,
+  .counted .weekCount small,
+  .weekStory {
+    animation: printWeek 0.32s both;
+  }
+  .weekFlows > div:nth-child(2) {
+    animation-delay: 0.09s;
+  }
+  .weekFlows > div:nth-child(3) {
+    animation-delay: 0.18s;
+  }
+  .weekFlows > div:nth-child(4) {
+    animation-delay: 0.27s;
+  }
+  .weekPaper {
+    animation-delay: 0.42s;
+  }
+  @keyframes printWeek {
+    from {
+      transform: translateY(14px);
+      opacity: 0;
+    }
+  }
+}
 </style>
 <div id=map><div id=world></div></div><header id=topbar></header><div id=zoom></div><div id=hint></div><footer id=dock></footer><dialog id=sheet></dialog>
 <script>const $ = (s) => document.querySelector(s),
@@ -2164,12 +2452,17 @@ function cafeCalendar() {
             .join("") +
           "</div>"
         : cta("Open a café first", "listSites()")) +
+      (g.lastWeek
+        ? btn("Last weekly results", "showWeek(false)", "wide soft")
+        : "") +
+      (g.shops.length ? btn("Trade one day", "trade()", "wide soft") : "") +
       btn("Dubai Business Daily", "weeklyNews()", "wide soft") +
       btn("Wio statements", "archive()", "wide soft") +
       btn("Finance department", "finance()", "wide soft"),
   );
 }
 function reviewRun(n) {
+  if (n === 1) return confirmWeek();
   let end = g.day + n * 7 - 1;
   panel(
     "Confirm trading period",
@@ -2199,11 +2492,13 @@ function reviewRun(n) {
 }
 function runWeeks(n) {
   if (![1, 4, 12].includes(n) || !g.shops.length) return;
+  if (n === 1) return advanceWeek(g.day);
   let rs = [],
     start = g.day;
   if (
     !commit(() => {
       for (let i = 0; i < n * 7; i++) rs.push(settle(false));
+      g.lastWeek = compileWeek(rs.slice(-7));
     })
   )
     return;
@@ -2238,6 +2533,7 @@ function runWeeks(n) {
           "</details>"
         );
       }).join("") +
+      btn("Final week results", "showWeek(false)", "wide soft") +
       btn("Weekly news", "weeklyNews()", "wide soft") +
       btn("Founder journal", "journal()", "wide soft") +
       btn("Plan next week", "cafeCalendar()", "wide soft") +
@@ -2892,9 +3188,14 @@ function paint() {
   paintDistrict(pin);
   $("#topbar").innerHTML =
     "<div><span class=logo>wio</span><small>Café District</small></div>" +
-    btn("<small>Business account</small>" + aed(g.cash), "bank()") +
     btn(
-      day() + "<small>Week " + weekNo() + " ▾</small>",
+      "<small>Business account</small><span id=mapCash>" +
+        aed(g.cash) +
+        "</span>",
+      "bank()",
+    ) +
+    btn(
+      "Week " + weekNo() + "<small>" + gameDate(g.day) + "</small>",
       "cafeCalendar()",
       "soft",
     );
@@ -2909,8 +3210,8 @@ function paint() {
       .map(([i, l, a]) => btn(icon(i) + l, a))
       .join("") +
     btn(
-      g.shops.length ? "Trade day " + g.day + " →" : "Open café →",
-      g.shops.length ? "trade()" : "listSites()",
+      g.shops.length ? "Next week &raquo;" : "Open caf\u00e9 &raquo;",
+      g.shops.length ? "confirmWeek()" : "listSites()",
       "primary",
     );
   paintGoal();
@@ -2940,7 +3241,7 @@ function welcome() {
       "<h1>Build your café<br>empire in Dubai.</h1><p>Start with AED 35,000 in your simulated Wio Business account. Build a menu, compete with three rivals and earn 11 milestones in your opening month.</p>" +
       row("01 &nbsp; Choose a location", "Lease") +
       row("02 &nbsp; Set prices and staff", "Trade") +
-      row("03 &nbsp; Check cash flow", "Expand") +
+      row("03 &nbsp; Advance a week and review cash flow", "Expand") +
       cta("Explore Dubai →", "closePanel()") +
       '<small style="margin-top:10px">Unofficial game demo · All funds and transactions are fictional.</small>',
   );
@@ -6997,6 +7298,319 @@ function slotApply(k, writing) {
       "more()",
     );
   }
+}
+
+;
+const gameDate = (d) =>
+  new Date(Date.UTC(2026, 0, 4 + d)).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+const signedCash = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + aed(Math.abs(n));
+
+function weekDialog(mode, title, html) {
+  clearInterval(reportTimer);
+  sheet.className = mode;
+  sheet.setAttribute("aria-label", title);
+  sheet.innerHTML = html;
+  if (!sheet.open) sheet.showModal();
+  sheet.scrollTop = 0;
+}
+function confirmWeek() {
+  if (!g.shops.length) return listSites();
+  weekDialog(
+    "weekAsk",
+    "End week",
+    `
+ <div class="weekBar">Done with week ${weekNo()}?<button aria-label="Close" onclick="closePanel()">${icon("close")}</button></div>
+ <div class="weekQuestion"><div><strong>${eventAt()[0]}</strong><br>Trade the next seven days with your current prices and team?<small>${gameDate(g.day)} – ${gameDate(g.day + 6)}</small></div>${pic(6, "Business adviser")}</div>
+ <div class="weekOptions">${btn("Yes, advance", "advanceWeek(" + g.day + ")", "primary")}${btn("No", "closePanel()")}</div>`,
+  );
+}
+
+const dailyReceipts = (r) =>
+  r.items[0][1] + totalOf(r.common || [], (x) => Math.max(0, x[1]));
+function compileWeek(rs) {
+  const start = rs[0].day,
+    end = start + 6;
+  const previous = g.reports.slice(7, 14);
+  const revenue = rs.map(dailyReceipts),
+    income = rs.map((r) => r.net);
+  const net = totalOf(rs, (r) => r.net),
+    sales = totalOf(rs, dailyReceipts);
+  // Include decisions between trading turns, even when the book just closed.
+  const entries = [g.book, ...g.statements]
+    .flatMap((b) => b.entries)
+    .filter(
+      ([d, label]) => d >= start && d <= end && label !== "Founder deposit",
+    );
+  const flow = totalOf(entries, (x) => x[2]);
+  const financing = totalOf(entries, ([, label, v]) =>
+    /^(Loan received|Early loan repayment|Credit drawn|Credit repaid|Loan principal|Public offering|Dividend)$/.test(
+      label,
+    )
+      ? v
+      : 0,
+  );
+  const operations =
+    net +
+    totalOf(entries, ([, label, v]) =>
+      /^(Catering preparation|Service recovery|Campaign |Staff training|Recipe development)/.test(
+        label,
+      )
+        ? v
+        : 0,
+    );
+  const investing = flow - operations - financing;
+  const cups = rs.map((r) => totalOf(r.rows, (a) => a.cups));
+  const missed = rs.map((r) => totalOf(r.rows, (a) => a.demand - a.cups));
+  const shops = rs[6].rows
+    .map(({ name }, i) => ({
+      name,
+      profit: totalOf(rs, (r) => r.rows[i].net),
+      sales: rs.map((r) => r.rows[i].sales),
+    }))
+    .sort((a, b) => b.profit - a.profit);
+  return {
+    start,
+    end,
+    sales,
+    net,
+    revenue,
+    income,
+    cups,
+    missed,
+    shops,
+    flow,
+    operations,
+    financing,
+    investing,
+    closing: g.cash,
+    prior:
+      previous.length === 7
+        ? [totalOf(previous, dailyReceipts), totalOf(previous, (r) => r.net)]
+        : null,
+    statement: g.statements.some((b) => b.end >= start && b.end <= end),
+    wins: Object.keys(g.badges || {}).filter(
+      (t) => g.badges[t] >= start && g.badges[t] <= end,
+    ),
+    issue: enterprise().issue?.kind,
+    rivals: marketRivals().map(({ name, i, price }) => ({ name, i, price })),
+  };
+}
+function advanceWeek(expected) {
+  if (!g.shops.length || expected !== g.day) return;
+  const opening = g.cash;
+  if (
+    !commit(() => {
+      const rs = Array.from({ length: 7 }, () => settle(false));
+      g.lastWeek = compileWeek(rs);
+    })
+  )
+    return;
+  paint();
+  sheet.addEventListener?.(
+    "close",
+    () => {
+      if (!sheet.open && g.day === expected + 7)
+        countCash($("#mapCash"), opening, g.cash, 1050);
+    },
+    { once: true },
+  );
+  showWeek(true);
+}
+function weekDelta(n, prev) {
+  if (prev == null) return "First full week";
+  const delta = n - prev;
+  return (
+    signedCash(delta) +
+    (prev
+      ? " (" +
+        (delta > 0 ? "+" : "") +
+        Math.round((100 * delta) / Math.abs(prev)) +
+        "%)"
+      : "")
+  );
+}
+function showWeek(animate) {
+  const w = g.lastWeek;
+  if (!w) return;
+  const metric = (label, n, i) =>
+    `<div><span>${label}</span><b id="weekly${i}" aria-label="${aed(n)}">${aed(0)}</b><small>${weekDelta(n, w.prior?.[i])}</small></div>`;
+  const line = (label, n) =>
+    `<div><span>${label}</span><b>${signedCash(n)}</b></div>`;
+  weekDialog(
+    "weekMode",
+    "Weekly results",
+    `
+ <div class="weekBar"><span class="logo">wio</span>Weekly results<button aria-label="Close" onclick="closePanel()">${icon("close")}</button></div>
+ <section class="weekPage">
+ <button class="weekCount" onclick="finishWeek()" aria-label="Show full weekly results">
+ ${metric("Weekly revenue", w.sales, 0)}${metric("Weekly net income", w.net, 1)}
+ </button>
+ <div class="weekReveal" hidden>
+ <div class="weekFlows">${line("Cash from operations", w.operations)}${line("Investing & transfers", w.investing)}${line("Financing", w.financing)}${line("Net cash flow", w.flow)}</div>
+ <article class="weekPaper"><div class="weekMast">Dubai Business Daily</div><div class="weekDateline">WEEK ${weekNo(w.start)} <span>${gameDate(w.end + 1).toUpperCase()}</span></div>
+ <nav>${["Top", "Retail", "Business", "Market", "Finance"].map((t, i) => btn(t, "weekTab(" + i + ")")).join("")}</nav>
+ <div id="weekColumns"></div></article>
+ <div class="weekLinks">${w.statement ? cta("New Wio statement", "archive()") : ""}${btn("Daily breakdown", "reports()")}${btn("Return to Dubai", "closePanel()", "primary")}</div>
+ </div></section>`,
+  );
+  weekTab(0);
+  if (
+    !animate ||
+    !window.requestAnimationFrame ||
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  )
+    return finishWeek();
+  const page = $(".weekPage"),
+    figures = [$("#weekly0"), $("#weekly1")],
+    start = performance.now();
+  cue("register");
+  function tick(now) {
+    if (
+      !page.isConnected ||
+      !sheet.open ||
+      !page.querySelector(".weekReveal").hidden
+    )
+      return;
+    const f = 1 - (1 - Math.min(1, Math.max(0, (now - start) / 3000))) ** 2;
+    figures[0].textContent = aed(w.sales * f);
+    figures[1].textContent = aed(w.net * f);
+    if (f < 1) requestAnimationFrame(tick);
+    else finishWeek();
+  }
+  requestAnimationFrame(tick);
+}
+function finishWeek() {
+  const w = g.lastWeek,
+    reveal = $(".weekReveal");
+  if (!reveal?.hidden) return;
+  $("#weekly0").textContent = aed(w.sales);
+  $("#weekly1").textContent = aed(w.net);
+  reveal.hidden = false;
+  $(".weekPage").classList.add("counted");
+  cue(w.net >= 0 ? "profit" : "loss");
+}
+
+function weekChart(values, red = false) {
+  const low = Math.min(...values),
+    high = Math.max(...values);
+  const points = values.map((v, i) => [
+    9 + i * 20,
+    49 - (39 * (v - low)) / Math.max(1, high - low),
+  ]);
+  return `<svg viewBox="0 0 138 60" aria-hidden="true" style="color:${red ? "#d14833" : "#6941ce"}">
+ <path stroke="#25223c25" stroke-width=".6" d="M0 15H138 M0 35H138 M0 55H138"/>
+ ${points.map(([x, y]) => `<rect stroke="none" fill="currentColor" opacity=".18" x="${x - 6}" y="${y}" width="12" height="${55 - y}"/>`).join("")}
+ <polyline points="${points.join(" ")}"/>${points.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#fcf9ed"/>`).join("")}</svg>`;
+}
+function weekTab(tab) {
+  const w = g.lastWeek;
+  const article = (title, body, art, act) =>
+    btn(art + "<strong>" + title + "</strong>" + body, act, "weekStory");
+  const sum = (values) => totalOf(values, (n) => n);
+  const city = weekNo(w.end + 1) - 1;
+  const shopArt = `<svg viewBox="0 0 150 72" aria-hidden="true"><svg x="35" width="80" height="72" viewBox="0 0 360 324" overflow="hidden"><use href="#frontAtlas"/></svg></svg>`;
+  const outlook = article(
+    headlines[city % 8],
+    eventAt(w.end + 1)[2] +
+      ". Review the next seven days before you commit to extra shifts.",
+    shopArt,
+    "forecastPanel()",
+  );
+  const peak = w.revenue.indexOf(Math.max(...w.revenue));
+  const sales = article(
+    "Sales peak on day " + (w.start + peak),
+    "Daily receipts reached " +
+      aed(w.revenue[peak]) +
+      ". The week brought in " +
+      aed(w.sales) +
+      ".",
+    weekChart(w.revenue),
+    "reports()",
+  );
+  const demand = article(
+    fmt(sum(w.cups)) + " cups served",
+    sum(w.missed)
+      ? fmt(sum(w.missed)) +
+          " orders went unfilled. Check barista and machine capacity."
+      : "Every order found a barista this week.",
+    weekChart(w.cups),
+    "listSites()",
+  );
+  const profit = article(
+    w.net < 0 ? "Cafés close in the red" : "Week closes at " + aed(w.net),
+    "Costs and financing charges totalled " +
+      aed(w.sales - w.net) +
+      ". " +
+      (w.sales
+        ? "Net margin reached " + Math.round((w.net / w.sales) * 100) + "%."
+        : ""),
+    weekChart(w.income, w.net < 0),
+    "finance()",
+  );
+  const cash = article(
+    w.statement ? "Statement ready" : "Cash desk",
+    "The account closed at " +
+      aed(w.closing) +
+      ", from " +
+      aed(w.closing - w.flow) +
+      " at the start of the week.",
+    '<div class="weekInk">wio</div>',
+    w.statement ? "archive()" : "bank()",
+  );
+  const stores = w.shops.map((s) =>
+    article(
+      s.name + " posts " + aed(s.profit),
+      "Branch earnings after ingredients, wages and rent. Daily sales shown above.",
+      weekChart(s.sales, s.profit < 0),
+      "listSites()",
+    ),
+  );
+  const rivals = w.rivals.map((r) =>
+    article(
+      r.name + " targets " + sites[r.i][0],
+      "A flat white costs " + aed(r.price) + ". See how your prices compare.",
+      drinkArt({ color: "#b57642" }, 1),
+      "rivalsPanel()",
+    ),
+  );
+  const people =
+    w.issue != null
+      ? article(
+          w.issue ? "Customer complaint reaches HQ" : "Relief crew needed",
+          "Demand is down 10%. Visit HQ to see your recovery options.",
+          pic(6, "Adviser"),
+          "company()",
+        )
+      : article(
+          "Founder journal",
+          w.wins.length
+            ? "New milestones this week • " + w.wins.join(" • ")
+            : "Review the next milestone for your cafés.",
+          pic(6, "Adviser"),
+          "journal()",
+        );
+  const sections = [
+    [outlook, sales, people, profit, demand, cash, ...stores, ...rivals],
+    [demand, ...stores, sales],
+    [people, profit, ...stores, cash],
+    [outlook, ...rivals, demand],
+    [cash, profit, sales, ...stores],
+  ];
+  const stories = sections[tab];
+  $("#weekColumns").innerHTML = [0, 1]
+    .map(
+      (j) =>
+        "<div>" + stories.filter((_, i) => i % 2 === j).join("") + "</div>",
+    )
+    .join("");
+  sheet
+    .querySelectorAll?.(".weekPaper nav button")
+    .forEach((el, i) => el.setAttribute("aria-pressed", i === tab));
 }
 
 ;
