@@ -1383,6 +1383,626 @@ dialog::backdrop {
 #sheet .drinkForecast {
   top: 66px;
 }
+
+/* Map and café sheets */
+#topbar,
+#dock {
+  width: min(96%, 530px);
+  border-radius: 16px;
+  gap: 4px;
+}
+#topbar {
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  border: none;
+  padding: 0;
+}
+#topbar > div,
+#topbar button,
+#topbar button.soft {
+  background: #191821eb;
+  border: 1px solid #ffffff40;
+  box-shadow: var(--s);
+  border-radius: 14px;
+  padding: 8px 12px;
+}
+#topbar > div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#topbar > div small {
+  max-width: 49px;
+  line-height: 1.1;
+}
+#topbar button:first-of-type {
+  flex: 1;
+}
+#dock {
+  padding: 6px;
+  background: #1d1b22f5;
+}
+#dock button {
+  font-size: 10px;
+  min-width: 0;
+}
+#dock .primary {
+  font-size: 12px;
+  border-radius: 12px;
+  padding: 10px 6px;
+}
+#hint {
+  bottom: calc(91px + env(safe-area-inset-bottom));
+}
+#zoom {
+  bottom: calc(100px + env(safe-area-inset-bottom));
+}
+#world .officePin {
+  background: #292133;
+  color: white;
+}
+#world .officePin svg {
+  color: #cfb6ff;
+}
+#world .pin:not(.bank) {
+  border-radius: 12px;
+  padding: 6px 8px;
+}
+#world .pin:not(.own, .bank, .officePin, .rival) svg {
+  color: #cc5236;
+}
+#sheet.gameMode {
+  --v: #c4a6ff;
+  --p: #41364d;
+  background: #28232a;
+  color: #fffaf2;
+  border: 1px solid #ffffff17;
+  border-radius: 20px;
+  scrollbar-color: #776879 #29232a;
+}
+#sheet.gameMode > .split {
+  background: #1d1a20;
+  border-color: #ffffff14;
+}
+.gameMode .tag {
+  color: #f5efea;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.gameMode :is(p, small, .muted) {
+  color: #cfc6c4;
+}
+.gameMode h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+.gameMode h3 {
+  font-weight: 550;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 13px;
+  margin-top: 22px;
+}
+.gameMode
+  :is(
+    .box,
+    .profile,
+    .portrait,
+    .fundInfo,
+    .opts > *,
+    .soft,
+    .light,
+    .route span,
+    .districtChoice
+  ) {
+  background: #393139;
+  color: #fff;
+  border-radius: 11px;
+}
+.gameMode .row,
+.gameMode summary {
+  border-color: #ffffff19;
+}
+.gameMode .row {
+  font-size: 14px;
+}
+.gameMode .row > b {
+  font-variant-numeric: tabular-nums;
+}
+.gameMode :is(.positive, .chosen strong, .invoice .row:last-child) {
+  color: #8ae6ad;
+}
+.gameMode .negative {
+  color: #ff998b;
+}
+.gameMode .opts .selected,
+.gameMode .districtChoice.active {
+  background: #593b7d;
+  color: white;
+}
+.gameMode .primary {
+  border-radius: 11px;
+  background: linear-gradient(#8959f4, #6932cc);
+  border: 1px solid #b994ff;
+  box-shadow: inset 0 0 0 3px #ffffff0d;
+}
+.gameMode .catalogCard,
+.gameMode .sample {
+  background: #151217;
+  border-color: #55494f;
+  border-radius: 12px;
+}
+.gameMode .chosen {
+  border-color: #b98aff;
+}
+.gameMode .brew-room {
+  background: radial-gradient(ellipse, #4b4047, #161418);
+  border-radius: 12px;
+}
+.gameMode .brew-caption {
+  background: #16141888;
+}
+.gameMode .gazette :is(small, p) {
+  color: #503d38;
+}
+.gameMode .drinkForecast {
+  color: #fff;
+  background: #4d3f58;
+}
+.gameMode .branchNav button {
+  background: #18151b;
+  color: #eadbff;
+}
+.gameMode .hero .positive {
+  color: #abffb9;
+}
+.hq,
+.incident {
+  border-radius: 14px;
+  padding: 18px;
+  margin: 12px 0;
+  background: #493139;
+}
+.hq {
+  background:
+    linear-gradient(110deg, #271e46 30%, #38286666),
+    repeating-linear-gradient(90deg, transparent 0 12px, #302947 12px 16px),
+    repeating-linear-gradient(#bfb5eb 0 8px, #5d5284 8px 12px);
+  text-shadow: 0 1px 5px #1f152f;
+}
+@media (max-width: 749px) {
+  #sheet.gameMode {
+    width: 100%;
+    border-radius: 22px 22px 0 0;
+    margin-bottom: 0;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  #sheet.gameMode:has(.branchNav) {
+    max-height: 80dvh;
+  }
+}
+@media (max-width: 400px) {
+  #topbar > div small {
+    display: none;
+  }
+  #topbar button,
+  #topbar button.soft {
+    padding-inline: 6px;
+  }
+  #dock {
+    gap: 1px;
+  }
+  #topbar > div {
+    padding: 9px;
+  }
+}
+/* Business account */
+#sheet.bankMode {
+  --v: #141e39;
+  --p: #f3f2f8;
+  background: white;
+  color: #121e38;
+  border-radius: 19px;
+  font-family: Arial, sans-serif;
+}
+#sheet.bankMode > .split {
+  background: white;
+  border-bottom: 1px solid #efeff3;
+}
+#sheet.bankMode .primary {
+  background: #101d39;
+  border-radius: 10px;
+}
+.bankMode .tag {
+  font-size: 10px;
+  color: #66677c;
+}
+.bankMode .row {
+  border-color: #ededf2;
+  font-size: 14px;
+}
+.bankMode .brandRow {
+  margin: 13px 0 26px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.accountApp h2 {
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+  margin-bottom: 3px;
+}
+.accountApp p,
+.accountApp small {
+  font-size: 12px;
+  color: #6f7483;
+}
+.accountApp h3 {
+  font-size: 16px;
+  letter-spacing: -0.3px;
+  margin: 18px 0 8px;
+}
+.accountTile,
+.bankBox,
+.flowPair > div {
+  background: #f6f6f9;
+  border-radius: 12px;
+  padding: 14px;
+}
+.accountTile {
+  margin: 18px 0;
+}
+.accountTile summary {
+  list-style: none;
+  position: relative;
+  border: 0;
+  padding: 7px 0;
+}
+.accountTile summary::-webkit-details-marker {
+  display: none;
+}
+.accountTile summary:after {
+  content: "⌄";
+  position: absolute;
+  right: 0;
+  top: 10px;
+  padding: 5px 9px;
+  border-radius: 50%;
+  background: #ece6fc;
+}
+.accountTile[open] summary:after {
+  rotate: 180deg;
+}
+.accountTile strong {
+  font-size: clamp(21px, 6vw, 27px);
+  letter-spacing: -0.6px;
+  display: block;
+  max-width: 88%;
+  overflow-wrap: anywhere;
+}
+.accountTile em,
+.accountTile strong span {
+  font: 500 15px Arial;
+}
+.accountTile small {
+  margin-top: 7px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #18203a;
+}
+.shortcuts,
+.bankNav,
+.flowPair {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  margin: 12px 0 18px;
+}
+.shortcuts button,
+.bankNav button {
+  padding: 4px 0;
+  font-size: 11px;
+  font-weight: 500;
+  flex: 1;
+  min-width: 0;
+}
+.shortcuts i {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 9px;
+  color: white;
+  background: #111d39;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+}
+.bankBox {
+  padding: 0 14px;
+}
+.bankBox button:last-child {
+  border: 0;
+}
+.bankBox .cell b {
+  font-size: 13px;
+}
+.flowPair > div {
+  flex: 1;
+}
+.flowPair b {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.flowPair > div:first-child b {
+  color: #13835e;
+}
+.bankMode .textBtn {
+  font-size: 12px;
+  padding: 9px;
+  color: #5e3fce;
+}
+.bankNav {
+  position: sticky;
+  bottom: -22px;
+  padding: 10px 0 max(14px, env(safe-area-inset-bottom));
+  z-index: 3;
+  background: white;
+  margin: 18px -5px -22px;
+  border-top: 1px solid #eee;
+  box-shadow: 0 -10px 14px white;
+}
+.bankNav button {
+  color: #696f80;
+  font-size: 10px;
+}
+.bankNav .on {
+  color: #5526bf;
+  background: #f4f0ff;
+  border-radius: 9px;
+}
+.bankNav svg {
+  display: block;
+  margin: 0 auto 5px;
+  width: 20px;
+}
+.virtualCard {
+  position: relative;
+  overflow: hidden;
+  margin: 18px auto;
+  border-radius: 16px;
+  padding: 20px;
+  max-width: 315px;
+  background: linear-gradient(125deg, #0e1732, #3b2784);
+  color: white;
+  aspect-ratio: 1.66;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.virtualCard small {
+  color: white;
+  letter-spacing: 2px;
+}
+.virtualCard.frozen {
+  filter: grayscale(1);
+}
+.waves {
+  position: absolute;
+  inset: -30% -20% 0 36%;
+  background: repeating-radial-gradient(
+    ellipse at 100% 60%,
+    transparent 0 6px,
+    #e7cdff52 7px 8px
+  );
+  rotate: -22deg;
+}
+.virtualCard > *:not(.waves) {
+  z-index: 1;
+}
+.accountApp .opts button {
+  font-size: 12px;
+}
+.simBanner,
+.paper thead tr:first-child th,
+.paper tfoot td {
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #49328f;
+  padding: 9px 0;
+}
+.simBanner {
+  border-block: 2px solid #5a40a8;
+  margin: 9px 0 16px;
+}
+.simSeal {
+  color: #5945a7;
+  transform: rotate(-12deg);
+  border: 4px double currentColor;
+  border-radius: 50%;
+  width: 82px;
+  height: 82px;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  gap: 4px;
+  opacity: 0.87;
+}
+.simSeal span {
+  font: 700 7px Arial;
+  letter-spacing: 0.6px;
+}
+.simSeal strong {
+  font: bold 11px Arial;
+  border-block: 1px solid currentColor;
+  padding: 2px;
+}
+.paper h2 {
+  font-size: clamp(18px, 5vw, 25px);
+}
+.statementTotals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #e1ddef;
+  border: 1px solid #e1ddef;
+}
+.statementTotals div {
+  background: #faf9ff;
+  padding: 10px;
+  font-size: 14px;
+}
+.statementTotals b {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.paper table {
+  font-size: 10px;
+  line-height: 1.45;
+}
+.tableWrap {
+  overflow: auto;
+  margin: 12px 0;
+}
+.paper th {
+  position: static;
+}
+.paper td:not(:nth-child(2)) {
+  white-space: nowrap;
+}
+.paper tfoot {
+  display: table-footer-group;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  #sheet.bankMode[open] {
+    display: block;
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .paper thead:before {
+    content: none;
+  }
+  .tableWrap {
+    overflow: visible;
+  }
+  .paper table {
+    font-size: 10pt;
+  }
+  .paper .split,
+  .statementTotals {
+    break-inside: avoid;
+  }
+  .paper .simBanner,
+  .paper thead tr:first-child th,
+  .paper tfoot td {
+    color: #262049 !important;
+    border-block: 1px solid;
+  }
+}
+.gameMode .officeRoom {
+  margin-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+.officeRoom svg {
+  max-height: 23dvh;
+}
+.officeRoom + .hq {
+  margin-top: 0;
+  border-radius: 0 0 12px 12px;
+  padding: 12px 16px;
+}
+.officeRoom + .hq h2 {
+  margin: 4px 0;
+  font-size: 21px;
+}
+.hotPin {
+  background: #9a3224;
+  color: white;
+}
+#world .hotPin small,
+#world .pin.hotPin svg {
+  color: #ffdcc1;
+}
+.advisor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #17151a;
+  padding: 9px;
+  border-radius: 12px;
+  margin: 8px 0;
+}
+.advisor .avatar {
+  width: 46px;
+}
+.advisor p {
+  margin: 0;
+}
+#sheet.gameMode .reel {
+  scrollbar-color: #a277de #29242c;
+}
+#sheet .gazette h3 {
+  text-transform: none;
+}
+#sheet.gameMode .sample {
+  color: #eee;
+}
+#sheet .paper .split h2 {
+  margin: 5px 0;
+}
+#sheet.gameMode .incident p {
+  color: white;
+}
+#sheet.gameMode .opts button:disabled {
+  opacity: 0.45;
+}
+#sheet.gameMode .profile b {
+  color: #e1c7ff;
+}
+#sheet.gameMode
+  button:not(
+    .primary,
+    .selected,
+    .soft,
+    .light,
+    .chosen,
+    .cell,
+    .profile,
+    .catalogCard,
+    .sample,
+    .districtChoice,
+    .reward
+  ) {
+  background: #453b4c;
+  color: #fff;
+}
+#sheet.gameMode .gazette small {
+  color: #735745;
+}
+#sheet.gameMode .chip {
+  color: #dcc7ff;
+}
+
+body:has(#sheet[open]) #topbar,
+body:has(#sheet[open]) #dock,
+body:has(#sheet[open]) #hint,
+body:has(#sheet[open]) #zoom,
+body:has(#sheet[open]) .pin,
+body:has(#sheet[open]) #layerChip {
+  visibility: hidden;
+}
 </style>
 <div id=map><div id=world></div></div><header id=topbar></header><div id=zoom></div><div id=hint></div><footer id=dock></footer><dialog id=sheet></dialog>
 <script>const $ = (s) => document.querySelector(s),
@@ -1501,12 +2121,15 @@ function closeBook() {
 }
 const totalOf = (a, fn) => a.reduce((t, r) => t + fn(r), 0);
 function summaryRows(rs) {
-  const sales = totalOf(rs, (r) => r.items[0][1]),
+  const sales = totalOf(
+      rs,
+      (r) => r.items[0][1] + totalOf(r.common || [], (a) => Math.max(0, a[1])),
+    ),
     net = totalOf(rs, (r) => r.net);
   const served = totalOf(rs, (r) => totalOf(r.rows, (a) => a.cups)),
     missed = totalOf(rs, (r) => totalOf(r.rows, (a) => a.demand - a.cups));
   return (
-    row("Sales", aed(sales)) +
+    row("Operating receipts", aed(sales)) +
     row("Operating costs", aed(sales - net - totalOf(rs, (r) => r.fee || 0))) +
     debtRows(rs) +
     row("Net profit", amount(net)) +
@@ -1627,6 +2250,7 @@ function archive() {
     "<h2>Account statements</h2><p>Every 28 days · Latest 12 statements. Next close on day " +
       (g.book.start + 27) +
       ".</p>" +
+      btn("Preview current cycle", "statement(-1)", "wide soft") +
       g.statements
         .map((b, i) =>
           action(
@@ -1639,53 +2263,6 @@ function archive() {
         .join("") +
       btn("Trading calendar", "cafeCalendar()", "wide soft"),
     "bank()",
-  );
-}
-function statement(i) {
-  const b = g.statements[i],
-    credit = totalOf(b.entries, (a) => Math.max(0, a[2])),
-    debit = totalOf(b.entries, (a) => Math.max(0, -a[2]));
-  let balance = b.opening;
-  const body = b.entries
-    .map(([d, t, v]) => {
-      balance += v;
-      return (
-        "<tr><td>" +
-        d +
-        "</td><td>" +
-        t +
-        "</td><td>" +
-        (v > 0 ? fmt(v) : "—") +
-        "</td><td>" +
-        (v < 0 ? fmt(-v) : "—") +
-        "</td><td>" +
-        fmt(balance) +
-        "</td></tr>"
-      );
-    })
-    .join("");
-  panel(
-    "Statement archive",
-    '<article class=paper><div class=split><b class="logo purple">wio</b><b class=chip>GAME SIMULATION</b></div><h3>Business account statement</h3><p>Café District LLC · Dubai<br>Current account •••• 2048 · AED<br>Days ' +
-      b.start +
-      "–" +
-      b.end +
-      " · Cycle " +
-      b.end / 28 +
-      "</p><small>Fictional game data · Not a bank document</small>" +
-      (b.partial
-        ? "<p>Imported save. Opening balance includes earlier entries unavailable in the game history.</p>"
-        : "") +
-      row("Opening balance", aed(b.opening)) +
-      row("Total credits", aed(credit)) +
-      row("Total debits", aed(debit)) +
-      row("Closing balance", aed(b.closing)) +
-      row("Separate expansion fund", aed(b.savings)) +
-      btn("Print / Save PDF", "window.print()", "wide soft") +
-      "<table><thead><tr><th>Day</th><th>Activity</th><th>In</th><th>Out</th><th>Balance</th></tr></thead><tbody>" +
-      body +
-      "</tbody></table><small>Simulation only · End of statement</small></article>",
-    "archive()",
   );
 }
 
@@ -1792,13 +2369,16 @@ function estimate(s, noise = 1, d = g.day) {
   const [name, , , , rate, base, , week] = sites[s.i],
     rent = s.owned ? 0 : rate,
     team = s.team.map((j) => roster(s.i)[j]);
+  const fx = tradeEffects(s, d);
   const m = s.manager ? leaders[s.manager.j] : null;
   const pay = s.team.reduce(
       (sum, k) => sum + payRate(s, k),
       s.manager?.pay || 0,
     ),
     labor = Math.floor(
-      team.reduce((sum, t) => sum + t[3], 0) * (1 + (m?.[4] || 0) / 100),
+      fx.speed *
+        team.reduce((sum, t) => sum + t[3], 0) *
+        (1 + (m?.[4] || 0) / 100),
     ),
     machine = s.gear.includes(0) ? 300 : 160,
     capacity = Math.min(machine, labor);
@@ -1810,11 +2390,19 @@ function estimate(s, noise = 1, d = g.day) {
     (1 +
       (decor[s.design][2] + fronts[s.front][2]) / 100 +
       (s.gear.includes(2) ? 0.1 : 0));
-  const order = menuOrders(s, traffic * noise, capacity, m?.[5] || 0, d),
-    { sales, beans } = order;
+  const order = menuOrders(
+      s,
+      traffic * noise * fx.reach,
+      capacity,
+      m?.[5] || 0,
+      d,
+    ),
+    { sales } = order,
+    beans = Math.round(order.beans * fx.cost);
   return {
     name,
     ...order,
+    beans,
     pay,
     rent,
     net: sales - beans - pay - rent,
@@ -1842,16 +2430,20 @@ function settle(persist = true) {
     ["Team wages", -sum("pay")],
     ["Rent", -sum("rent")],
   ];
+  const common = sharedCosts(g.day);
+  items.push(...common);
   const { fee, principal } = serviceDebt(items);
   items.forEach((a) => post(...a));
   if (principal) post("Loan principal", -principal);
   marketDay(rows);
   recordCampaign(rows);
+  endBusinessDay(rows);
   const report = {
     day: g.day++,
     rows,
     items,
-    net: sum("net") - fee,
+    net: sum("net") - fee + totalOf(common, (a) => a[1]),
+    common,
     principal,
     fee,
     cash: g.cash,
@@ -2197,6 +2789,10 @@ sheet.onclick = (e) => {
 function panel(title, html, back = "closePanel()", keep = false) {
   clearInterval(reportTimer);
   let y = keep ? sheet.scrollTop : 0;
+  sheet.className =
+    /Wio|account|statement|simulated|credit|loan|team card|invoice/i.test(title)
+      ? "bankMode"
+      : "gameMode";
   sheet.innerHTML =
     "<div class=split><span class=tag>" +
     title +
@@ -2307,6 +2903,7 @@ function paint() {
       ["cup", "Cafés", "listSites()"],
       ["bank", "Wio", "bank()"],
       ["chart", "Finance", "finance()"],
+      ["layers", "HQ", "company()"],
       ["more", "More", "more()"],
     ]
       .map(([i, l, a]) => btn(icon(i) + l, a))
@@ -2404,6 +3001,8 @@ const districtChoices = [
   ["My cafés", "See today's expected orders and capacity"],
   ["Available sites", "Compare daily rent and base demand"],
   ["Competitors", "See where rival chains are promoting this week"],
+  ["Offices", "Wio Business and your company headquarters"],
+  ["Demand", "Expected orders under current conditions"],
 ];
 function districtLayers() {
   panel(
@@ -2430,6 +3029,7 @@ function changeDistrict(j) {
   districtLayer = j;
   closePanel();
   paint();
+  if (j === 4) return centerMap();
   const i =
     j === 3
       ? marketRivals()[0]?.i
@@ -2454,7 +3054,14 @@ function paintDistrict(pin) {
           act = "site(" + i + ")",
           kind = s ? "own" : "",
           title = name;
-        if (districtLayer === 1) {
+        if (districtLayer === 4) return "";
+        if (districtLayer === 5) {
+          const demandNow = s
+            ? estimate(s).demand
+            : estimate(initShop({ i, price: 16, staff: 2 })).demand;
+          caption = demandNow + " orders";
+          kind = demandNow >= 150 ? "hotPin" : "own";
+        } else if (districtLayer === 1) {
           if (!s) return "";
           const e = estimate(s);
           caption = e.demand + " orders / " + e.capacity;
@@ -2484,6 +3091,7 @@ function paintDistrict(pin) {
         );
       })
       .join("") +
+    pin(67, 30, icon("chart") + " HQ", "company()", "officePin") +
     pin(54, 40, "<span class=logo>wio</span> Business", "bank()", "bank");
   if (
     !world.querySelector?.(".cityLife") ||
@@ -2688,6 +3296,8 @@ function interior(s, reveal = false) {
   const team = s.team || [0, 1];
   const forecast = preview ? null : estimate(s);
   const lost = forecast ? forecast.demand - forecast.cups : 0;
+  const enabled = seating(s);
+  let positionIndex = 0;
   const occupied = preview ? 2 : Math.min(3, Math.ceil(forecast.cups / 65));
   const waiting =
     lost > 0 ? Math.min(4, 1 + Math.ceil(lost / 30)) : occupied ? 1 : 0;
@@ -3009,6 +3619,79 @@ function interior(s, reveal = false) {
     many(4, windowPane) +
     "</g>" +
     shelves;
+  if (s.office) {
+    const desks = [
+      [37, 40],
+      [101, 40],
+      [165, 40],
+      [38, 106],
+      [104, 106],
+      [168, 106],
+      [105, 170],
+    ];
+    const desksHtml = desks
+      .map(([x, y], i) => {
+        const open = i < s.office.length;
+        return (
+          (open ? person(x, y - 15, i, "manager") : "") +
+          block(x - 21, y - 11, 0, 4, 22, 18, shade, accent, shade) +
+          block(x + 17, y - 11, 0, 4, 22, 18, shade, accent, shade) +
+          block(
+            x - 23,
+            y - 12,
+            18,
+            46,
+            24,
+            3,
+            open ? "#ede3cb" : "#746686",
+            shade,
+            accent,
+          ) +
+          (open
+            ? block(
+                x - 12,
+                y + 2,
+                21,
+                24,
+                3,
+                16,
+                "#23324a",
+                "#312c45",
+                "#171f39",
+              ) +
+              block(x - 10, y + 5, 23, 20, 1, 12, sky, sky, glass) +
+              many(4, (j) =>
+                block(
+                  x - 8 + j * 4,
+                  y + 6,
+                  24,
+                  2,
+                  1,
+                  ((i + j * 2) % 9) + 1,
+                  "#d2fdde",
+                  "#d2fdde",
+                  "#d2fdde",
+                ),
+              )
+            : "")
+        );
+      })
+      .join("");
+    return (
+      '<div class="brew-room officeRoom"><svg viewBox="0 0 448 366" role="img" aria-label="Company office with ' +
+      s.office.length +
+      ' occupied desks"><defs>' +
+      tint("sky", sky, glass) +
+      tint("back", wall, shade) +
+      "</defs>" +
+      floor +
+      walls +
+      desksHtml +
+      plant(24, 175) +
+      plant(186, 174) +
+      "</svg></div>"
+    );
+  }
   const caption = preview
     ? "Design preview"
     : lost
@@ -3041,10 +3724,10 @@ function interior(s, reveal = false) {
     machines +
     "</g>" +
     lamps +
-    table(45, 99, 0) +
+    (enabled[0] ? table(45, 99, positionIndex++) : "") +
     plant(191, 94, mode === 1 ? 1.4 : 0.84) +
-    table(47, 167, 1) +
-    table(126, 177, 2) +
+    (enabled[1] ? table(47, 167, positionIndex++) : "") +
+    (enabled[2] ? table(126, 177, positionIndex++) : "") +
     many(waiting, (i) => person(140 + i * 15, 91 + i * 18, i + 3)) +
     (mode === 1 ? plant(15, 136, 0.85) + plant(94, 191, 0.85) : "") +
     plant(18, 193, 0.95) +
@@ -3084,6 +3767,7 @@ function setup(i, buy = false, section = -1) {
     design: s?.design || 0,
     gear: s ? [...s.gear] : [],
     existing: !!s,
+    seats: [...seating(s || {})],
   };
   if (section === 1) return pickStyle(1);
   if (section === 2) return pickGear();
@@ -3127,7 +3811,11 @@ function builder() {
     { lines, total, gap } = quote(d),
     [name, , , cost, rent] = sites[d.i];
   const changeStyle =
-    !s || d.front !== s.front || d.design !== s.design || total > 0;
+    !s ||
+    seating(s).some((on, j) => on !== d.seats[j]) ||
+    d.front !== s.front ||
+    d.design !== s.design ||
+    total > 0;
   const show = (n) => (n ? aed(n) : "Included");
   const desg = [fronts[d.front], decor[d.design]];
   let body =
@@ -3135,6 +3823,7 @@ function builder() {
     name +
     "</h2>" +
     interior(d, true) +
+    seatControls(d) +
     "<p>Tap a card to customize your café. Confirm your choices at checkout.</p><div class=duo>" +
     desg
       .map(([n], j) =>
@@ -3323,6 +4012,7 @@ function checkout(amountDue, fromFund) {
         s = initShop({ i, price: 16, staff: 2, owned: d.buy });
         g.shops.push(s);
       }
+      s.seats = [...d.seats];
       s.front = d.front;
       s.design = d.design;
       s.gear = [...d.gear];
@@ -3399,8 +4089,11 @@ function offer(i, buy = false) {
       name +
       "</h2><div class=feature>" +
       pic(11 + i, name) +
-      "</div><p>" +
+      '</div><div class="advisor">' +
+      pic(2, "Advisor") +
+      "<p>" +
       note +
+      "</p></div><p>" +
       " Before nearby competition, base demand is " +
       base +
       " cups on weekdays at AED 16.</p><div class=opts>" +
@@ -4091,6 +4784,7 @@ function finance(n = 7) {
   panel(
     "Finance department",
     "<h2>Company overview</h2><div class=opts>" +
+      btn("Head office", "company()") +
       btn("Simulate weeks", "cafeCalendar()") +
       btn("Statements", "archive()") +
       "</div><div class=hero><small>Cash including savings</small><h2>" +
@@ -4116,10 +4810,25 @@ function finance(n = 7) {
       ["Sales", "Ingredients", "Payroll", "Rent"]
         .map((a, k) => row(a, amount(sum(k))))
         .join("") +
+      row(
+        "HQ & other activity",
+        amount(totalOf(rs, (r) => totalOf(r.common || [], (a) => a[1]))),
+      ) +
       debtRows(rs) +
       row("Net profit", amount(net)) +
-      row("Margin", sum(0) ? ((net * 100) / sum(0)).toFixed(1) + "%" : "—") +
-      "<small>One-time purchases and property sales appear in Wio activity.</small><h3>Next trading day</h3>" +
+      row(
+        "Margin",
+        sum(0)
+          ? (
+              (net * 100) /
+              (sum(0) +
+                totalOf(rs, (r) =>
+                  totalOf(r.common || [], (a) => Math.max(0, a[1])),
+                ))
+            ).toFixed(1) + "%"
+          : "—",
+      ) +
+      "<small>Daily trading results exclude one-time cash movements, including campaigns, prep costs and property sales. Review them in Wio activity.</small><h3>Next trading day</h3>" +
       g.shops
         .map((s) => {
           let e = estimate(s);
@@ -4194,6 +4903,7 @@ function finishReport() {
       "<h3>By café · before financing</h3>" +
       breakdown(r) +
       dailyBrief(r) +
+      (enterprise().issue ? incident() : "") +
       "<div class=box>" +
       (r.rows.some((a) => a.demand > a.cups)
         ? "You missed orders. Check team and machine capacity before hiring."
@@ -4251,41 +4961,6 @@ function ledger(n) {
 }
 
 ;
-function bank() {
-  let last = g.reports[0];
-  panel(
-    "Simulated account · AED",
-    '<h2><span class="logo purple">wio</span> Business</h2><p>Café District LLC · Dubai</p><div class=hero><small>Available to spend</small><h2>' +
-      aed(g.cash) +
-      "</h2><div class=split><span>Current account</span><b>•••• 2048</b></div></div><div class=fundInfo><div class=split><b>Expansion fund</b><b>" +
-      aed(g.fund) +
-      "</b></div><p>Money reserved for opening cafés. Move it back to spend it on everyday costs.</p></div><div class=opts>" +
-      btn(icon("send") + "Set aside", "transfer(1)") +
-      btn(icon("receive") + "Move back", "transfer(-1)") +
-      btn(icon("bill") + "Activity", "activity()") +
-      "</div>" +
-      row("Total cash", aed(g.cash + g.fund)) +
-      forecastCard() +
-      fundingCards() +
-      btn("Account statements", "archive()", "wide soft") +
-      (last
-        ? "<h3>Cash flow · Day " +
-          last.day +
-          "</h3><div class=split><div><small>Sales in</small>" +
-          amount(last.items[0][1]) +
-          "</div><div><small>Costs out</small>" +
-          amount(last.net - last.items[0][1] - (last.principal || 0)) +
-          "</div><div><small>Net</small>" +
-          amount(last.net - (last.principal || 0)) +
-          "</div></div>"
-        : "") +
-      "<h3>Recent transactions</h3>" +
-      ledger(4) +
-      soon(icon("card") + " Business cards") +
-      soon("Invoices & payment links") +
-      "<small>Game simulation only · No real banking services.</small>",
-  );
-}
 function activity() {
   panel(
     "Wio Business",
@@ -4469,41 +5144,46 @@ const rivalBrands = [
 ];
 function marketRivals(day = g.day) {
   const week = weekNo(day);
-  return rivalBrands.map(([name, base, move, pressure], k) => {
-    const i = (2 * k + week + 3) % sites.length;
-    const price = g.rivalWeek === week ? g.rivalPrices[k] : base;
-    const s = branch(i);
-    const gap = s ? drinkMenu(s)[1].price - price : 0;
-    const impact = Math.max(
-      0.02,
-      Math.min(0.24, pressure + 0.009 * gap - 0.035 * ((s?.rating ?? 4) - 4)),
-    );
-    return { name, i, price, move, impact };
-  });
+  return rivalBrands
+    .map(([name, base, move, pressure], k) => {
+      const i = (2 * k + week + 3) % sites.length;
+      const price = g.rivalWeek === week ? g.rivalPrices[k] : base;
+      const s = branch(i);
+      const gap = s ? drinkMenu(s)[1].price - price : 0;
+      const impact = Math.max(
+        0.02,
+        Math.min(0.24, pressure + 0.009 * gap - 0.035 * ((s?.rating ?? 4) - 4)),
+      );
+      return { name, i, price, move, impact, k };
+    })
+    .filter((r) => !enterprise().acquired.includes(r.k));
 }
 function drinkMenu(s) {
-  return recipes.map(([name, offset, cost, share, gearId, color], k) => {
-    const locked = gearId !== null && !s.gear.includes(gearId);
-    const price = Math.max(
-      7,
-      Math.min(38, s.price + offset + (s.prices?.[k] || 0)),
-    );
-    const active = !locked && (s.serving?.[k] ?? gearId === null);
-    const sensitivity = s.i === 1 ? 0.049 : s.i === 4 ? 0.105 : 0.077;
-    const weight = active
-      ? share * Math.exp((16 + offset - price) * sensitivity)
-      : 0;
-    return {
-      name,
-      price,
-      weight,
-      gearId,
-      color,
-      locked,
-      active,
-      cost: cost - Number(s.gear.includes(1)),
-    };
-  });
+  const signature = specials[enterprise().drink];
+  return (signature ? [...recipes, signature] : recipes).map(
+    ([name, offset, cost, share, gearId, color], k) => {
+      const locked = gearId !== null && !s.gear.includes(gearId);
+      const price = Math.max(
+        7,
+        Math.min(38, s.price + offset + (s.prices?.[k] || 0)),
+      );
+      const active = !locked && (s.serving?.[k] ?? gearId === null);
+      const sensitivity = s.i === 1 ? 0.049 : s.i === 4 ? 0.105 : 0.077;
+      const weight = active
+        ? share * Math.exp((16 + offset - price) * sensitivity)
+        : 0;
+      return {
+        name,
+        price,
+        weight,
+        gearId,
+        color,
+        locked,
+        active,
+        cost: cost - Number(s.gear.includes(1)),
+      };
+    },
+  );
 }
 // Allocate integer cups by share. The best seller absorbs fractional rounding.
 function menuOrders(s, traffic, capacity, saving, day) {
@@ -4536,7 +5216,14 @@ function marketDay(rows) {
     const ticket = r.sales / Math.max(1, r.cups);
     const ratings = [
       4.8 - (ticket - (s.i === 1 ? 19 : 15)) * 0.25,
-      3.6 + 0.35 * s.gear.length + (s.team.includes(5) ? 0.35 : 0),
+      3.6 +
+        (enterprise().source === 2
+          ? 0.35
+          : enterprise().source === 1
+            ? -0.3
+            : 0) +
+        0.35 * s.gear.length +
+        (s.team.includes(5) ? 0.35 : 0),
       4.8 - 8 * miss + (s.manager ? 0.2 : 0),
       3.5 + 0.45 * s.design + 0.3 * s.front,
     ].map((n) => Math.round(Math.min(5, Math.max(1, n)) * 10) / 10);
@@ -4591,7 +5278,10 @@ function marketDay(rows) {
   });
   if (g.day % 7 === 0) {
     // Each chain sets next week's promotion in response to local prices.
-    g.rivalPrices = marketRivals(g.day + 1).map(({ i, price }, k) => {
+    g.rivalPrices = rivalBrands.map((brand, k) => {
+      const next = marketRivals(g.day + 1).find((r) => r.k === k);
+      if (!next) return brand[1];
+      const { i, price } = next;
       const s = branch(i);
       if (!s) return price + ((weekNo() + k) % 3) - 1;
       const target = drinkMenu(s)[1].price + [-2, 4, -1][k];
@@ -4612,7 +5302,11 @@ function setDrink(i, k, delta) {
     !commit(() => {
       if (delta) {
         s.prices ??= {};
-        s.prices[k] = item.price + delta - s.price - recipes[k][1];
+        s.prices[k] =
+          item.price +
+          delta -
+          s.price -
+          (recipes[k] || specials[enterprise().drink])[1];
       } else {
         s.serving ??= {};
         s.serving[k] = !item.active;
@@ -4646,6 +5340,7 @@ function marketPanel(i, keep = false) {
   const cards = menu
     .map((d, k) => {
       const act = "setDrink(" + i + "," + k + ",";
+      const actualCost = Math.round(d.cost * tradeEffects(s, g.day).cost);
       const change = (label, delta, disabled) =>
         '<button aria-label="' +
         label +
@@ -4688,16 +5383,16 @@ function marketPanel(i, keep = false) {
         d.name +
         "</b>" +
         "<small>" +
-        aed(d.cost) +
+        aed(actualCost) +
         " cost · " +
-        aed(d.price - d.cost) +
+        aed(d.price - actualCost) +
         " margin</small>" +
         (d.locked
           ? ""
           : "<small>" +
             e.units[k] +
             " forecast" +
-            (last?.units ? " · " + last.units[k] + " yesterday" : "") +
+            (last?.units ? " · " + (last.units[k] || 0) + " yesterday" : "") +
             "</small>") +
         "</div></div>" +
         controls +
@@ -4707,7 +5402,7 @@ function marketPanel(i, keep = false) {
     .join("");
   panel(
     e.name + " · Drinks",
-    "<h2>Menu studio</h2><p>Adjust each price by AED 1. Changing the branch base moves all prices together. Margins exclude manager discounts and overheads.</p>" +
+    "<h2>Menu studio</h2><p>Adjust each price by AED 1. Changing the branch base moves all prices together. Unit costs include supply terms and are rounded before branch manager discounts.</p>" +
       '<div class="drinkForecast"><span>' +
       e.cups +
       " cups<small>" +
@@ -4799,7 +5494,7 @@ function rivalsPanel(from) {
       const s = branch(i);
       return (
         '<div class=box><div class="line"><strong class="rivalMark">' +
-        ["DG", "MR", "BD"][k] +
+        ["DG", "MR", "BD"][rivalBrands.findIndex((b) => b[0] === name)] +
         "</strong><div><b>" +
         name +
         "</b><small>" +
@@ -4823,8 +5518,8 @@ function rivalsPanel(from) {
     .join("");
   panel(
     "Dubai · Week " + weekNo(),
-    "<h2>Rival cafés</h2><p>Each Monday, three chains move their promotions and react to local prices. A better rating and a lower flat white price protect demand.</p>" +
-      cards,
+    "<h2>Rival cafés</h2><p>Independent chains change promotions and react to local prices each Monday. A better rating and a lower flat white price protect demand.</p>" +
+      (cards || "<p>All three competitors have been acquired.</p>"),
     Number.isInteger(from) ? "site(" + from + ")" : "closePanel()",
   );
 }
@@ -4838,13 +5533,15 @@ function cashPlan(noise = 1) {
     const total = (k) => totalOf(rows, (r) => r[k]);
     const payment =
       (day === g.loan?.due ? g.loan.base * 0.26 : 0) + (g.drawn || 0) * 0.002;
-    const net = total("net") - payment;
+    const shared = totalOf(sharedCosts(day), (a) => a[1]);
+    const net = total("net") - payment + shared;
     cash += net;
     return {
       day,
       cash,
       net,
       payment,
+      shared,
       sales: total("sales"),
       pay: total("pay"),
       beans: total("beans"),
@@ -4924,6 +5621,7 @@ function forecastPanel(stress = false) {
             '%"></i></div>',
         )
         .join("") +
+      row("HQ & other activity", amount(sum("shared"))) +
       row("Cash change", amount(end - g.cash)) +
       "<h3>Daily closing balances</h3>" +
       plan
@@ -4970,7 +5668,7 @@ const milestones = [
     "House special",
     "Sell an equipment-exclusive drink.",
     "marketPanel",
-    (s, r) => r.units?.slice(3).some((n) => n > 0),
+    (s, r) => r.units?.slice(3,6).some((n) => n > 0),
   ],
   [
     8,
@@ -5191,18 +5889,1136 @@ function dailyBrief(r) {
 }
 
 ;
+// The game ledger uses whole AED. Shared operations also feed cash projections.
+const divisions = [
+  "Finance",
+  "People",
+  "Marketing",
+  "Products",
+  "Engineering",
+  "Board",
+  "Investments",
+];
+const execRoles = [
+  ["COO", "Extra 12% team capacity"],
+  ["CFO", "Save 4% on ingredients"],
+  ["CTO", "App orders rise another 10%"],
+  ["CMO", "Double promotion reach"],
+];
+const farms = [
+  ["House roast", 0, 0],
+  ["Cooperative", -0.12, -0.05],
+  ["Reserve", 0.14, 0.1],
+];
+const territories = [
+  ["Abu Dhabi", "AED", 1, 14000, 450, 250],
+  ["Riyadh", "SAR", 0.98, 24000, 660, 345],
+  ["London", "GBP", 4.65, 40000, 245, 148],
+  ["Tokyo", "JPY", 0.025, 55000, 53000, 27000],
+];
+function enterprise() {
+  return (g.company ??= {
+    floors: [],
+    execs: {},
+    holdings: {},
+    acquired: [],
+    outlets: [],
+    wallet: 0,
+    source: 0,
+    morale: 80,
+    founder: 100,
+    cardLimit: 1500,
+  });
+}
+function enterpriseRate(j, d = g.day) {
+  return territories[j][2] * (j ? 1 + 0.05 * Math.sin(weekNo(d) * 1.7 + j) : 1);
+}
+function quoteStock(k, d = g.day) {
+  return Math.round(
+    [72, 106, 148][k] *
+      (1 +
+        0.13 * Math.sin(weekNo(d) * 2.31 + k) +
+        0.06 * Math.cos(weekNo(d) * 0.61 + k)),
+  );
+}
+function reserved() {
+  const c = enterprise();
+  return (
+    totalOf(territories, ([, , , cost], j) =>
+      c.outlets.includes(j) ? cost : 0,
+    ) +
+    totalOf(rivalBrands, (_, k) => (c.holdings[k] || 0) * quoteStock(k)) +
+    c.acquired.length * 45000 +
+    (c.farm ? 8000 : 0) +
+    c.floors.length * 1200
+  );
+}
+function tradeEffects(s, d) {
+  const c = enterprise(),
+    ad = c.ad;
+  const promo =
+    ad && d < ad.end && (ad.i === s.i || ad.i === -1)
+      ? ad.boost * (c.execs[3] ? 2 : 1)
+      : 0;
+  const space = seating(s).filter((v) => !v).length;
+  const problem = c.issue && d < c.issue.until;
+  const fresh = c.harvestEnd > d;
+  return {
+    reach:
+      1 -
+      space * 0.04 +
+      promo +
+      farms[c.source][2] +
+      (c.app ? (c.execs[2] ? 0.2 : 0.1) : 0) -
+      (problem ? 0.1 : 0),
+    cost: 1 + farms[c.source][1] - (fresh ? 0.2 : 0) - (c.execs[1] ? 0.04 : 0),
+    speed:
+      1 +
+      space * 0.08 +
+      (c.execs[0] ? 0.12 : 0) +
+      (c.trained ? 0.1 : 0) +
+      (c.morale - 80) / 400,
+  };
+}
+function sharedCosts(d) {
+  const c = enterprise(),
+    rows = [];
+  const add = (name, n) => {
+    if (n) rows.push([name, Math.round(n)]);
+  };
+  add("Office rent", -30 * c.floors.length);
+  add("Executive pay", -totalOf(Object.values(c.execs), (e) => e.salary));
+  if (c.app) add("App hosting", -55);
+  if (c.farm) add("Plantation wages", -45);
+  if (c.invoice?.due === d) add("Catering payment", c.invoice.amount);
+  for (const j of c.outlets) {
+    const [city, , , , rev, cost] = territories[j],
+      fx = enterpriseRate(j, d);
+    add(city + " royalties", fx * (rev * eventAt(d)[1] - cost));
+  }
+  add("Acquired stores", c.acquired.length * 240 * eventAt(d)[1]);
+  return rows;
+}
+function endBusinessDay(rows) {
+  const c = enterprise();
+  if (c.invoice?.due === g.day) {
+    c.lastInvoice = c.invoice;
+    delete c.invoice;
+  }
+  if (g.day % 7 === 0) {
+    const over = rows.some((r) => r.demand > r.capacity);
+    c.morale = Math.min(
+      100,
+      Math.max(30, c.morale + (over ? -6 : 2) + (c.trained ? 2 : 0)),
+    );
+  }
+  if (g.day % 14 === 5)
+    c.issue = { until: g.day + 5, kind: Math.floor(g.day / 14) % 2 };
+  if (c.issue && g.day + 1 >= c.issue.until) delete c.issue;
+  for (const s of g.shops) {
+    if (!s.manager) {
+      s.delegate = false;
+      continue;
+    }
+    if (s.delegate) {
+      const prices = [12, 16, 20, 24];
+      const bestIndex = prices
+        .map((price) => estimate({ ...s, price }, 1, g.day + 1))
+        .reduce((a, r, i, all) => (r.net > all[a].net ? i : a), 0);
+      s.price = prices[bestIndex];
+    }
+  }
+}
+function companyPost(label, cost, fn, next) {
+  if (cost > 0 && cost > g.cash)
+    return panel(
+      "Company",
+      "<h2>Insufficient cash</h2>" +
+        row(label, aed(cost)) +
+        row("Available", aed(g.cash)) +
+        cta("Review funding", "bank()"),
+      "company()",
+    );
+  if (
+    commit(() => {
+      if (cost) post(label, -cost);
+      fn(enterprise());
+    })
+  ) {
+    paint();
+    cue(cost ? "bank" : "tap");
+    next();
+  }
+}
+function office(j) {
+  const c = enterprise();
+  if (!g.shops.length || !divisions[j] || c.floors.includes(j)) return;
+  companyPost(
+    divisions[j] + " office",
+    1200,
+    (c) => c.floors.push(j),
+    () => division(j),
+  );
+}
+function company() {
+  const c = enterprise();
+  panel(
+    "Café District · Dubai",
+    interior({ office: c.floors, front: 2, design: 2, gear: [] }) +
+      '<div class="hq"><small>BUSINESS BAY  /  HEAD OFFICE</small><h2>' +
+      c.floors.length +
+      " departments</h2>" +
+      aed(c.floors.length * 30) +
+      " daily rent</div>" +
+      (c.issue ? incident() : "") +
+      "<p>Each department costs AED 1,200 to furnish and AED 30 a day to lease. Your first café funds the office.</p>" +
+      divisions
+        .map((title, j) =>
+          action(
+            title,
+            [
+              "Accounts & treasury",
+              "Training & delegation",
+              "Local and city campaigns",
+              "Blends, farms & sourcing",
+              "Mobile ordering",
+              "Executives, IPO & dividends",
+              "Markets, takeovers & franchises",
+            ][j],
+            c.floors.includes(j) ? "Open ›" : "Set up ›",
+            "division(" + j + ")",
+          ),
+        )
+        .join("") +
+      btn("Company settings & news", "more()", "wide soft"),
+  );
+}
+function incident() {
+  const c = enterprise();
+  return (
+    '<div class="incident"><b>' +
+    (c.issue.kind
+      ? "A guest reported a spilled drink"
+      : "The weekend shift is short-staffed") +
+    "</b><p>Demand drops 10% through day " +
+    (c.issue.until - 1) +
+    ". Resolve now or wait for recovery.</p>" +
+    btn(
+      c.issue.kind
+        ? "Refund and retrain · AED 250"
+        : "Book relief crew · AED 250",
+      "fixIncident()",
+      "wide soft",
+    ) +
+    "</div>"
+  );
+}
+function fixIncident() {
+  if (enterprise().issue)
+    companyPost(
+      "Service recovery",
+      250,
+      (c) => {
+        delete c.issue;
+        c.morale = Math.min(100, c.morale + 4);
+      },
+      company,
+    );
+}
+function division(j) {
+  const c = enterprise(),
+    title = divisions[j];
+  if (!c.floors.includes(j))
+    return panel(
+      "Head office",
+      "<h2>" +
+        title +
+        "</h2><p>" +
+        [
+          "Review assets, liabilities and cash flow together.",
+          "Train staff and let branch managers set the daily menu base.",
+          "Launch week-long promotions from a team card.",
+          "Design a signature drink, source beans and harvest your own crops.",
+          "Build mobile ordering to attract more customers.",
+          "Hire executives, issue shares, set compensation and pay dividends.",
+          "Trade fictional shares, buy competitors and open overseas franchises.",
+        ][j] +
+        "</p>" +
+        row("Furnishing", aed(1200)) +
+        row("Daily rent", aed(30)) +
+        row("Available", aed(g.cash)) +
+        (g.shops.length
+          ? cta("Open " + title + " · AED 1,200", "office(" + j + ")")
+          : cta("Open your first café", "listSites()")),
+      "company()",
+    );
+  panel(
+    "Head office · " + day(),
+    "<h2>" +
+      title +
+      "</h2>" +
+      [
+        accountsDesk,
+        peopleDesk,
+        marketingDesk,
+        productsDesk,
+        techDesk,
+        boardDesk,
+        investmentDesk,
+      ][j](c),
+    "company()",
+  );
+}
+function accountsDesk(c) {
+  const assets =
+    g.cash +
+    g.fund +
+    reserved() +
+    totalOf(g.shops, (s) => (s.owned ? value(s.i) : 0));
+  const entries = g.book.entries;
+  const incoming = totalOf(entries, (e) => Math.max(e[2], 0));
+  return (
+    "<h3>Balance sheet · game values</h3>" +
+    row("Cash and savings", aed(g.cash + g.fund)) +
+    row("Property, offices & investments", aed(assets - g.cash - g.fund)) +
+    row("Total assets", aed(assets)) +
+    row("Borrowings", aed(owed())) +
+    row("Net assets", amount(assets - owed())) +
+    "<small>Fit-outs and development costs are expensed. Shares use this week’s quote.</small><h3>Current account · since day " +
+    g.book.start +
+    "</h3>" +
+    row("Opening", aed(g.book.opening)) +
+    row("Inflows", aed(incoming)) +
+    row("Outflows", aed(g.book.opening + incoming - g.cash)) +
+    row("Closing", aed(g.cash)) +
+    cta("Income statement", "finance()") +
+    btn("Cash planner", "forecastPanel()", "wide soft")
+  );
+}
+function peopleDesk(c) {
+  return (
+    row("Team morale", c.morale + "%") +
+    '<progress value="' +
+    c.morale +
+    '" max="100"></progress><p>Missed orders hurt morale each week. Training lifts labour capacity 10% and restores morale weekly.</p>' +
+    (c.trained
+      ? row("Training", "Active")
+      : cta("Train the team · AED 1,500", "investIn(0)")) +
+    "<h3>Delegate menu base prices</h3><p>Managers choose tomorrow’s most profitable base price after closing. Individual drink adjustments stay in place.</p>" +
+    g.shops
+      .map((s) =>
+        action(
+          sites[s.i][0],
+          s.manager ? "Manager in place" : "Manager needed",
+          s.manager ? (s.delegate ? "Disable" : "Enable") : "Hire",
+          s.manager ? "delegatePrice(" + s.i + ")" : "managers(" + s.i + ")",
+        ),
+      )
+      .join("")
+  );
+}
+function delegatePrice(i) {
+  const s = branch(i);
+  if (s?.manager)
+    companyPost(
+      "",
+      0,
+      () => (s.delegate = !s.delegate),
+      () => division(1),
+    );
+}
+function marketingDesk(c) {
+  return (
+    row("Team card", c.frozen ? "Frozen" : aed(c.cardLimit) + " per purchase") +
+    (c.ad?.end > g.day
+      ? row(
+          c.ad.i === -1 ? "City campaign" : sites[c.ad.i][0],
+          "Through day " + (c.ad.end - 1),
+        )
+      : "<p>Seven trading days per campaign. Local placements add 20% demand. City placements add 15% across all cafés.</p>" +
+        g.shops
+          .map((s) =>
+            action(
+              sites[s.i][0],
+              "Local promotion",
+              "AED 450",
+              "advertise(" + s.i + ")",
+            ),
+          )
+          .join("") +
+        cta("City campaign · AED 1,200", "advertise(-1)")) +
+    btn("Card controls", "bank(1)", "wide soft")
+  );
+}
+function advertise(i) {
+  const c = enterprise(),
+    cost = i === -1 ? 1200 : 450;
+  if (c.ad?.end > g.day || !c.floors.includes(2) || (i !== -1 && !branch(i)))
+    return;
+  if (c.frozen || cost > c.cardLimit)
+    return panel(
+      "Team card",
+      "<h2>Payment declined</h2><p>Check your card limit and freeze status.</p>" +
+        cta("Card controls", "bank(1)"),
+      "division(2)",
+    );
+  companyPost(
+    "Campaign · Team card",
+    cost,
+    (c) => (c.ad = { i, end: g.day + 7, boost: i === -1 ? 0.15 : 0.2 }),
+    () => division(2),
+  );
+}
+function techDesk(c) {
+  return (
+    "<p>Click & collect increases demand by 10% across the chain. Hosting costs AED 55 a day. Extra orders still use your baristas and equipment.</p>" +
+    (c.app
+      ? row("Mobile ordering", "Online")
+      : cta("Launch app · AED 4,000", "investIn(1)"))
+  );
+}
+function investIn(k) {
+  const [field, label, cost, j] = [
+    ["trained", "Staff training", 1500, 1],
+    ["app", "App development", 4000, 4],
+    ["farm", "Coffee plantation", 8000, 3],
+  ][k];
+  if (enterprise()[field] || !enterprise().floors.includes(j)) return;
+  companyPost(
+    label,
+    cost,
+    (c) => {
+      c[field] = true;
+      if (k === 2) c.harvest = g.day + 7;
+    },
+    () => division(j),
+  );
+}
+function productsDesk(c) {
+  return (
+    "<h3>Supply contract</h3>" +
+    farms
+      .map(([n, cost, reach], j) =>
+        action(
+          n,
+          cost * 100 + "% ingredient cost · " + reach * 100 + "% demand",
+          j === c.source ? "Active" : "Select",
+          "chooseBeans(" + j + ")",
+        ),
+      )
+      .join("") +
+    "<h3>Dubai signature range</h3><p>Develop a recipe for AED 900. Set its selling price and availability in each branch’s menu.</p>" +
+    specials
+      .map(([n, offset, cost], j) =>
+        c.drink === j
+          ? row(n, "Launched")
+          : c.drink == null
+            ? action(
+                n,
+                aed(cost) + " per cup · base + " + offset,
+                "Develop",
+                "develop(" + j + ")",
+              )
+            : "",
+      )
+      .join("") +
+    (c.drink != null
+      ? btn("Manage recipes by café", "listSites()", "wide soft")
+      : "") +
+    "<h3>Coffee plantation</h3><p>Upkeep AED 45/day. Harvest every 14 days for seven days of 20% ingredient savings.</p>" +
+    (!c.farm
+      ? cta("Buy plantation · AED 8,000", "investIn(2)")
+      : g.day >= c.harvest
+        ? cta("Harvest beans", "harvest()")
+        : row("Next harvest", "Day " + c.harvest) +
+          (c.harvestEnd > g.day
+            ? row("Fresh beans through", "Day " + (c.harvestEnd - 1))
+            : ""))
+  );
+}
+const specials = [
+  ["Cardamom latte", 5, 6, 0.12, null, "#9e6738"],
+  ["Pistachio cloud", 9, 8, 0.1, null, "#99aa55"],
+  ["Date cortado", 4, 5, 0.09, null, "#925329"],
+];
+function chooseBeans(j) {
+  if (farms[j])
+    companyPost(
+      "",
+      0,
+      (c) => (c.source = j),
+      () => division(3),
+    );
+}
+function develop(j) {
+  if (specials[j] && enterprise().drink == null)
+    companyPost(
+      "Recipe development",
+      900,
+      (c) => (c.drink = j),
+      () => division(3),
+    );
+}
+function harvest() {
+  if (enterprise().farm && enterprise().harvest <= g.day)
+    companyPost(
+      "",
+      0,
+      (c) => {
+        c.harvestEnd = g.day + 7;
+        c.harvest = g.day + 14;
+      },
+      () => division(3),
+    );
+}
+
+;
+function boardDesk(c) {
+  return (
+    row("Founder ownership", c.founder + "%") +
+    row("Personal wallet", aed(c.wallet)) +
+    "<p>Review executive packages, then decide how much ownership to keep. Personal dividends cannot fund the company.</p>" +
+    (c.listed
+      ? row("Company", "Listed")
+      : g.shops.length >= 3
+        ? cta("IPO · Raise AED 40,000 for 20%", "boardVote(0)")
+        : row("IPO requires", "3 cafés")) +
+    (c.lastVote === weekNo()
+      ? row("Dividend paid", "Week " + weekNo())
+      : btn("Vote on dividend", "boardVote(1)", "wide soft")) +
+    "<h3>Executive team</h3>" +
+    execRoles
+      .map(([title, benefit], j) =>
+        action(
+          title,
+          benefit,
+          c.execs[j] ? aed(c.execs[j].salary) + "/day" : "Hire ›",
+          "executive(" + j + ")",
+        ),
+      )
+      .join("")
+  );
+}
+function boardVote(j) {
+  const c = enterprise();
+  panel(
+    "Board meeting",
+    j
+      ? "<h2>Distribute AED 2,000?</h2>" +
+          row("Your share", aed(20 * c.founder)) +
+          row("Other shareholders", aed(20 * (100 - c.founder))) +
+          "<p>One distribution per week. This reduces company cash.</p>" +
+          cta("Approve dividend", "vote(1)")
+      : "<h2>List the company?</h2><p>Issue a permanent 20% public stake for AED 40,000 of company cash. Your share of future dividends will fall.</p>" +
+          row("Founder ownership after listing", c.founder - 20 + "%") +
+          cta("Approve listing", "vote(0)"),
+    "division(5)",
+  );
+}
+function vote(j) {
+  const c = enterprise();
+  if (!c.floors.includes(5)) return;
+  if (j === 0 && !c.listed && g.shops.length >= 3)
+    companyPost(
+      "Public offering",
+      -40000,
+      (c) => {
+        c.listed = true;
+        c.founder -= 20;
+      },
+      () => division(5),
+    );
+  if (j === 1 && c.lastVote !== weekNo())
+    companyPost(
+      "Dividend",
+      2000,
+      (c) => {
+        c.wallet += 20 * c.founder;
+        c.lastVote = weekNo();
+      },
+      () => division(5),
+    );
+}
+function executive(j) {
+  const [title, benefit] = execRoles[j],
+    e = enterprise().execs[j];
+  panel(
+    "Executive compensation",
+    "<div class=portrait>" +
+      pic(j, title) +
+      "<h2>" +
+      ["Salma", "Faris", "Lina", "Jamal"][j] +
+      " · " +
+      title +
+      "</h2></div><p>" +
+      benefit +
+      "</p>" +
+      (e
+        ? row("Daily salary", aed(e.salary)) +
+          btn("End contract", "hireExec(" + j + ",0)", "wide soft")
+        : "<p>Equity is a permanent transfer, including if the executive leaves.</p>" +
+          cta("Hire · AED 160/day", "hireExec(" + j + ",160)") +
+          btn("AED 95/day + 2% equity", "hireExec(" + j + ",95)", "wide soft")),
+    "division(5)",
+  );
+}
+function hireExec(j, salary) {
+  const c = enterprise();
+  if (
+    !c.floors.includes(5) ||
+    !execRoles[j] ||
+    ![0, 95, 160].includes(salary) ||
+    Boolean(c.execs[j]) === Boolean(salary) ||
+    (salary === 95 && c.founder <= 22)
+  )
+    return;
+  companyPost(
+    "",
+    0,
+    (c) => {
+      if (salary === 95) c.founder -= 2;
+      if (!salary) delete c.execs[j];
+      else c.execs[j] = { salary };
+    },
+    () => division(5),
+  );
+}
+function investmentDesk(c) {
+  return (
+    "<p>Fictional weekly quotes. Trade 10 shares at a time. Takeovers end the rival’s local promotions and earn AED 240/day adjusted for city demand.</p>" +
+    rivalBrands
+      .map(([n], k) =>
+        c.acquired.includes(k)
+          ? row(n, "Acquired")
+          : "<div class=box>" +
+            row(n, aed(quoteStock(k))) +
+            row("Shares", c.holdings[k] || 0) +
+            "<div class=opts>" +
+            btn("Buy 10", "shareDeal(" + k + ",10)") +
+            (c.holdings[k] ? btn("Sell 10", "shareDeal(" + k + ",-10)") : "") +
+            "</div>" +
+            btn("Review acquisition", "acquisition(" + k + ")", "wide soft") +
+            "</div>",
+      )
+      .join("") +
+    "<h3>Franchise markets</h3><p>License a partner café. Royalties settle daily in AED using simulated weekly exchange rates.</p>" +
+    territories
+      .map(([city, unit, rate, cost, rev, expense], j) =>
+        action(
+          city,
+          unit +
+            " " +
+            fmt(rev) +
+            " base · " +
+            aed((rev * eventAt()[1] - expense) * enterpriseRate(j)) +
+            " today",
+          c.outlets.includes(j) ? "Active" : aed(cost),
+          "outlet(" + j + ")",
+        ),
+      )
+      .join("")
+  );
+}
+function shareDeal(k, n) {
+  const c = enterprise();
+  if (
+    !c.floors.includes(6) ||
+    !rivalBrands[k] ||
+    c.acquired.includes(k) ||
+    Math.abs(n) !== 10 ||
+    (c.holdings[k] || 0) + n < 0
+  )
+    return;
+  companyPost(
+    rivalBrands[k][0] + " shares",
+    quoteStock(k) * n,
+    (c) => (c.holdings[k] = (c.holdings[k] || 0) + n),
+    () => division(6),
+  );
+}
+function acquisition(k, confirm = false) {
+  const c = enterprise(),
+    sale = (c.holdings[k] || 0) * quoteStock(k);
+  if (c.acquired.includes(k) || !c.floors.includes(6)) return;
+  if (!confirm)
+    return panel(
+      "Acquisitions",
+      "<h2>" +
+        rivalBrands[k][0] +
+        "</h2>" +
+        row("Purchase", aed(45000)) +
+        row("Your shares sold at market", aed(sale)) +
+        "<p>Ownership is permanent. The rival stops promotions immediately.</p>" +
+        cta(
+          "Confirm takeover · " + aed(45000 - sale),
+          "acquisition(" + k + ",true)",
+        ),
+      "division(6)",
+    );
+  companyPost(
+    "Takeover net of shares",
+    45000 - sale,
+    (c) => {
+      c.acquired.push(k);
+      c.holdings[k] = 0;
+    },
+    () => division(6),
+  );
+}
+function outlet(j, confirm = false) {
+  const c = enterprise(),
+    [city, unit, , cost, rev, expense] = territories[j];
+  if (!c.floors.includes(6)) return;
+  if (!confirm)
+    return panel(
+      "Franchise licence",
+      "<h2>" +
+        city +
+        "</h2>" +
+        row("Base royalties", unit + " " + fmt(rev)) +
+        row("Daily support", unit + " " + fmt(expense)) +
+        row("1 " + unit, enterpriseRate(j).toFixed(4) + " AED") +
+        row(
+          "Expected daily net",
+          aed((rev * eventAt()[1] - expense) * enterpriseRate(j)),
+        ) +
+        (c.outlets.includes(j)
+          ? row("Status", "Active")
+          : cta("Open · " + aed(cost), "outlet(" + j + ",true)")),
+      "division(6)",
+    );
+  if (!c.outlets.includes(j))
+    companyPost(
+      city + " franchise",
+      cost,
+      (c) => c.outlets.push(j),
+      () => division(6),
+    );
+}
+
+;
+const bankMoney = (n) =>
+  Math.round(n).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+function bank(tab = 0) {
+  const c = enterprise(),
+    pages = ["Home", "Cards", "Payments", "Finance", "Statements"];
+  const nav = pages
+    .map((name, k) =>
+      btn(
+        icon(["bank", "card", "send", "chart", "bill"][k]) + name,
+        "bank(" + k + ")",
+        k === tab ? "on" : "",
+      ),
+    )
+    .join("");
+  const tools = [
+    ["send", "Set aside", "transfer(1)"],
+    ["receive", "Move back", "transfer(-1)"],
+    ["bill", "Invoice", "bank(2)"],
+    ["chart", "Forecast", "forecastPanel()"],
+  ];
+  const home = () => {
+    const last = g.reports[0];
+    return (
+      "<h2>Good morning</h2><p>Here’s your snapshot for " +
+      day() +
+      '</p><details class="accountTile"><summary><strong>' +
+      fmt(g.cash) +
+      "<em>.00</em> <span>AED</span></strong><small>CURRENT ACCOUNT BALANCE</small></summary>" +
+      row("Expansion fund", aed(g.fund)) +
+      row("Total cash", aed(g.cash + g.fund)) +
+      row("Outstanding debt", aed(owed())) +
+      "</details><div class=shortcuts>" +
+      tools
+        .map(([id, n, act]) => btn("<i>" + icon(id) + "</i>" + n, act))
+        .join("") +
+      "</div>" +
+      "<div class=bankBox>" +
+      action(
+        "Saving space",
+        "Expansion fund",
+        aed(g.fund) + " ›",
+        "transfer(1)",
+      ) +
+      forecastCard() +
+      "</div>" +
+      (last
+        ? "<div class=split><h3>Cash flow</h3><small>Trading day " +
+          last.day +
+          "</small></div><div class=flowPair>" +
+          ["Money in", "Money out"]
+            .map((name, j) => {
+              const lines = [
+                ...g.book.entries,
+                ...(g.statements[0]?.entries || []),
+              ]
+                .filter((a) => a[0] === last.day)
+                .map((a) => a[2]);
+              const v = totalOf(lines, (x) => Math.max(0, j ? -x : x));
+              return (
+                "<div><small>" + name + "</small><b>" + aed(v) + "</b></div>"
+              );
+            })
+            .join("") +
+          "</div>"
+        : "") +
+      "<div class=split><h3>Latest transactions</h3>" +
+      btn("View all ›", "activity()", "textBtn") +
+      "</div>" +
+      ledger(5)
+    );
+  };
+  const cards = () =>
+    '<h2>Cards</h2><p>Control marketing spend across the company.</p><div class="virtualCard ' +
+    (c.frozen ? "frozen" : "") +
+    '"><div class=split><b class=logo>wio</b><small>GAME CARD</small></div><div class=waves></div><b>Marketing team</b><div class=split><span>SIM •••• 042</span><b>' +
+    (c.frozen ? "Frozen" : "Active") +
+    "</b></div></div><h3>Limit per purchase</h3><div class=opts>" +
+    [500, 1000, 1500]
+      .map((n) =>
+        btn(
+          aed(n),
+          "cardControl(" + n + ")",
+          n === c.cardLimit ? "selected" : "",
+        ),
+      )
+      .join("") +
+    "</div>" +
+    btn(
+      c.frozen ? "Unfreeze card" : "Freeze card",
+      "cardControl(0)",
+      "wide soft",
+    ) +
+    cta("Campaigns", "division(2)") +
+    "<h3>Card activity</h3>" +
+    (g.log
+      .filter((a) => a[1].includes("Team card"))
+      .map(([d, t, v]) => row(t + " · Day " + d, amount(v)))
+      .join("") || "<p>No card payments yet.</p>");
+  const payments = () =>
+    "<h2>Payments</h2>" +
+    action(
+      "Payroll",
+      "Automatic on each trade day",
+      aed(
+        totalOf(g.shops, (s) => estimate(s).pay) +
+          totalOf(Object.values(c.execs), (e) => e.salary),
+      ) + " ›",
+      "payroll()",
+    ) +
+    action(
+      "Move between accounts",
+      "Current account and expansion fund",
+      "Transfer ›",
+      "transfer(1)",
+    ) +
+    "<h3>Invoices</h3><p>Office catering uses a separate prep shift. Fund the order today, then collect payment three trading days later.</p>" +
+    (c.invoice
+      ? invoiceLine(c.invoice, false)
+      : g.shops.length
+        ? [
+            ["Studio meeting", 40],
+            ["Conference", 100],
+          ]
+            .map(([n, qty], k) =>
+              action(
+                n,
+                qty + " cups · " + aed(qty * 8) + " upfront",
+                aed(qty * 16) + " ›",
+                "catering(" + k + ")",
+              ),
+            )
+            .join("")
+        : "<p>Open a café to accept catering requests.</p>") +
+    (c.lastInvoice ? invoiceLine(c.lastInvoice, true) : "");
+  const financeTab = () =>
+    "<h2>Financing</h2>" +
+    forecastCard() +
+    fundingCards() +
+    row("Total outstanding", aed(owed())) +
+    btn("Finance department", "finance()", "wide soft");
+  const archiveTab = () =>
+    "<h2>Statements</h2><p>Each cycle covers 28 trading days. Next close on day " +
+    (g.book.start + 27) +
+    ".</p>" +
+    action(
+      "Current period",
+      "Since day " + g.book.start,
+      "Preview ›",
+      "statement(-1)",
+    ) +
+    g.statements
+      .map((b, i) =>
+        action(
+          "Days " + b.start + " – " + b.end,
+          "Closing · " + aed(b.closing),
+          "Open ›",
+          "statement(" + i + ")",
+        ),
+      )
+      .join("") +
+    btn("Trading calendar", "cafeCalendar()", "wide soft");
+  panel(
+    "Wio Business · Game simulation",
+    '<div class=accountApp><div class="split brandRow"><div><b class=logo>wio</b> Business</div><small>Café District LLC</small></div>' +
+      [home, cards, payments, financeTab, archiveTab][tab]() +
+      "<nav class=bankNav>" +
+      nav +
+      "</nav></div>",
+  );
+}
+function archive() {
+  bank(4);
+}
+function cardControl(n) {
+  if (![0, 500, 1000, 1500].includes(n)) return;
+  companyPost(
+    "",
+    0,
+    (c) => {
+      if (n) c.cardLimit = n;
+      else c.frozen = !c.frozen;
+    },
+    () => bank(1),
+  );
+}
+function invoiceLine(v, paid) {
+  return row(
+    "SIM-" +
+      v.day +
+      " · " +
+      v.qty +
+      " cups<small>" +
+      (paid ? "Paid" : "Due") +
+      " on day " +
+      v.due +
+      "</small>",
+    aed(v.amount),
+  );
+}
+function catering(k, confirm = false) {
+  const qty = [40, 100][k],
+    cost = qty * 8,
+    due = g.day + 3;
+  if (!qty || enterprise().invoice || !g.shops.length) return;
+  if (!confirm)
+    return panel(
+      "Wio · Game invoice",
+      "<h2>Catering order</h2>" +
+        row("Cups", qty) +
+        row("Prep cost today", aed(cost)) +
+        row("Payment on day " + due, aed(qty * 16)) +
+        cta("Accept and issue invoice", "catering(" + k + ",true)"),
+      "bank(2)",
+    );
+  companyPost(
+    "Catering preparation",
+    cost,
+    (c) => (c.invoice = { day: g.day, qty, amount: qty * 16, due }),
+    () => bank(2),
+  );
+}
+function payroll() {
+  const c = enterprise();
+  panel(
+    "Wio · Payroll",
+    "<h2>Next payroll</h2>" +
+      g.shops
+        .map((s) =>
+          action(
+            sites[s.i][0],
+            s.team.length + " baristas" + (s.manager ? " + manager" : ""),
+            aed(estimate(s).pay) + " ›",
+            "teamPanel(" + s.i + ")",
+          ),
+        )
+        .join("") +
+      Object.entries(c.execs)
+        .map(([i, e]) => row(execRoles[i][0], aed(e.salary)))
+        .join("") +
+      forecastCard(),
+    "bank(2)",
+  );
+}
+function statement(i) {
+  const preview = i === -1;
+  const b = preview
+    ? { ...g.book, end: g.day, closing: g.cash, savings: g.fund }
+    : g.statements[i];
+  if (!b) return archive();
+  const credits = totalOf(b.entries, (a) => Math.max(0, a[2])),
+    debits = totalOf(b.entries, (a) => Math.max(0, -a[2]));
+  let balance = b.opening;
+  const lines = b.entries
+    .map(([d, t, v]) => {
+      balance += v;
+      return (
+        "<tr><td>" +
+        d +
+        "</td><td>" +
+        t +
+        "</td><td>" +
+        (v < 0 ? bankMoney(-v) : "—") +
+        "</td><td>" +
+        (v > 0 ? bankMoney(v) : "—") +
+        "</td><td>" +
+        bankMoney(balance) +
+        "</td></tr>"
+      );
+    })
+    .join("");
+  const mark =
+    '<b class="simSeal"><span>CAFÉ DISTRICT</span><strong>GAME ONLY</strong><span>SIMULATION</span></b>';
+  panel(
+    "Statement · Fictional account",
+    '<article class="paper"><div class="simBanner">GAME SIMULATION · FICTIONAL ACCOUNT</div><div class="split"><div><small>CAFÉ DISTRICT / DUBAI</small><h2>Account statement</h2></div>' +
+      mark +
+      "</div><p>Business current account · AED<br>SIM-2048 · Trading days " +
+      b.start +
+      " – " +
+      b.end +
+      " · " +
+      (preview ? "Interim" : "Cycle " + b.end / 28) +
+      "</p>" +
+      (b.partial ? "<p>Imported history may be incomplete.</p>" : "") +
+      "<div class=statementTotals>" +
+      [
+        ["Opening", b.opening],
+        ["Money in", credits],
+        ["Money out", debits],
+        ["Closing", b.closing],
+      ]
+        .map(
+          ([t, n]) =>
+            "<div><small>" + t + "</small><b>" + bankMoney(n) + "</b></div>",
+        )
+        .join("") +
+      "</div>" +
+      row("Separate savings", aed(b.savings)) +
+      btn("Print / Save PDF", "window.print()", "wide soft") +
+      "<div class=tableWrap><table><thead><tr><th colspan=5>CAFÉ DISTRICT · SIMULATED LEDGER · GAME ONLY</th></tr><tr><th>Day</th><th>Transaction</th><th>Debit</th><th>Credit</th><th>Balance</th></tr></thead><tbody>" +
+      lines +
+      "</tbody><tfoot><tr><td colspan=5>FICTIONAL GAME DATA · NOT ISSUED BY A BANK</td></tr></tfoot></table></div>" +
+      "<div class=split><div><small>END OF SIMULATION RECORD</small><b>" +
+      b.entries.length +
+      " entries · " +
+      (balance === b.closing ? "Reconciled" : "Check history") +
+      "</b></div>" +
+      mark +
+      "</div></article>",
+    "archive()",
+  );
+}
+
+;
+// Edit the three furniture zones without changing the counter or equipment.
+function seating(s) {
+  return s.seats || [true, true, true];
+}
+function seatControls(d) {
+  return (
+    "<h3>Table layout</h3><div class=opts>" +
+    ["Window", "Corner", "Terrace"]
+      .map((n, j) =>
+        btn(
+          n + (d.seats[j] ? " ✓" : " +"),
+          "toggleSeat(" + j + ")",
+          d.seats[j] ? "selected" : "",
+        ),
+      )
+      .join("") +
+    "</div><p>Keep at least one table. Each open space adds 8% labour capacity but reduces walk-in demand by 4%.</p>"
+  );
+}
+function toggleSeat(j) {
+  if (!draft || j < 0 || j > 2) return;
+  if (draft.seats[j] && draft.seats.filter(Boolean).length === 1) return;
+  draft.seats[j] = !draft.seats[j];
+  builder();
+}
+function slotList() {
+  panel(
+    "Café District · Saves",
+    "<h2>Local saves</h2><p>Trading automatically saves your active game on this device. Keep up to three additional snapshots.</p>" +
+      [1, 2, 3]
+        .map((k) => {
+          const snap = localStorage.getItem(key + ".slot" + k);
+          const state = snap ? JSON.parse(snap) : null;
+          return (
+            "<div class=box>" +
+            row(
+              "Slot " + k,
+              state ? "Day " + state.day + " · " + aed(state.cash) : "Empty",
+            ) +
+            "<div class=opts>" +
+            btn("Save", "slotReview(" + k + ",true)") +
+            (state ? btn("Load", "slotReview(" + k + ",false)") : "") +
+            "</div></div>"
+          );
+        })
+        .join(""),
+    "more()",
+  );
+}
+function slotReview(k, writing) {
+  panel(
+    "Local saves",
+    "<h2>" +
+      (writing ? "Save to" : "Load") +
+      " slot " +
+      k +
+      "?</h2><p>" +
+      (writing
+        ? "This replaces any snapshot in that slot."
+        : "This replaces your active game with the selected snapshot.") +
+      "</p>" +
+      cta("Confirm", "slotApply(" + k + "," + writing + ")"),
+    "slotList()",
+  );
+}
+function slotApply(k, writing) {
+  try {
+    const name = key + ".slot" + k;
+    if (writing) {
+      localStorage.setItem(name, JSON.stringify(g));
+      return slotList();
+    }
+    const snapshot = localStorage.getItem(name);
+    if (!snapshot) return slotList();
+    localStorage.setItem(key, snapshot);
+    location.reload();
+  } catch {
+    panel(
+      "Local saves",
+      "<h2>Save unavailable</h2><p>Check storage space and browser settings.</p>",
+      "more()",
+    );
+  }
+}
+
+;
 function more() {
   panel(
     "Café District · Demo",
     "<h2>Company</h2>" +
+      action(
+        "Head office",
+        "Departments, executives & expansion",
+        "Open",
+        "company()",
+      ) +
       action("Founder journal", "Your first 30 days", "Goals", "journal()") +
       action("Dubai Business Daily", eventAt()[0], "Read", "weeklyNews()") +
       action(
         "Competitors",
-        "Three chains around Dubai",
+        marketRivals().length + " independent chains",
         "Compare",
         "rivalsPanel()",
       ) +
+      btn("Local saves", "slotList()", "wide soft") +
       btn("How to play", "welcome()", "wide soft") +
       btn(
         mix.muted ? "Enable sound" : "Mute sound",
@@ -5213,10 +7029,6 @@ function more() {
       mix.volume +
       '" oninput="mix.volume=+this.value;mix.muted=!mix.muted;toggleSoundLevel()" onchange="cue(\'sale2\',true)"></label>' +
       btn("Real estate", "estate()", "wide soft") +
-      "<h3>Next chapters</h3>" +
-      soon("Roastery & sourcing") +
-      soon("Head office") +
-      soon("Franchising") +
       btn("Restart café demo", "restart()", "wide") +
       "<small>Unofficial Wio concept · Progress saved on this device.</small>",
   );
