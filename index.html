@@ -42,13 +42,13 @@ function summaryRows(rs){
  const served=totalOf(rs,r=>totalOf(r.rows,a=>a.cups)),missed=totalOf(rs,r=>totalOf(r.rows,a=>a.demand-a.cups))
  return row('Sales',aed(sales))+row('Operating costs',aed(sales-net))+row('Profit',amount(net))+row('Served / missed',fmt(served)+' / '+fmt(missed))
 }
-function timeline(){
+function cafeCalendar(){
  let left=28-(g.day-1)%28
  panel('Trading calendar','<h2>Week '+weekNo()+' · Day '+g.day+'</h2><p>Next statement in '+left+' trading days. Each day uses your current prices, team and equipment.</p>'+Array.from({length:4},(_,j)=>{let d=g.day+7*j,[title,,desc]=eventAt(d);return row('<b>'+title+'</b><small>'+desc+'</small>','Week '+weekNo(d))}).join('')+(g.shops.length?'<h3>Simulate trading</h3><div class=opts>'+[1,4,12].map(n=>btn(n+(n===1?' week':' weeks'),'reviewRun('+n+')')).join('')+'</div>':cta('Open a café first','listSites()'))+btn('Wio statements','archive()','wide soft')+btn('Finance department','finance()','wide soft'))
 }
 function reviewRun(n){
  let end=g.day+n*7-1
- panel('Confirm trading period','<h2>Run '+n+(n===1?' week':' weeks')+'?</h2><p>Days '+g.day+'–'+end+' will trade immediately. Rent and wages are charged every day, including loss days. This advances your saved game.</p>'+g.shops.map(s=>row(sites[s.i][0],s.team.length+' staff · '+aed(s.price)+'/cup')).join('')+row('Statements due',Math.floor(end/28)-Math.floor((g.day-1)/28))+cta('Simulate '+n*7+' days','runWeeks('+n+')'),'timeline()')
+ panel('Confirm trading period','<h2>Run '+n+(n===1?' week':' weeks')+'?</h2><p>Days '+g.day+'–'+end+' will trade immediately. Rent and wages are charged every day, including loss days. This advances your saved game.</p>'+g.shops.map(s=>row(sites[s.i][0],s.team.length+' staff · '+aed(s.price)+'/cup')).join('')+row('Statements due',Math.floor(end/28)-Math.floor((g.day-1)/28))+cta('Simulate '+n*7+' days','runWeeks('+n+')'),'cafeCalendar()')
 }
 function runWeeks(n){
  if(![1,4,12].includes(n)||!g.shops.length)return
@@ -56,10 +56,10 @@ function runWeeks(n){
  if(!commit(()=>{for(let i=0;i<n*7;i++)rs.push(settle(false))}))return
  paint();cue('register')
  let count=g.statements.filter(b=>b.end>=start).length
- panel('Results · Days '+start+'–'+(g.day-1),'<h2>'+n+(n===1?' week':' weeks')+' traded</h2>'+summaryRows(rs)+(count?cta('View '+count+' new statement'+(count===1?'':'s'),'archive()'):'')+'<h3>Weekly performance</h3>'+Array.from({length:n},(_,j)=>{let part=rs.slice(j*7,j*7+7);return '<details><summary>Days '+part[0].day+'–'+part[6].day+' · '+amount(totalOf(part,r=>r.net))+'</summary>'+summaryRows(part)+'</details>'}).join('')+btn('Plan next week','timeline()','wide soft')+btn('Return to map','closePanel()','wide soft'))
+ panel('Results · Days '+start+'–'+(g.day-1),'<h2>'+n+(n===1?' week':' weeks')+' traded</h2>'+summaryRows(rs)+(count?cta('View '+count+' new statement'+(count===1?'':'s'),'archive()'):'')+'<h3>Weekly performance</h3>'+Array.from({length:n},(_,j)=>{let part=rs.slice(j*7,j*7+7);return '<details><summary>Days '+part[0].day+'–'+part[6].day+' · '+amount(totalOf(part,r=>r.net))+'</summary>'+summaryRows(part)+'</details>'}).join('')+btn('Plan next week','cafeCalendar()','wide soft')+btn('Return to map','closePanel()','wide soft'))
 }
 function archive(){
- panel('Wio Business · Simulation','<h2>Account statements</h2><p>Every 28 days · Latest 12 statements. Next close on day '+(g.book.start+27)+'.</p>'+g.statements.map((b,i)=>action('Days '+b.start+'–'+b.end,'Closing balance · '+aed(b.closing),'View ›','statement('+i+')')).join('')+btn('Trading calendar','timeline()','wide soft'),'bank()')
+ panel('Wio Business · Simulation','<h2>Account statements</h2><p>Every 28 days · Latest 12 statements. Next close on day '+(g.book.start+27)+'.</p>'+g.statements.map((b,i)=>action('Days '+b.start+'–'+b.end,'Closing balance · '+aed(b.closing),'View ›','statement('+i+')')).join('')+btn('Trading calendar','cafeCalendar()','wide soft'),'bank()')
 }
 function statement(i){
  const b=g.statements[i],credit=totalOf(b.entries,a=>Math.max(0,a[2])),debit=totalOf(b.entries,a=>Math.max(0,-a[2]))
@@ -228,7 +228,7 @@ window.onresize=centerMap
 function paint(){
  let pin=(a,b,l,act,cls='')=>'<button class="pin '+cls+'" style="left:'+a+'%;top:'+b+'%" onclick="'+act+'">'+l+'</button>'
  world.innerHTML=sites.map(([name,a,b,c],i)=>{let owned=g.shops.some(s=>s.i===i);return pin(a,b,icon('cup')+'<span>'+name+'<small>'+(owned?'Open · Manage':aed(c))+'</small></span>','site('+i+')',owned?'own':'')}).join('')+pin(54,40,'<span class=logo>wio</span> Business','bank()','bank')
- $('#topbar').innerHTML='<div><span class=logo>wio</span><small>Café District</small></div>'+btn('<small>Business account</small>'+aed(g.cash),'bank()')+btn(day()+'<small>Week '+weekNo()+' ▾</small>','timeline()','soft')
+ $('#topbar').innerHTML='<div><span class=logo>wio</span><small>Café District</small></div>'+btn('<small>Business account</small>'+aed(g.cash),'bank()')+btn(day()+'<small>Week '+weekNo()+' ▾</small>','cafeCalendar()','soft')
  $('#dock').innerHTML=[['cup','Cafés','listSites()'],['bank','Wio','bank()'],['chart','Finance','finance()'],['more','More','more()']].map(([i,l,a])=>btn(icon(i)+l,a)).join('')+btn(g.shops.length?'Trade day '+g.day+' →':'Open café →',g.shops.length?'trade()':'listSites()','primary')
  $('#hint').textContent=!g.shops.length?'Pick a café location to begin':g.day===1?'Set your price, then trade day 1':g.day===2?'Check yesterday’s results in Wio':g.day===3?'Try moving profit into your expansion fund':g.shops.length===sites.length?'All districts open · '+day():g.shops.length+' open · Drag to explore Dubai'
  $('#zoom').innerHTML=['plus','minus','loc'].map((n,i)=>'<button aria-label="'+['Zoom in','Zoom out','Recenter'][i]+'" onclick="'+['zoomBy(1.25)','zoomBy(.8)','centerMap()'][i]+'">'+icon(n)+'</button>').join('')
@@ -302,7 +302,7 @@ function property(i){
 function deed(i,sell){if(branch(i).owned===sell)change(i,sell?'Property sale':'Property',sell?-value(i)*.9:value(i),s=>s.owned=!sell,property)}
 function finance(n=7){
  let rs=g.reports.slice(0,n),sum=k=>rs.reduce((a,r)=>a+r.items[k][1],0),net=rs.reduce((a,r)=>a+r.net,0),v=g.shops.reduce((a,s)=>a+(s.owned?value(s.i):0),0)
- panel('Finance department','<h2>Company overview</h2><div class=opts>'+btn('Simulate weeks','timeline()')+btn('Statements','archive()')+'</div><div class=hero><small>Cash including savings</small><h2>'+aed(g.cash+g.fund)+'</h2>Property holdings · '+aed(v)+'</div><div class=opts>'+[1,7,30].map(j=>btn(j===1?'Last day':j+' days','finance('+j+')',n===j?'selected':'')).join('')+'</div><h3>Operating results · '+rs.length+' days</h3>'+['Sales','Ingredients','Payroll','Rent'].map((a,k)=>row(a,amount(sum(k)))).join('')+row('Operating profit',amount(net))+row('Margin',sum(0)?(net*100/sum(0)).toFixed(1)+'%':'—')+'<small>One-time purchases and property sales appear in Wio activity.</small><h3>Next trading day</h3>'+g.shops.map(s=>{let e=estimate(s);return action(e.name,e.cups+' cups · '+aed(e.pay)+' wages',aed(e.net)+' ›','site('+s.i+')')}).join('')+cta('Real estate portfolio','estate()')+btn('Daily reports','reports()','wide soft')+btn('Wio activity','activity()','wide soft'))
+ panel('Finance department','<h2>Company overview</h2><div class=opts>'+btn('Simulate weeks','cafeCalendar()')+btn('Statements','archive()')+'</div><div class=hero><small>Cash including savings</small><h2>'+aed(g.cash+g.fund)+'</h2>Property holdings · '+aed(v)+'</div><div class=opts>'+[1,7,30].map(j=>btn(j===1?'Last day':j+' days','finance('+j+')',n===j?'selected':'')).join('')+'</div><h3>Operating results · '+rs.length+' days</h3>'+['Sales','Ingredients','Payroll','Rent'].map((a,k)=>row(a,amount(sum(k)))).join('')+row('Operating profit',amount(net))+row('Margin',sum(0)?(net*100/sum(0)).toFixed(1)+'%':'—')+'<small>One-time purchases and property sales appear in Wio activity.</small><h3>Next trading day</h3>'+g.shops.map(s=>{let e=estimate(s);return action(e.name,e.cups+' cups · '+aed(e.pay)+' wages',aed(e.net)+' ›','site('+s.i+')')}).join('')+cta('Real estate portfolio','estate()')+btn('Daily reports','reports()','wide soft')+btn('Wio activity','activity()','wide soft'))
 }
 
 function trade(){
