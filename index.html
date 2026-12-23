@@ -2291,6 +2291,429 @@ body:has(#sheet[open]) #layerChip {
     }
   }
 }
+
+.coach {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #140f24ee;
+  color: white;
+  pointer-events: none;
+  font-size: 13px;
+  line-height: 1.35;
+  padding: 5px 14px;
+  min-height: 56px;
+  flex: 1 0 100%;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+}
+.coach .avatar {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 13px;
+}
+#topbar .coach {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  border-radius: 14px;
+  background: #181326df;
+}
+#sheet > .split .coach {
+  border-radius: 10px;
+}
+.weekMode > .coach {
+  position: sticky;
+  top: calc(66px + env(safe-area-inset-top));
+  z-index: 1;
+}
+#sheet.storeMode {
+  padding: 0;
+  margin: auto;
+  width: min(100%, 510px);
+  height: 100dvh;
+  max-height: 100dvh;
+  background:
+    repeating-linear-gradient(90deg, #ffffff02 0 5px, transparent 5px 10px),
+    #241f2c;
+  border: none;
+  border-radius: 0;
+  scrollbar-width: none;
+  font-size: 14px;
+}
+.storeHead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.storeHead .weekBar {
+  text-align: center;
+  height: calc(58px + env(safe-area-inset-top));
+  text-transform: none;
+}
+.storeHead .weekBar small {
+  letter-spacing: 0;
+  margin-top: 3px;
+}
+.storeBody {
+  min-height: calc(
+    100dvh - 180px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+  );
+}
+.storeBody section {
+  padding: 22px 5% 30px;
+}
+.storeBody section:nth-child(odd) {
+  background: #130f1b69;
+}
+.storeBody section h3:first-child {
+  margin: 0 0 21px;
+}
+.storeScene {
+  height: clamp(180px, 34dvh, 330px);
+  position: relative;
+  background:
+    linear-gradient(26deg, transparent 26%, #fffb 26% 27%, transparent 27%),
+    linear-gradient(-26deg, transparent 26%, #fffb 26% 27%, transparent 27%),
+    linear-gradient(154deg, #c3d5be 45%, transparent 45%),
+    linear-gradient(-154deg, #c3d5be 45%, #8fa4ac 45%);
+  overflow: hidden;
+}
+.storeScene > svg {
+  width: 100%;
+  height: 100%;
+  stroke: none;
+  filter: drop-shadow(5px 10px 5px #30293955);
+}
+.storeScene button {
+  position: absolute;
+  bottom: 14px;
+  background: #6726ea;
+  box-shadow: inset 0 0 0 2px #ffffff50;
+  border-radius: 12px;
+}
+.crewKey {
+  left: 14px;
+}
+.buildKey {
+  right: 14px;
+}
+.storeNav {
+  position: sticky;
+  z-index: 4;
+  bottom: 0;
+  background: #191520;
+  display: flex;
+  padding: 0 6px env(safe-area-inset-bottom);
+}
+.storeNav button {
+  font-size: 11px;
+  flex: 1;
+  padding: 11px 0;
+  background: transparent;
+  color: #d7cdde;
+  border-radius: 0;
+}
+.storeNav svg {
+  display: block;
+  margin: 0 auto 6px;
+  color: #c29aff;
+}
+.storeNav button.current {
+  background: #442a69;
+  box-shadow: inset 0 3px #ab7eff;
+  color: white;
+}
+.ratings,
+.salary,
+.bio,
+.hireTitle,
+#salaryOffer > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ratings > div + div {
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+.ratings strong {
+  display: block;
+  font-size: 32px;
+  font-weight: 500;
+}
+.stars {
+  color: transparent;
+  background: linear-gradient(
+    90deg,
+    #ffb638 var(--score),
+    #605767 var(--score)
+  );
+  background-clip: text;
+  white-space: nowrap;
+  font: 16px Arial;
+}
+.ratings > div:first-child .stars {
+  font-size: 21px;
+}
+.quotes,
+#applicants {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  position: relative;
+  margin-top: 20px;
+  padding-inline: 15%;
+}
+.storeMode article {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  border-radius: 14px;
+  border: 1px solid #685973;
+  background: #15111b;
+  box-shadow: inset 0 0 0 4px #090711;
+  padding: 17px;
+}
+.quotes .avatar {
+  width: 38px;
+  height: 38px;
+  float: right;
+}
+.quotes article p {
+  margin: 22px 0 0;
+  font-size: 13px;
+}
+.pager {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 16px;
+}
+.pager i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #756b81;
+}
+.pager .active {
+  background: white;
+}
+#manager {
+  scroll-margin-top: calc(124px + env(safe-area-inset-top));
+}
+.bio .avatar {
+  width: 30%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 12px;
+}
+.bio > div {
+  flex: 1;
+}
+.storeMode .bio strong {
+  font-size: 18px;
+  font-weight: 500;
+}
+.storeMode :is(.bio, .salary, article, #salaryOffer) small {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 12px 0 5px;
+}
+.skills {
+  margin: 10px auto;
+  font-size: 11px;
+}
+.skills > div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: end;
+  margin-bottom: 5px;
+  text-align: right;
+}
+.skills i {
+  width: 50%;
+  height: 9px;
+  border-radius: 8px;
+  background: #382e41;
+  overflow: hidden;
+  position: relative;
+}
+.skills em {
+  display: block;
+  height: 100%;
+  background: #6ade99;
+  border-radius: 8px;
+}
+.skills i:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(20% - 2px),
+    #211728 calc(20% - 2px) 20%
+  );
+}
+.stepSalary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #100c16;
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 162px;
+  font-size: 13px;
+}
+.stepSalary button {
+  background: #6426de;
+  font-size: 22px;
+  padding: 0;
+  width: 40px;
+  height: 42px;
+  border-radius: 0;
+}
+.stepSalary b {
+  padding: 0 7px;
+  white-space: nowrap;
+}
+#manager [role="switch"] {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 0;
+  background: none;
+  font-weight: 500;
+}
+#manager [role="switch"] i {
+  flex: none;
+  width: 44px;
+  border-radius: 9px;
+  background: #120e18;
+  padding: 4px;
+}
+#manager [role="switch"] i:before {
+  display: block;
+  content: "";
+  width: 18px;
+  height: 21px;
+  background: white;
+  border-radius: 5px;
+}
+#manager [aria-checked="true"] i {
+  background: #7331f9;
+}
+#manager [aria-checked="true"] i:before {
+  margin-left: auto;
+}
+.storeMode .fire {
+  display: block;
+  margin: 18px auto 0;
+  background: #cc3a47;
+  color: white;
+}
+#hire,
+#storeAlert {
+  background: #2c2534;
+  margin: auto auto 0;
+  border-radius: 22px 22px 0 0;
+  width: min(100%, 510px);
+  padding: 0 0 max(26px, env(safe-area-inset-bottom));
+  max-height: calc(100dvh - 118px - env(safe-area-inset-top));
+  font-size: 14px;
+}
+#hire::backdrop,
+#storeAlert::backdrop {
+  background: linear-gradient(transparent 114px, #070511bd 114px);
+  backdrop-filter: none;
+}
+.hireTitle {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  min-height: 55px;
+  background: #211a29;
+}
+.hireTitle button {
+  background: transparent;
+  padding: 8px;
+}
+#applicants {
+  cursor: pointer;
+}
+#applicants article {
+  text-align: center;
+}
+#applicants .bio {
+  text-align: left;
+}
+#applicants .skills {
+  margin: 20px auto;
+}
+#salaryOffer {
+  padding: 0 5%;
+}
+#salaryOffer .stepSalary {
+  flex: 1;
+  max-width: 72%;
+}
+#storeAlert {
+  margin: auto;
+  width: min(86%, 370px);
+  border-radius: 15px;
+  text-align: center;
+}
+#storeAlert .bio {
+  padding: 20px;
+  text-align: left;
+}
+#storeAlert button:not(.primary, .fire) {
+  background: #483754;
+}
+@media (max-height: 650px) {
+  #salaryOffer {
+    position: sticky;
+    bottom: 0;
+    background: #2c2534;
+    padding-block: 6px;
+  }
+  #hire {
+    padding-bottom: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .ratings > div + div {
+    font-size: 10px;
+  }
+  .ratings .stars {
+    font-size: 13px;
+  }
+  #applicants {
+    padding-inline: 9%;
+  }
+  .salary {
+    font-size: 12px;
+  }
+}
+@media print {
+  .coach {
+    display: none;
+  }
+}
 </style>
 <div id=map><div id=world></div></div><header id=topbar></header><div id=zoom></div><div id=hint></div><footer id=dock></footer><dialog id=sheet></dialog>
 <script>const $ = (s) => document.querySelector(s),
@@ -2408,22 +2831,6 @@ function closeBook() {
   g.book = { start: g.day, opening: g.cash, entries: [], partial: false };
 }
 const totalOf = (a, fn) => a.reduce((t, r) => t + fn(r), 0);
-function summaryRows(rs) {
-  const sales = totalOf(
-      rs,
-      (r) => r.items[0][1] + totalOf(r.common || [], (a) => Math.max(0, a[1])),
-    ),
-    net = totalOf(rs, (r) => r.net);
-  const served = totalOf(rs, (r) => totalOf(r.rows, (a) => a.cups)),
-    missed = totalOf(rs, (r) => totalOf(r.rows, (a) => a.demand - a.cups));
-  return (
-    row("Operating receipts", aed(sales)) +
-    row("Operating costs", aed(sales - net - totalOf(rs, (r) => r.fee || 0))) +
-    debtRows(rs) +
-    row("Net profit", amount(net)) +
-    row("Served / missed", fmt(served) + " / " + fmt(missed))
-  );
-}
 function cafeCalendar() {
   let left = 28 - ((g.day - 1) % 28);
   panel(
@@ -2444,100 +2851,14 @@ function cafeCalendar() {
         );
       }).join("") +
       (g.shops.length
-        ? "<h3>Simulate trading</h3><div class=opts>" +
-          [1, 4, 12]
-            .map((n) =>
-              btn(n + (n === 1 ? " week" : " weeks"), "reviewRun(" + n + ")"),
-            )
-            .join("") +
-          "</div>"
+        ? cta("Advance 1 week", "confirmWeek()")
         : cta("Open a café first", "listSites()")) +
       (g.lastWeek
         ? btn("Last weekly results", "showWeek(false)", "wide soft")
         : "") +
-      (g.shops.length ? btn("Trade one day", "trade()", "wide soft") : "") +
       btn("Dubai Business Daily", "weeklyNews()", "wide soft") +
       btn("Wio statements", "archive()", "wide soft") +
       btn("Finance department", "finance()", "wide soft"),
-  );
-}
-function reviewRun(n) {
-  if (n === 1) return confirmWeek();
-  let end = g.day + n * 7 - 1;
-  panel(
-    "Confirm trading period",
-    "<h2>Run " +
-      n +
-      (n === 1 ? " week" : " weeks") +
-      "?</h2><p>Days " +
-      g.day +
-      "–" +
-      end +
-      " will trade immediately. Rent and wages are charged every day, including loss days. Loan payments and credit charges continue. This advances your saved game.</p>" +
-      g.shops
-        .map((s) =>
-          row(
-            sites[s.i][0],
-            s.team.length + " staff · " + aed(s.price) + " menu base",
-          ),
-        )
-        .join("") +
-      row(
-        "Statements due",
-        Math.floor(end / 28) - Math.floor((g.day - 1) / 28),
-      ) +
-      cta("Simulate " + n * 7 + " days", "runWeeks(" + n + ")"),
-    "cafeCalendar()",
-  );
-}
-function runWeeks(n) {
-  if (![1, 4, 12].includes(n) || !g.shops.length) return;
-  if (n === 1) return advanceWeek(g.day);
-  let rs = [],
-    start = g.day;
-  if (
-    !commit(() => {
-      for (let i = 0; i < n * 7; i++) rs.push(settle(false));
-      g.lastWeek = compileWeek(rs.slice(-7));
-    })
-  )
-    return;
-  paint();
-  cue("register");
-  let count = g.statements.filter((b) => b.end >= start).length;
-  panel(
-    "Results · Days " + start + "–" + (g.day - 1),
-    "<h2>" +
-      n +
-      (n === 1 ? " week" : " weeks") +
-      " traded</h2>" +
-      summaryRows(rs) +
-      (count
-        ? cta(
-            "View " + count + " new statement" + (count === 1 ? "" : "s"),
-            "archive()",
-          )
-        : "") +
-      "<h3>Weekly performance</h3>" +
-      Array.from({ length: n }, (_, j) => {
-        let part = rs.slice(j * 7, j * 7 + 7);
-        return (
-          "<details><summary>Days " +
-          part[0].day +
-          "–" +
-          part[6].day +
-          " · " +
-          amount(totalOf(part, (r) => r.net)) +
-          "</summary>" +
-          summaryRows(part) +
-          "</details>"
-        );
-      }).join("") +
-      btn("Final week results", "showWeek(false)", "wide soft") +
-      btn("Weekly news", "weeklyNews()", "wide soft") +
-      btn("Founder journal", "journal()", "wide soft") +
-      btn("Plan next week", "cafeCalendar()", "wide soft") +
-      btn("Return to map", "closePanel()", "wide soft"),
   );
 }
 function archive() {
@@ -3100,6 +3421,7 @@ function panel(title, html, back = "closePanel()", keep = false) {
       back,
       "light",
     ) +
+    assistantBar(panelTip(title)) +
     '</div><div class="reveal">' +
     html +
     "</div>";
@@ -3210,10 +3532,11 @@ function paint() {
       .map(([i, l, a]) => btn(icon(i) + l, a))
       .join("") +
     btn(
-      g.shops.length ? "Next week &raquo;" : "Open caf\u00e9 &raquo;",
+      g.shops.length ? "1 week &raquo;" : "Open caf\u00e9 &raquo;",
       g.shops.length ? "confirmWeek()" : "listSites()",
       "primary",
     );
+  $("#topbar").innerHTML += assistantBar(mapTip());
   paintGoal();
   $("#zoom").innerHTML = ["layers", "plus", "minus", "loc"]
     .map(
@@ -3380,7 +3703,7 @@ function paintDistrict(pin) {
         }
         return pin(
           a / 15.36,
-          (b - 72) / 10.24,
+          (b + (i === 4 ? 46 : -72)) / 10.24,
           icon("cup") +
             "<span>" +
             title +
@@ -4390,9 +4713,7 @@ function offer(i, buy = false) {
       name +
       "</h2><div class=feature>" +
       pic(11 + i, name) +
-      '</div><div class="advisor">' +
-      pic(2, "Advisor") +
-      "<p>" +
+      "</div><p>" +
       note +
       "</p></div><p>" +
       " Before nearby competition, base demand is " +
@@ -4422,7 +4743,7 @@ function offer(i, buy = false) {
           " after savings. " +
           (buy
             ? "Try leasing instead."
-            : "Trade another day or choose a cheaper unit.") +
+            : "Advance one week or choose a cheaper unit.") +
           "</p>") +
       btn("Compare locations", "listSites()", "wide soft") +
       (can ? "" : fundingCards()),
@@ -4449,71 +4770,10 @@ function openBranch(i, buy, gap) {
       btn("Return to map", "closePanel()", "wide soft"),
   );
 }
-function site(i, keep = false) {
-  let s = branch(i);
-  if (!s) return offer(i);
-  if (!keep) flyToSite(i);
-  let e = estimate(s);
-  panel(
-    (s.owned ? "Owned" : "Leased") + " · " + day(),
-    "<h2>" +
-      e.name +
-      "</h2><small>" +
-      eventAt()[0] +
-      " · " +
-      eventAt()[2] +
-      "</small>" +
-      interior(s) +
-      '<div class="opts branchNav">' +
-      btn("Drinks menu", "marketPanel(" + i + ")") +
-      btn(
-        (s.rating ?? 4).toFixed(1) + " &#9733; Reviews",
-        "reviewPanel(" + i + ")",
-      ) +
-      btn("Rivals", "rivalsPanel(" + i + ")") +
-      "</div>" +
-      "<div class=opts>" +
-      ["Design", "Equipment", "Team", "Property"]
-        .map((a, j) =>
-          btn(
-            a,
-            ["setup", "equipment", "teamPanel", "property"][j] + "(" + i + ")",
-          ),
-        )
-        .join("") +
-      "</div><h3>Menu base price</h3><div class=opts>" +
-      [12, 16, 20, 24]
-        .map((n) =>
-          btn(
-            aed(n),
-            "priceAt(" + i + "," + n + ")",
-            s.price === n ? "selected" : "",
-          ),
-        )
-        .join("") +
-      "</div>" +
-      row("Demand / capacity", e.demand + " / " + e.capacity) +
-      row(
-        "Payroll · " + (s.team.length + (s.manager ? 1 : 0)) + " staff",
-        aed(e.pay),
-      ) +
-      row("Projected daily profit", amount(e.net)) +
-      "<p>" +
-      (e.demand > e.capacity
-        ? e.machine < e.labor
-          ? "Upgrade the espresso bar to serve more cups."
-          : "Hire another barista to serve more cups."
-        : "Your team can cover expected demand.") +
-      "</p>" +
-      cta("Done · Return to map", "closePanel()"),
-    "listSites()",
-    keep,
-  );
-}
 function priceAt(i, n) {
   branch(i).price = n;
   save();
-  site(i, true);
+  storeTab(i, 1, true);
 }
 function change(i, label, cost, fn, next) {
   let s = branch(i);
@@ -4627,7 +4887,7 @@ function teamPanel(i) {
             managerData(i, m.j)[0],
             leaders[m.j][1] + " · " + aed(m.pay) + "/day",
             "Review",
-            "candidate(" + i + "," + (6 + m.j) + ")",
+            "managerSection(" + i + ")",
           )
         : "<p>Hire a manager in addition to your baristas.</p>") +
       btn(
@@ -4646,37 +4906,6 @@ function teamPanel(i) {
     "site(" + i + ")",
   );
 }
-function managers(i) {
-  let s = branch(i);
-  panel(
-    "Managers · " + sites[i][0],
-    "<h2>Choose a manager</h2><p>One per café. Salary starts next trading day. An accepted replacement takes over immediately.</p>" +
-      leaders
-        .map((a, j) => {
-          let [n, r, w, d, l, b] = managerData(i, j),
-            on = s.manager?.j === j;
-          return profile(
-            6 + j,
-            n,
-            r +
-              "<br>+" +
-              d +
-              "% demand · +" +
-              l +
-              "% team speed<br>−" +
-              b +
-              "% ingredient cost",
-            aed(on ? s.manager.pay : w) +
-              "<small>" +
-              (on ? "On staff" : "per day") +
-              "</small>",
-            "candidate(" + i + "," + (6 + j) + ")",
-          );
-        })
-        .join(""),
-    "teamPanel(" + i + ")",
-  );
-}
 function person(i, j) {
   candidate(i, j);
 }
@@ -4685,7 +4914,8 @@ function terms(i, k, t) {
   return [Math.round(base * [0.85, 1, 1.2][t]), [30, 70, 95][t] - (k % 3) * 3];
 }
 function withHire(s, k, pay) {
-  if (k >= 6) return { ...s, manager: { j: k - 6, pay } };
+  if (k >= 6)
+    return { ...s, delegate: false, manager: { j: k - 6, pay, since: g.day } };
   return { ...s, team: [...s.team, k], wages: { ...s.wages, [k]: pay } };
 }
 function candidate(i, k, t = 1) {
@@ -4720,7 +4950,7 @@ function candidate(i, k, t = 1) {
       ? "<p>Keep at least one barista on shift.</p>"
       : btn("Release " + name, "releaseAt(" + i + "," + k + ")", "wide soft")
     : blocked
-      ? "<p class=negative>Offer declined. Try again next trading day.</p>"
+      ? "<p class=negative>Offer declined. Try again next week.</p>"
       : !mgr && s.team.length >= 4
         ? "<p>All four barista positions are filled.</p>"
         : "<h3>Daily salary offer</h3><div class=opts>" +
@@ -4790,7 +5020,7 @@ function makeOffer(i, k, t) {
           " starts on the next shift at " +
           aed(pay) +
           " per day."
-        : "No wages charged. Interview someone else or retry tomorrow.") +
+        : "No wages charged. Interview someone else or retry next week.") +
       "</p>" +
       row("Daily payroll", aed(estimate(s).pay)) +
       cta("View team", "teamPanel(" + i + ")"),
@@ -4812,7 +5042,16 @@ function releaseAt(i, k) {
         teamPanel,
       );
   } else if (s.manager?.j === k - 6)
-    change(i, "", 0, (b) => delete b.manager, teamPanel);
+    change(
+      i,
+      "",
+      0,
+      (b) => {
+        delete b.manager;
+        b.delegate = false;
+      },
+      managerSection,
+    );
 }
 
 ;
@@ -5086,7 +5325,7 @@ function finance(n = 7) {
     "Finance department",
     "<h2>Company overview</h2><div class=opts>" +
       btn("Head office", "company()") +
-      btn("Simulate weeks", "cafeCalendar()") +
+      btn("Trading calendar", "cafeCalendar()") +
       btn("Statements", "archive()") +
       "</div><div class=hero><small>Cash including savings</small><h2>" +
       aed(g.cash + g.fund) +
@@ -5149,31 +5388,6 @@ function finance(n = 7) {
   );
 }
 
-function trade() {
-  const r = settle();
-  if (!r) return;
-  paint();
-  cue("register");
-  panel(
-    "Closing report · Day " + r.day,
-    "<h2>Today’s takings</h2><div class=hero><small>Running total</small><h2 id=total>AED 0</h2></div><div id=lines></div><div id=finish>" +
-      btn("Show full report", "finishReport()", "wide soft") +
-      "</div>",
-  );
-  let i = 0,
-    sum = 0;
-  reportTimer = setInterval(() => {
-    if (i === r.items.length) return finishReport();
-    let [name, n] = r.items[i++];
-    sum += n;
-    countCash($("#total"), sum - n, sum, 325);
-    $("#lines").insertAdjacentHTML(
-      "beforeend",
-      "<div class=reveal>" + row(name, amount(n)) + "</div>",
-    );
-    cue(i === 1 ? "sale3" : "cost");
-  }, 480);
-}
 function breakdown(r) {
   return r.rows
     .map((a) =>
@@ -5189,30 +5403,6 @@ function breakdown(r) {
       ),
     )
     .join("");
-}
-function finishReport() {
-  let r = g.reports[0];
-  cue(r.net >= 0 ? "profit" : "loss");
-  panel(
-    "Day " + r.day + " · Settled",
-    (r.day % 28 === 0 ? cta("Wio statement ready", "statement(0)") : "") +
-      "<h2>Daily profit</h2><h1>" +
-      amount(r.net) +
-      "</h1>" +
-      r.items.map(([a, b]) => row(a, amount(b))).join("") +
-      (r.principal ? row("Principal paid · cash only", aed(r.principal)) : "") +
-      "<h3>By café · before financing</h3>" +
-      breakdown(r) +
-      dailyBrief(r) +
-      (enterprise().issue ? incident() : "") +
-      "<div class=box>" +
-      (r.rows.some((a) => a.demand > a.cups)
-        ? "You missed orders. Check team and machine capacity before hiring."
-        : "Capacity covered demand. Try a smaller shift if wages are eating into profit.") +
-      "</div>" +
-      cta("View Wio Business →", "bank()") +
-      btn("Plan day " + g.day, "closePanel()", "wide soft"),
-  );
 }
 function reports() {
   let rs = g.reports.slice(0, 7).reverse(),
@@ -5245,7 +5435,7 @@ function reports() {
                 "</details>",
             )
             .join("")
-        : "<div class=box>Trade your first day to see the results.</div>") +
+        : "<div class=box>Advance one week to see the results.</div>") +
       btn("Finance department", "finance()", "wide soft"),
   );
 }
@@ -5637,7 +5827,6 @@ function marketPanel(i, keep = false) {
     e = estimate(s),
     menu = drinkMenu(s);
   const last = g.reports[0]?.rows.find((a) => a.name === e.name);
-  const rival = marketRivals().find((r) => r.i === i);
   const cards = menu
     .map((d, k) => {
       const act = "setDrink(" + i + "," + k + ",";
@@ -5701,30 +5890,7 @@ function marketPanel(i, keep = false) {
       );
     })
     .join("");
-  panel(
-    e.name + " · Drinks",
-    "<h2>Menu studio</h2><p>Adjust each price by AED 1. Changing the branch base moves all prices together. Unit costs include supply terms and are rounded before branch manager discounts.</p>" +
-      '<div class="drinkForecast"><span>' +
-      e.cups +
-      " cups<small>" +
-      e.demand +
-      " orders</small></span><span>" +
-      aed(e.sales) +
-      "<small>Sales</small></span><span>" +
-      amount(e.net) +
-      "<small>Profit</small></span></div>" +
-      "<div class=opts>" +
-      btn("★ " + s.rating.toFixed(1) + " Reviews", "reviewPanel(" + i + ")") +
-      btn(
-        rival ? rival.name + " · " + aed(rival.price) : "Competitors",
-        "rivalsPanel(" + i + ")",
-      ) +
-      "</div>" +
-      cards +
-      cta("Done", "site(" + i + ")"),
-    "site(" + i + ")",
-    keep,
-  );
+  return storeTab(i, 1, keep, cards);
 }
 function reviewPanel(i) {
   const s = branch(i);
@@ -5784,7 +5950,7 @@ function reviewPanel(i) {
           "% demand</small></div>" +
           chart.join("") +
           feedback
-        : "<p>Trade one day to collect feedback. Your reputation starts at four stars. Every star above or below four moves demand by 10%.</p>") +
+        : "<p>Advance one week to collect feedback. Your reputation starts at four stars. Every star above or below four moves demand by 10%.</p>") +
       btn("Menu studio", "marketPanel(" + i + ")", "wide soft"),
     "site(" + i + ")",
   );
@@ -6268,14 +6434,16 @@ function tradeEffects(s, d) {
     reach:
       1 -
       space * 0.04 +
+      (s.manager?.marketing ? 0.04 : 0) +
       promo +
       farms[c.source][2] +
       (c.app ? (c.execs[2] ? 0.2 : 0.1) : 0) -
-      (problem ? 0.1 : 0),
+      (problem ? (s.manager?.troubles ? 0.03 : 0.1) : 0),
     cost: 1 + farms[c.source][1] - (fresh ? 0.2 : 0) - (c.execs[1] ? 0.04 : 0),
     speed:
       1 +
       space * 0.08 +
+      (s.manager?.staffing ? 0.08 : 0) +
       (c.execs[0] ? 0.12 : 0) +
       (c.trained ? 0.1 : 0) +
       (c.morale - 80) / 400,
@@ -6321,6 +6489,7 @@ function endBusinessDay(rows) {
       s.delegate = false;
       continue;
     }
+
     if (s.delegate) {
       const prices = [12, 16, 20, 24];
       const bestIndex = prices
@@ -7446,7 +7615,7 @@ function showWeek(animate) {
     "Weekly results",
     `
  <div class="weekBar"><span class="logo">wio</span>Weekly results<button aria-label="Close" onclick="closePanel()">${icon("close")}</button></div>
- <section class="weekPage">
+ ${assistantBar(w.net < 0 ? "We lost money this week. Check payroll and rent in Finance." : totalOf(w.missed, (n) => n) > 0 ? "We missed " + fmt(totalOf(w.missed, (n) => n)) + " orders. Check the team and espresso machines." : "We served every order. Check the headlines before expanding.")}<section class="weekPage">
  <button class="weekCount" onclick="finishWeek()" aria-label="Show full weekly results">
  ${metric("Weekly revenue", w.sales, 0)}${metric("Weekly net income", w.net, 1)}
  </button>
@@ -7611,6 +7780,552 @@ function weekTab(tab) {
   sheet
     .querySelectorAll?.(".weekPaper nav button")
     .forEach((el, i) => el.setAttribute("aria-pressed", i === tab));
+}
+
+;
+function assistantBar(message, face = 6) {
+  return (
+    '<aside class="coach"><span>' +
+    message +
+    "</span>" +
+    pic(face, "Assistant") +
+    "</aside>"
+  );
+}
+function mapTip() {
+  if (!g.shops.length)
+    return "Welcome to Dubai! Tap a café pin to compare rent and demand.";
+  if (g.cash < 0)
+    return "Cash is below zero. Review your account before the next week.";
+  if (enterprise().issue)
+    return "There’s a service issue. Open HQ to help the team.";
+  const busy = g.shops.find((s) => {
+    const e = estimate(s);
+    return e.capacity < e.demand;
+  });
+  if (busy)
+    return sites[busy.i][0] + " has a queue. Check capacity under Service.";
+  return eventAt()[0] + " this week. " + eventAt()[2] + ".";
+}
+function panelTip(t) {
+  for (const [re, msg] of [
+    [
+      /saves/i,
+      "Your current run autosaves. Keep a slot before trying a risky move.",
+    ],
+    [
+      /forecast/i,
+      "Look for the lowest balance before committing to new wages.",
+    ],
+    [/reports/i, "Open a day to see exactly where the money went."],
+    [/news|daily/i, "Check local demand before setting next week\'s prices."],
+    [
+      /real estate|property/i,
+      "Compare rent with foot traffic. A busy street costs more.",
+    ],
+    [
+      /builder|design|equipment|build|fit-out/i,
+      "Check the total before you build. Keep cash for wages.",
+    ],
+    [/team card/i, "The card limit applies to each campaign purchase."],
+    [
+      /manager|hiring|interview|offer response/i,
+      "Compare pay with extra cups served. Wages apply every day.",
+    ],
+    [
+      /credit|loan|financ/i,
+      "Check your cash forecast. Interest reduces your profit.",
+    ],
+    [
+      /statement|account|wio/i,
+      "I’ll close a statement every four weeks. Check activity for each payment.",
+    ],
+    [
+      /review/i,
+      "The lowest score tells us what customers want us to fix first.",
+    ],
+    [/rival/i, "Compare nearby prices before adjusting your menu."],
+    [/calendar/i, "Plan around demand. Each turn advances exactly one week."],
+    [
+      /head office|company/i,
+      "Open a department to unlock more management options.",
+    ],
+    [/opening/i, "Tap Service to meet your team and hire a store manager."],
+    [
+      /dubai.*district/i,
+      "Let’s open your first café. I’ll help you along the way.",
+    ],
+  ])
+    if (re.test(t)) return msg;
+  return mapTip();
+}
+const cv = [
+  [38, 57, 85, 90, 80, 93],
+  [48, 44, 97, 83, 60, 88],
+  [45, 22, 76, 88, 74, 98],
+];
+function skills(j) {
+  return (
+    '<div class="skills">' +
+    ["People", "Product", "Marketing", "Ethics"]
+      .map((name, k) => {
+        const n = cv[j][k + 2];
+        return (
+          "<div>" +
+          name +
+          '<i><em style="width:' +
+          n +
+          '%"></em></i>' +
+          n +
+          "</div>"
+        );
+      })
+      .join("") +
+    "</div>"
+  );
+}
+function stars(n) {
+  return '<span class="stars" style="--score:' + 20 * n + '%">★★★★★</span>';
+}
+function service(s, e) {
+  const i = s.i,
+    rs = s.reviews || [],
+    m = s.manager;
+  const cards = rs
+    .map(
+      (r, k) =>
+        "<article>" +
+        stars(r.score) +
+        pic((k + i) % 6, "Guest") +
+        "<p>" +
+        r.text +
+        "</p></article>",
+    )
+    .join("");
+  return (
+    '<div class="storeScene"><svg viewBox="-60 -78 120 92">' +
+    lotArt([0, 0], s) +
+    "</svg>" +
+    btn(icon("layers"), "teamPanel(" + i + ")", "crewKey") +
+    btn(icon("cup"), "setup(" + i + ")", "buildKey") +
+    "</div>" +
+    '<section><h3>Customer reviews</h3><div class="ratings"><div><strong>' +
+    (rs.length ? s.rating.toFixed(1) : "—") +
+    "</strong>" +
+    stars(rs.length ? s.rating : 0) +
+    "<small>" +
+    rs.length +
+    " recent reviews</small></div><div>" +
+    ["Price", "Product", "Service", "Atmosphere"]
+      .map((name, k) => {
+        const v = rs.length ? totalOf(rs, (r) => r.ratings[k]) / rs.length : 0;
+        return (
+          "<div>" +
+          name +
+          " " +
+          stars(v) +
+          " " +
+          (rs.length ? v.toFixed(1) : "–") +
+          "</div>"
+        );
+      })
+      .join("") +
+    "</div></div>" +
+    (rs.length
+      ? '<div class="quotes" onscroll="trackCards(this)">' +
+        cards +
+        "</div>" +
+        dots(rs.length) +
+        btn("Review details", "reviewPanel(" + i + ")", "wide soft")
+      : "<p>Advance one week for your first customer reviews.</p>") +
+    '</section><section id="manager"><h3>Store manager</h3>' +
+    (m
+      ? managerProfile(s)
+      : btn("Hire store manager", "managers(" + i + ")", "primary wide")) +
+    "</section><section><h3>Staff & service</h3>" +
+    row("Orders / capacity", e.demand + " / " + e.capacity) +
+    row("Daily payroll", aed(e.pay)) +
+    btn("Team & hiring", "teamPanel(" + i + ")", "wide soft") +
+    btn("Design", "setup(" + i + ")", "wide soft") +
+    btn("Equipment", "equipment(" + i + ")", "wide soft") +
+    "</section>"
+  );
+}
+function site(i, keep = false) {
+  if (!branch(i)) return offer(i);
+  if (!keep) flyToSite(i);
+  storeTab(i, 0, keep);
+}
+function storeTab(i, tab, keep = false, cards) {
+  if (tab === 1 && cards === undefined) return marketPanel(i, keep);
+  const s = branch(i),
+    e = estimate(s),
+    c = enterprise(),
+    y = keep ? sheet.scrollTop : 0;
+  const tips = [
+    e.demand > e.capacity
+      ? e.machine <= e.labor
+        ? "We need a faster espresso machine to clear this queue."
+        : "We’re short on baristas. Check the team under Service."
+      : s.manager
+        ? "Hello boss. We can cover today’s orders with this team."
+        : "Hello boss! Scroll down to hire a store manager.",
+    s.delegate
+      ? "Your manager adjusts the base price daily. Drink offsets stay in place."
+      : "Change the base price for all drinks or adjust one at a time.",
+    e.capacity <= e.demand
+      ? "We’re at capacity. Add staff or equipment before advertising."
+      : "A local campaign can bring in 20% more orders for a week.",
+    e.net < 0
+      ? "We’re losing money. Check wages and ingredient costs."
+      : "We expect " + aed(e.net) + " profit today before shared costs.",
+  ];
+  const body = [
+    () => service(s, e),
+    () =>
+      "<section><h3>Drinks menu</h3>" +
+      row("Daily forecast", e.cups + " cups · " + aed(e.net) + " net") +
+      "<h3>Menu base price</h3><div class=opts>" +
+      [12, 16, 20, 24]
+        .map((n) =>
+          btn(
+            aed(n),
+            "priceAt(" + i + "," + n + ")",
+            s.price === n ? "selected" : "",
+          ),
+        )
+        .join("") +
+      "</div>" +
+      cards +
+      btn("Equipment", "equipment(" + i + ")", "wide soft") +
+      "</section>",
+    () =>
+      "<section><h3>Store marketing</h3>" +
+      row("Spare capacity", Math.max(0, e.capacity - e.demand) + " cups") +
+      btn("Nearby rivals", "rivalsPanel(" + i + ")", "wide soft") +
+      (c.floors.includes(2)
+        ? marketingDesk(c)
+        : cta("Open marketing at HQ", "division(2)")) +
+      "</section>",
+    () =>
+      "<section><h3>Daily forecast</h3>" +
+      row("Revenue", aed(e.sales)) +
+      row("Ingredients", aed(e.beans)) +
+      row("Payroll", aed(e.pay)) +
+      row("Rent", aed(e.rent)) +
+      row("Operating profit", amount(e.net)) +
+      "<h3>Recent trading</h3>" +
+      g.reports
+        .slice(0, 7)
+        .map((r) => {
+          const a = r.rows.find((b) => b.name === e.name);
+          return a ? row(gameDate(r.day), amount(a.net)) : "";
+        })
+        .join("") +
+      btn("Property", "property(" + i + ")", "wide soft") +
+      btn("Finance department", "finance()", "wide soft") +
+      "</section>",
+  ][tab]();
+  const nav = ["Service", "Product", "Marketing", "Finance"]
+    .map((n, j) =>
+      btn(
+        icon(["layers", "cup", "send", "bill"][j]) + n,
+        "storeTab(" + i + "," + j + ")",
+        tab === j ? "current" : "",
+      ),
+    )
+    .join("");
+  weekDialog(
+    "gameMode storeMode",
+    e.name,
+    '<div class="storeHead"><div class="weekBar"><span class="logo">wio</span><div>' +
+      (g.shops.indexOf(s) + 1) +
+      "<small>" +
+      e.name +
+      ', Dubai</small></div><button aria-label="Close" onclick="closePanel()">' +
+      icon("close") +
+      "</button></div>" +
+      assistantBar(tips[tab], s.manager ? 6 + s.manager.j : 6) +
+      '</div><div class="storeBody">' +
+      body +
+      '</div><nav class="storeNav">' +
+      nav +
+      "</nav>",
+  );
+  sheet.scrollTop = y;
+  if (tab === 0) {
+    $(".crewKey")?.setAttribute?.("aria-label", "Team and hiring");
+    $(".buildKey")?.setAttribute?.("aria-label", "Renovate cafe");
+  }
+}
+function managerSection(i) {
+  site(i, true);
+  $("#manager")?.scrollIntoView?.({ block: "start" });
+}
+const duties = ["staffing", "pricing", "marketing", "troubles"];
+function managerProfile(s) {
+  const { j, pay, since } = s.manager,
+    i = s.i;
+  return (
+    '<div class="bio">' +
+    pic(6 + j, "Manager") +
+    "<div><strong>" +
+    managerData(i, j)[0] +
+    "</strong><small>Manager skills</small>" +
+    skills(j) +
+    '</div></div><div class="salary"><div><small>Manager since</small>' +
+    (since ? gameDate(since) : "On staff") +
+    "</div><div><small>Annual salary</small>" +
+    stepper("raisePay(" + i + ",", pay) +
+    "</div></div><h3>Manager delegation</h3>" +
+    [
+      "Staffing & salary",
+      "Products & pricing",
+      "Store marketing",
+      "Store troubles",
+    ]
+      .map(
+        (n, k) =>
+          '<button role="switch" aria-checked="' +
+          !!(k === 1 ? s.delegate : s.manager[duties[k]]) +
+          '" onclick="toggleDuty(' +
+          i +
+          "," +
+          k +
+          ')"><i></i><span>Delegate ' +
+          n.toLowerCase() +
+          "<small>" +
+          [
+            "Rebalance shifts at current pay · +8% team speed",
+            "Choose the most profitable base price daily",
+            "Local outreach · +4% traffic",
+            "Limit service disruptions to 3% lost traffic",
+          ][k] +
+          "</small></span></button>",
+      )
+      .join("") +
+    btn("Compare managers", "managers(" + i + ")", "wide soft") +
+    btn("Fire manager", "confirmFire(" + i + ")", "fire")
+  );
+}
+function toggleDuty(i, k) {
+  const s = branch(i),
+    o = k === 1 ? s : s.manager,
+    key = k === 1 ? "delegate" : duties[k];
+  if (
+    commit(() => {
+      o[key] = !o[key];
+    })
+  ) {
+    paint();
+    site(i, true);
+    const hint = $(".storeHead .coach span");
+    if (hint)
+      hint.textContent = o[key]
+        ? [
+            "I will rebalance shifts without changing salaries.",
+            "I will set the base price each day and keep your drink adjustments.",
+            "I will promote the store locally at no extra cost.",
+            "I will handle complaints to protect our foot traffic.",
+          ][k]
+        : "You are back in charge of " + key + ".";
+  }
+}
+function stepper(fn, pay) {
+  return (
+    '<div class="stepSalary">' +
+    btn("−", fn + "-1)") +
+    "<b>" +
+    aed(pay * 365) +
+    "</b>" +
+    btn("+", fn + "1)") +
+    "</div>"
+  );
+}
+function raisePay(i, d) {
+  const m = branch(i).manager;
+  const next = m.pay + d * 5;
+  if (next < Math.round(leaders[m.j][2] * 0.85) || next > leaders[m.j][2] * 2)
+    return;
+  if (commit(() => (m.pay = next))) {
+    paint();
+    site(i, true);
+    const hint = $(".storeHead .coach span");
+    if (hint)
+      hint.textContent = "Manager pay is now " + aed(next * 7) + " per week.";
+  }
+}
+function dots(n) {
+  return (
+    '<div class="pager">' +
+    Array.from(
+      { length: n },
+      (_, j) => '<i class="' + (j ? "" : "active") + '"></i>',
+    ).join("") +
+    "</div>"
+  );
+}
+function trackCards(el) {
+  const j = Math.round(
+    el.scrollLeft /
+      (el.children[1]?.offsetLeft - el.children[0].offsetLeft || 1),
+  );
+  Array.from(el.nextElementSibling.children).forEach((dot, k) =>
+    dot.classList.toggle("active", j === k),
+  );
+  if (
+    el.id === "applicants" &&
+    j >= 0 &&
+    j < el.children.length &&
+    j !== interview.idx
+  )
+    selectApplicant(j);
+}
+let interview;
+function managers(i) {
+  managerSection(i);
+  const ids = leaders
+    .map((_, j) => j)
+    .filter((j) => j !== branch(i).manager?.j);
+  interview = { i, ids };
+  const cards = ids
+    .map((j, k) => {
+      const [name, , base, d, l, b] = managerData(i, j);
+      return (
+        '<article onclick="scrollApplicant(' +
+        k +
+        ')"><div class="bio">' +
+        pic(6 + j, name) +
+        "<div><strong>" +
+        name +
+        "</strong><small>Staff experience</small>" +
+        cv[j][0] +
+        " months<small>Manager experience</small>" +
+        cv[j][1] +
+        " months</div></div>" +
+        skills(j) +
+        "<small>Current salary</small><strong>" +
+        aed(base * 365) +
+        "</strong><small>+" +
+        d +
+        "% demand · +" +
+        l +
+        "% speed · −" +
+        b +
+        "% costs</small></article>"
+      );
+    })
+    .join("");
+  if (!sheet.insertAdjacentHTML) return;
+  sheet.insertAdjacentHTML(
+    "beforeend",
+    '<dialog id="hire"><div class="hireTitle">Hire store manager<button aria-label="Close hiring" onclick="this.closest(&quot;dialog&quot;).close()">' +
+      icon("close") +
+      '</button></div><div id="applicants" tabindex="0" aria-label="Manager candidates" onscroll="trackCards(this)">' +
+      cards +
+      "</div>" +
+      dots(ids.length) +
+      '<div id="salaryOffer"></div></dialog>',
+  );
+  const hint = $(".storeHead .coach span"),
+    prior = hint.textContent;
+  $("#hire").onclose = () => {
+    hint.textContent = prior;
+  };
+  $("#hire").showModal();
+  selectApplicant(0);
+}
+function scrollApplicant(k) {
+  const el = $("#applicants");
+  el.scrollLeft = el.children[k].offsetLeft - el.children[0].offsetLeft;
+}
+function selectApplicant(idx) {
+  const j = interview.ids[idx];
+  Object.assign(interview, { idx, j, pay: leaders[j][2] });
+  renderSalary(0);
+}
+function renderSalary(d) {
+  const { i, j, pay } = interview,
+    base = leaders[j][2];
+  const v = (interview.pay = Math.min(
+    Math.round(base * 1.3),
+    Math.max(Math.round(base * 0.8), pay + d * 5),
+  ));
+  const chance = (interview.chance = Math.max(
+    10,
+    Math.min(
+      98,
+      Math.round(70 - j * 3 + (v / base - 1) * (v < base ? 260 : 130)),
+    ),
+  ));
+  const blocked = branch(i).declined?.[6 + j] === g.day;
+  $("#salaryOffer").innerHTML =
+    "<small>Offer salary · " +
+    (blocked ? "Declined until next week" : chance + "% chance") +
+    "</small><div>" +
+    stepper("renderSalary(", v) +
+    '<button class="primary" onclick="submitManager()" ' +
+    (blocked ? "disabled" : "") +
+    ">Offer</button></div>";
+  const m = branch(i).manager;
+  $(".storeHead .coach span").textContent = m
+    ? "If accepted, this hire replaces " + managerData(i, m.j)[0] + "."
+    : "Swipe to compare managers. Higher offers are more likely to succeed.";
+}
+function submitManager() {
+  const { i, j, pay, chance } = interview,
+    s = branch(i);
+  if (!$("#hire")?.open || s.declined?.[j + 6] === g.day || s.manager?.j === j)
+    return;
+  const ok = Math.random() * 100 < chance;
+  $("#hire").close();
+  if (
+    !commit(() => {
+      if (ok) Object.assign(s, withHire(s, j + 6, pay));
+      else (s.declined ??= {})[6 + j] = g.day;
+    })
+  )
+    return;
+  paint();
+  managerSection(i);
+  cue(ok ? "level" : "cost");
+  storeAlert(
+    ok ? "Offer accepted" : "Offer declined",
+    managerData(i, j)[0] +
+      (ok
+        ? " starts now at " + aed(pay * 365) + " a year."
+        : " declined. Try another manager or return next week."),
+    j,
+    btn(
+      "OK",
+      ok ? "managerSection(" + i + ")" : "managers(" + i + ")",
+      "primary",
+    ),
+  );
+}
+function storeAlert(title, msg, j, actions) {
+  sheet.insertAdjacentHTML(
+    "beforeend",
+    '<dialog id="storeAlert"><div class="hireTitle">' +
+      title +
+      '</div><div class="bio">' +
+      msg +
+      pic(6 + j, "Manager") +
+      "</div>" +
+      actions +
+      "</dialog>",
+  );
+  $("#storeAlert").showModal();
+}
+function confirmFire(i) {
+  const j = branch(i).manager.j;
+  storeAlert(
+    "Fire manager",
+    "Release " + managerData(i, j)[0] + " and end all delegation?",
+    j,
+    btn("Cancel", "managerSection(" + i + ")") +
+      btn("Fire", "releaseAt(" + i + "," + (j + 6) + ")", "fire"),
+  );
 }
 
 ;
