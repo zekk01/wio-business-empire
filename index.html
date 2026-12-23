@@ -6,7 +6,7 @@
 dialog{color:inherit;border:0;border-radius:30px;margin:auto auto max(8px,env(safe-area-inset-bottom));width:min(480px,97%);max-width:100%;max-height:90dvh;padding:21px;background:white;box-shadow:var(--s);overscroll-behavior:contain}dialog[open]{animation:up .28s ease-out}dialog::backdrop{background:#16113054;backdrop-filter:blur(2px)}@media(min-width:750px){dialog{margin:auto 4vw auto auto}#zoom{right:3vw}}
 h1,h2,h3,p{margin:0 0 9px}h1,h2{letter-spacing:-1px;line-height:1.12}h1{font-size:35px}h2{font-size:26px}h3{margin-top:17px;font-size:16px}p{color:#69627c;font-size:14px}b{font-variant-numeric:tabular-nums}.tag{font-size:11px;letter-spacing:1.4px;font-weight:800;color:var(--v);text-transform:uppercase}.light,.chip,.soft{background:var(--p);color:var(--v)}.chip{font-size:11px;border-radius:30px;padding:5px 10px;white-space:nowrap}.light{padding:10px}.wide{display:block;width:100%;margin-top:13px;padding:16px}.hero,.box{padding:18px;border-radius:22px;margin:14px 0}.hero{background:radial-gradient(ellipse at 100% 0%,#a47bff,transparent 54%),linear-gradient(130deg,#5113dc,#7126fb);overflow:hidden}.hero small,.hero p{color:#eee8ff}.hero h2{font-size:32px;margin:7px 0 18px}.box{background:#f6f5fa}.box .row:last-child{border:none;padding-bottom:0}.positive{color:#087857}.negative{color:#b13d41}.opts{display:flex;gap:6px;margin-top:7px}.opts>*{flex:1;background:#f5f3fa;font-size:13px;padding:12px 4px}.opts .selected{box-shadow:inset 0 0 0 2px var(--v);background:var(--p);color:var(--v)}.opts svg{display:block;margin:0 auto 5px}.cell{width:100%;text-align:left;border-radius:0}.cell svg{color:var(--v);margin-right:9px}.line{display:flex;gap:10px;align-items:center}.bars{display:flex;height:54px;gap:6px;align-items:end}.bars i{flex:1;background:#8052f9;border-radius:5px 5px 0 0}.bars i.down{background:#ffa68d}input{width:100%;padding:14px;border:1px solid #d4c9f0;border-radius:13px;font-size:16px}progress{width:100%;accent-color:var(--v)}.reveal{animation:up .32s both}.muted{color:#6e6682}
 @keyframes up{from{opacity:0;transform:translateY(18px)}}@keyframes pop{from{opacity:0;scale:.7}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+#hint{pointer-events:none}.opts button{min-width:0;overflow-wrap:anywhere}.cell b{white-space:nowrap}dialog{overflow-x:hidden}dialog .row{gap:5px}dialog .row small{font-size:11px}@media(max-width:400px){.opts button{font-size:12px}dialog{padding:16px}}@media(max-height:790px){#hint{display:none}}@media(min-aspect-ratio:3/2){#world .pin:nth-child(4){top:72%!important}} </style>
 <div id=map><div id=world></div></div><header id=topbar></header><div id=zoom></div><div id=hint></div><footer id=dock></footer><dialog id=sheet></dialog>
 <script>
 const $=s=>document.querySelector(s), key='wio.cafe.1'+(new URLSearchParams(location.search).has('demo')?'.demo':''),fmt=n=>Math.round(n).toLocaleString('en-US'),aed=n=>'AED '+fmt(n)
@@ -17,16 +17,42 @@ const sites=[
 ['Dubai Marina',46,85,21000,265,158,'Busy promenade with a strong weekend peak.',1.42],
 ['Al Satwa',42,25,11000,120,100,'Low overheads and price-conscious regulars.',.88]]
 function fresh(){return {day:1,cash:35000,fund:0,shops:[],log:[[1,'Founder deposit',35000]],reports:[],started:false}}
-let g=JSON.parse(localStorage.getItem(key)||'null')||fresh(),audio5,reportTimer
+let g=fresh(),audio5,reportTimer
+try{g=JSON.parse(localStorage.getItem(key)||'null')||fresh()}catch{}
 function save(){localStorage.setItem(key,JSON.stringify(g))}
 function post(label,value){g.cash+=value;g.log.unshift([g.day,label,value]);g.log.length=Math.min(g.log.length,120)}
-function launch(i){if(g.shops.some(s=>s.i===i)||g.cash<sites[i][3])return false;post(sites[i][0]+' · Fit-out',-sites[i][3]);g.shops.push({i,price:16,staff:2});save();return true}
-function moveCash(n){if(!Number.isSafeInteger(n)||!n||n>g.cash||-n>g.fund)return false;post(n>0?'To expansion fund':'From expansion fund',-n);g.fund+=n;save();return true}
-function estimate(s,noise=1){
- const [name,,,,rent,base,,week]=sites[s.i],traffic=base*(g.day%7<1||g.day%7===6?week:1)
- const demand=Math.round(traffic*Math.exp((16-s.price)*(s.i===1?.049:s.i===4?.105:.077))*noise),cups=Math.min(s.staff*62,demand),sales=s.price*cups,beans=cups*5,pay=s.staff*185
- return {name,demand,cups,sales,beans,pay,rent,net:sales-beans-pay-rent}
+const branch=i=>g.shops.find(s=>s.i===i)
+const decor=[['Sandstone',0,0,'#f4d9b4','#ad5d36'],['Palm courtyard',1250,12,'#bce3ce','#176451'],['Midnight lounge',2600,21,'#393257','#9f74fa']]
+const gear=[['Twin espresso bar',2300,'Raises machine capacity from 160 to 300 cups.'],['Precision grinder',1800,'Cuts ingredients from AED 5 to AED 4 per cup.'],['Cold brew station',1400,'Adds 10% demand.']]
+const names=['Noor','Sami','Leila','Omar','Sara','Zayd','Maya','Ali','Dana','Rami','Lina','Hadi','Mira','Khalid','Tala','Adam','Rana','Jad','Nour','Amal']
+function roster(i){return Array.from({length:6},(_,j)=>[names[(i*4+j)%20]+' '+['K','M','A','S','D'][i]+'.',j<4?'Barista':j===4?'Trainee':'Lead barista',j<4?185:j===4?110:280,j<4?62:j===4?35:88])}
+function initShop(s){s.team??=Array.from({length:s.staff??2},(_,j)=>j);s.design??=0;s.styles??=[0];s.gear??=[];s.owned??=false;return s}
+g.shops.forEach(initShop)
+const value=i=>sites[i][4]*80
+function commit(fn){
+ const old=JSON.stringify(g)
+ try{fn();save();return true}catch(e){g=JSON.parse(old);panel('Save unavailable','<h2>Nothing was charged</h2><p>Allow browser storage or free some space, then try again.</p>');return false}
 }
+function launch(i,buy=false,use=0){
+ if(!sites[i]||branch(i))return false
+ const cost=sites[i][3],price=buy?value(i):0,gap=Math.max(0,cost+price-g.cash)
+ if(gap!==use||gap>g.fund)return false
+ return commit(()=>{
+ if(gap){g.fund-=gap;post('From expansion fund',gap)}
+ post(sites[i][0]+' · Fit-out',-cost)
+ if(buy)post(sites[i][0]+' · Property',-price)
+ g.shops.push(initShop({i,price:16,staff:2,owned:buy}))
+ })
+}
+function estimate(s,noise=1){
+ const [name,,,,rate,base,,week]=sites[s.i],rent=s.owned?0:rate,team=s.team.map(j=>roster(s.i)[j])
+ const pay=team.reduce((sum,t)=>sum+t[2],0),labor=team.reduce((sum,t)=>sum+t[3],0),machine=s.gear.includes(0)?300:160,capacity=Math.min(machine,labor)
+ const traffic=base*(g.day%7===0||g.day%7===6?week:1)*(1+decor[s.design][2]/100+(s.gear.includes(2)?.1:0))
+ const demand=Math.round(traffic*Math.exp((16-s.price)*(s.i===1?.049:s.i===4?.105:.077))*noise),cups=Math.min(capacity,demand),sales=s.price*cups,beans=cups*(s.gear.includes(1)?4:5)
+ return {name,demand,cups,sales,beans,pay,rent,net:sales-beans-pay-rent,capacity,labor,machine}
+}
+
+function moveCash(n){if(!Number.isSafeInteger(n)||!n||(n>0&&n>g.cash)||-n>g.fund)return false;post(n>0?'To expansion fund':'From expansion fund',-n);g.fund+=n;save();return true}
 function settle(){
  if(!g.shops.length)return
  const rows=g.shops.map(s=>estimate(s,.88+Math.random()*.24)),sum=k=>rows.reduce((a,b)=>a+b[k],0)
@@ -153,19 +179,82 @@ function paint(){
  let pin=(a,b,l,act,cls='')=>'<button class="pin '+cls+'" style="left:'+a+'%;top:'+b+'%" onclick="'+act+'">'+l+'</button>'
  world.innerHTML=sites.map(([name,a,b,c],i)=>{let owned=g.shops.some(s=>s.i===i);return pin(a,b,icon('cup')+'<span>'+name+'<small>'+(owned?'Open · Manage':aed(c))+'</small></span>','site('+i+')',owned?'own':'')}).join('')+pin(54,40,'<span class=logo>wio</span> Business','bank()','bank')
  $('#topbar').innerHTML='<div><span class=logo>wio</span><small>Café District</small></div>'+btn('<small>Business account</small>'+aed(g.cash),'bank()')+btn(day()+'<small>Dubai, UAE</small>','reports()','soft')
- $('#dock').innerHTML=[['cup','Cafés','listSites()'],['bank','Wio','bank()'],['chart','Reports','reports()'],['more','More','more()']].map(([i,l,a])=>btn(icon(i)+l,a)).join('')+btn(g.shops.length?'Trade day '+g.day+' →':'Open café →',g.shops.length?'trade()':'listSites()','primary')
+ $('#dock').innerHTML=[['cup','Cafés','listSites()'],['bank','Wio','bank()'],['chart','Finance','finance()'],['more','More','more()']].map(([i,l,a])=>btn(icon(i)+l,a)).join('')+btn(g.shops.length?'Trade day '+g.day+' →':'Open café →',g.shops.length?'trade()':'listSites()','primary')
  $('#hint').textContent=!g.shops.length?'Pick a café location to begin':g.day===1?'Set your price, then trade day 1':g.day===2?'Check yesterday’s results in Wio':g.day===3?'Try moving profit into your expansion fund':g.shops.length===sites.length?'All districts open · '+day():g.shops.length+' open · Drag to explore Dubai'
  $('#zoom').innerHTML=['plus','minus','loc'].map((n,i)=>'<button aria-label="'+['Zoom in','Zoom out','Recenter'][i]+'" onclick="'+['zoomBy(1.25)','zoomBy(.8)','centerMap()'][i]+'">'+icon(n)+'</button>').join('')
 }
-function welcome(){g.started=true;save();panel('Dubai · Café District','<h1>Build your café<br>empire in Dubai.</h1><p>Start with AED 35,000 in your simulated Wio Business account. Grow from one café to five.</p>'+row('01 &nbsp; Choose a location','Lease')+row('02 &nbsp; Set prices and staff','Trade')+row('03 &nbsp; Check cash flow','Expand')+cta('Explore Dubai →','g.started=true;save();closePanel()')+'<small style="margin-top:10px">Unofficial game demo · All funds and transactions are fictional.</small>')}
-function listSites(){panel('Dubai · Locations','<h2>Your cafés</h2><p>All five locations serve specialty coffee. Setup costs are paid once.</p>'+sites.map(([name,,,cost,rent],i)=>btn('<div>'+name+'<small>'+aed(rent)+' daily rent</small></div><b class=purple>'+(g.shops.some(s=>s.i===i)?'Manage':aed(cost))+' ›</b>','site('+i+')','cell row')).join('')+soon('Abu Dhabi locations'))}
-function site(i,keep=false){
- let [name,,,cost,rent,base,note]=sites[i],s=g.shops.find(s=>s.i===i)
- if(!s)return panel('Available · Dubai','<h2>'+name+'</h2><p>'+note+'</p><div class=box>'+row('Weekday demand at AED 16',base+' cups')+row('Daily rent',aed(rent))+row('Fit-out & equipment',aed(cost))+row('Cash after opening',amount(g.cash-cost))+'</div><p>Includes a two-person team. Wages and rent begin on your next trade day.</p>'+(g.cash>=cost?cta('Open café · '+aed(cost),'if(launch('+i+')){cue(\'level\');paint();site('+i+')}'):cta('View Wio balance · short '+aed(cost-g.cash),'bank()'))+btn('Compare locations','listSites()','wide soft'))
- let est=estimate(s),opts=(k,values)=>'<div class=opts>'+values.map(n=>btn((k==='price'?'AED ':'')+n,'adjust('+i+',\''+k+'\','+n+')',s[k]===n?'selected':'')).join('')+'</div>'
- panel('Open · '+day(),'<h2>'+name+'</h2><p>'+note+'</p><h3>Price per cup</h3>'+opts('price',[12,16,20,24])+'<h3>Baristas · AED 185 each per day</h3>'+opts('staff',[1,2,3,4])+'<div class=box>'+row('Expected demand',est.demand+' cups')+row('Daily capacity',s.staff*62+' cups')+row('Estimated profit',amount(est.net))+'</div><p>Ingredients cost AED 5 per cup. Daily rent is '+aed(rent)+'. Actual traffic varies.</p>'+cta('Save & return to map','closePanel()')+soon('Custom blends & equipment'),'closePanel()',keep)
+function welcome(){g.started=true;try{save()}catch{};panel('Dubai · Café District','<h1>Build your café<br>empire in Dubai.</h1><p>Start with AED 35,000 in your simulated Wio Business account. Grow from one café to five.</p>'+row('01 &nbsp; Choose a location','Lease')+row('02 &nbsp; Set prices and staff','Trade')+row('03 &nbsp; Check cash flow','Expand')+cta('Explore Dubai →','closePanel()')+'<small style="margin-top:10px">Unofficial game demo · All funds and transactions are fictional.</small>')}
+function interior(s,j=s.design){
+ let [style,,,wall,accent]=decor[j],steel=s.gear.includes(0)?'#d0c6ff':'#dad7cf'
+ return `<svg role="img" aria-label="${style} interior" viewBox="0 0 340 128" style="width:100%;height:auto;stroke:none;border-radius:18px;margin:8px 0;background:${wall}">
+ <path fill="${accent}" d="M0 100h340v28H0z"/><path fill="#fff5dc" d="M12 102V46a34 34 0 0 1 68 0v56Z"/><path fill="#a1cbe3" d="M18 99V46a28 28 0 0 1 56 0v53Z"/><path fill="#fff4cf" d="M44 17h4v78h-4zM18 52h56v4H18Z"/>
+ <rect x="102" y="11" width="133" height="32" rx="8" fill="${accent}"/><text x="168" y="32" fill="white" font-size="13" font-weight="700" text-anchor="middle">${style}</text>
+ ${[93,248,301].map(x=>`<path stroke="#32284f" d="M${x} 0v24"/><path fill="#ffc666" d="M${x-11} 31q11-24 22 0Z"/><circle cx="${x}" cy="32" r="4" fill="#fffbbe"/>`).join('')}
+ ${[131,...(s.gear.includes(0)?[176]:[])].map(x=>`<rect x="${x}" y="53" width="41" height="28" rx="5" fill="${steel}"/><rect x="${x+4}" y="62" width="33" height="16" fill="#38284d"/><path fill="white" d="M${x+12} 69h15l-2 8h-11z"/>`).join('')}
+ ${s.gear.includes(1)?'<path fill="#62402e" d="M98 48h23l-5 19h-13Z"/><rect x="102" y="65" width="15" height="16" fill="#32284f"/>':''}
+ ${s.gear.includes(2)?'<rect x="233" y="50" width="22" height="31" rx="6" fill="#79422b" stroke="#fff"/><path stroke="#fff" d="M233 59h22"/>':''}
+ <rect x="83" y="80" width="190" height="34" rx="5" fill="${accent}"/><path stroke="#fff5dc" stroke-width="6" d="M81 82h195"/>
+ ${Array.from({length:15},(_,i)=>'<path stroke="#ffffff55" stroke-width="4" d="M'+(92+i*12)+' 89v21"/>').join('')}
+ <path fill="#28774a" d="M304 99Q261 90 276 55Q301 64 304 99Q296 45 326 44Q332 67 304 99Q320 67 337 78Q328 102 304 99"/><path fill="#ea8a59" d="M289 96h33l-5 21h-23Z"/>
+ ${j===1?'<path fill="#347857" d="M0 0h89Q69 30 54 6Q43 44 25 9Q22 42 0 43Z"/>':j===2?'<path stroke="#ffb9eb" stroke-width="4" d="M0 4h340M88 115h184"/>':''}</svg>`
 }
-function adjust(i,k,n){g.shops.find(s=>s.i===i)[k]=n;save();site(i,true)}
+const action=(title,desc,label,fn)=>btn('<div>'+title+'<small>'+desc+'</small></div><b class=purple>'+label+'</b>',fn,'cell row')
+function listSites(){panel('Dubai · Real estate','<h2>Cafés & properties</h2><p>Lease a unit or buy the premises. Both options include a one-time fit-out.</p>'+sites.map(([name,,,cost,rent],i)=>{let s=branch(i);return action(name,s?.owned?'Owned · rent free':aed(rent)+' daily rent',s?'Manage ›':aed(cost)+' ›','site('+i+')')}).join('')+btn('Property portfolio','estate()','wide soft'))}
+function offer(i,buy=false){
+ let [name,,,cost,rent,base,note]=sites[i],total=cost+(buy?value(i):0),gap=Math.max(0,total-g.cash)
+ let can=gap<=g.fund
+ panel('Real estate · Dubai','<h2>'+name+'</h2><p>'+note+' Base demand is '+base+' cups on weekdays at AED 16.</p><div class=opts>'+['Lease','Buy'].map((a,j)=>btn(a,'offer('+i+','+!!j+')',buy===!!j?'selected':'')).join('')+'</div><div class=box>'+row('Daily rent',aed(buy?0:rent))+row('Fit-out & equipment',aed(cost))+(buy?row('Property',aed(value(i))):'')+row('Due today',aed(total))+row('Current account',aed(g.cash))+(gap?row('Expansion fund',aed(g.fund)):'')+'</div><p>Includes two baristas. Payroll starts on your next trade day.</p>'+(can?(gap?'<p>Opening will transfer '+aed(gap)+' from your expansion fund.</p>':'')+cta((gap?'Use savings & open':'Open café')+' · '+aed(total),'openBranch('+i+','+buy+','+gap+')'):'<p class=negative>Short '+aed(gap-g.fund)+' after savings. '+(buy?'Try leasing instead.':'Trade another day or choose a cheaper unit.')+'</p>')+btn('Compare locations','listSites()','wide soft'),'listSites()')
+}
+function openBranch(i,buy,gap){
+ if(branch(i))return site(i)
+ if(!launch(i,buy,gap))return
+ paint();cue('level')
+ panel('Grand opening','<h2>'+sites[i][0]+' is open</h2>'+interior(branch(i))+row(buy?'Purchase & fit-out':'Fit-out paid',aed(sites[i][3]+(buy?value(i):0)))+row('Available balance',aed(g.cash))+cta('Manage café','site('+i+')')+btn('Return to map','closePanel()','wide soft'))
+}
+function site(i,keep=false){
+ let s=branch(i);if(!s)return offer(i)
+ let e=estimate(s)
+ panel((s.owned?'Owned':'Leased')+' · '+day(),'<h2>'+e.name+'</h2>'+interior(s)+'<div class=opts>'+['Design','Equipment','Team','Property'].map((a,j)=>btn(a,['studio','equipment','teamPanel','property'][j]+'('+i+')')).join('')+'</div><h3>Price per cup</h3><div class=opts>'+[12,16,20,24].map(n=>btn(aed(n),'priceAt('+i+','+n+')',s.price===n?'selected':'')).join('')+'</div>'+row('Demand / capacity',e.demand+' / '+e.capacity)+row('Payroll · '+s.team.length+' people',aed(e.pay))+row('Projected daily profit',amount(e.net))+'<p>'+(e.demand>e.capacity?(e.machine<e.labor?'Upgrade the espresso bar to serve more cups.':'Hire another barista to serve more cups.'):'Your team can cover expected demand.')+'</p>'+cta('Done · Return to map','closePanel()'),'listSites()',keep)
+}
+function priceAt(i,n){branch(i).price=n;save();site(i,true)}
+function change(i,label,cost,fn,next){
+ let s=branch(i)
+ if(!s||cost>0&&g.cash<cost)return panel('Insufficient funds','<h2>Short '+aed(cost-g.cash)+'</h2>'+cta('View Wio Business','bank()'),'site('+i+')')
+ if(commit(()=>{fn(s);if(cost)post(sites[i][0]+' · '+label,-cost)})){cue('build');paint();next(i)}
+}
+function studio(i,j=branch(i).design){
+ let s=branch(i),d=decor[j],cost=s.styles.includes(j)?0:d[1]
+ panel('Café design','<h2>'+d[0]+'</h2>'+interior(s,j)+'<div class=opts>'+decor.map(([n],k)=>btn(n,'studio('+i+','+k+')',k===j?'selected':'')).join('')+'</div>'+row('Demand boost','+'+d[2]+'%')+row('Projected daily profit',amount(estimate({...s,design:j}).net))+(j===s.design?'<p>Current interior</p>':cta(cost?'Install · '+aed(cost):'Apply owned design','install('+i+','+j+')')),'site('+i+')')
+}
+function install(i,j){let s=branch(i);if(s.design!==j)change(i,decor[j][0],s.styles.includes(j)?0:decor[j][1],b=>{b.design=j;if(!b.styles.includes(j))b.styles.push(j)},site)}
+function equipment(i){
+ let s=branch(i),e=estimate(s)
+ panel('Equipment','<h2>Behind the bar</h2>'+interior(s)+row('Staff / machine capacity',e.labor+' / '+e.machine)+gear.map(([name,price,desc],k)=>'<h3>'+name+'</h3><p>'+desc+'</p>'+(s.gear.includes(k)?'<span class=chip>Installed</span>':btn('Install · '+aed(price),'equip('+i+','+k+')','soft'))).join(''),'site('+i+')')
+}
+function equip(i,k){if(!branch(i).gear.includes(k))change(i,gear[k][0],gear[k][1],s=>s.gear.push(k),equipment)}
+function teamPanel(i){
+ let s=branch(i),e=estimate(s),line=([n,r,w,c],j)=>action(n,r+' · '+c+' cups · '+aed(w)+'/day',s.team.includes(j)?'Review':'Hire','person('+i+','+j+')')
+ panel('Hiring · '+e.name,'<h2>Team & payroll</h2>'+row('Daily wages',aed(e.pay))+row('Expected orders / capacity',e.demand+' / '+e.capacity)+'<h3>On shift · '+s.team.length+'/4</h3>'+s.team.map(j=>line(roster(i)[j],j)).join('')+'<h3>Applicants</h3>'+roster(i).map((a,j)=>s.team.includes(j)?'':line(a,j)).join(''),'site('+i+')')
+}
+function person(i,j){
+ let s=branch(i),[n,r,w,c]=roster(i)[j],on=s.team.includes(j),team=on?s.team.filter(k=>k!==j):[...s.team,j],e=estimate({...s,team})
+ panel(r,'<h2>'+n+'</h2>'+row('Daily wage',aed(w))+row('Cups per day',c)+row('New branch payroll',aed(e.pay))+row('New projected profit',amount(e.net))+(team.length<1||team.length>4?'<p>Each café needs one to four staff.</p>':cta(on?'Release employee':'Confirm hire','staffAt('+i+','+j+','+on+')')),'teamPanel('+i+')')
+}
+function staffAt(i,j,on){let s=branch(i);if(s.team.includes(j)!==on||on&&s.team.length<=1||!on&&s.team.length>=4)return
+ change(i,'',0,b=>{b.team=on?b.team.filter(k=>k!==j):[...b.team,j];b.staff=b.team.length},teamPanel)}
+function estate(){
+ panel('Real estate','<h2>Property portfolio</h2>'+row('Owned units',g.shops.filter(s=>s.owned).length)+sites.map(([name,,,,rent],i)=>{let s=branch(i);return action(name,s?.owned?'Owned':(s?'Leased':'Available')+' · '+aed(rent)+'/day',aed(value(i))+' ›',s?'property('+i+')':'offer('+i+',true)')}).join('')+'<p>Prices shown are property values before fit-out.</p>','finance()')
+}
+function property(i){
+ let s=branch(i),[name,,,,rent]=sites[i],v=value(i)
+ panel('Property · '+(s.owned?'Owned':'Leased'),'<h2>'+name+'</h2>'+row('Property value',aed(v))+row('Daily rent',aed(s.owned?0:rent))+row('Available cash',aed(g.cash))+(s.owned?'<p>Sell for 90% of value and continue trading under a lease at '+aed(rent)+' per day.</p>'+cta('Sell & lease back · '+aed(v*.9),'deed('+i+',true)'):'<p>Buying removes rent. It takes 80 trading days to recover the price through rent savings.</p>'+cta('Buy premises · '+aed(v),'deed('+i+',false)'))+btn('View portfolio','estate()','wide soft'),'site('+i+')')
+}
+function deed(i,sell){if(branch(i).owned===sell)change(i,sell?'Property sale':'Property',sell?-value(i)*.9:value(i),s=>s.owned=!sell,property)}
+function finance(n=7){
+ let rs=g.reports.slice(0,n),sum=k=>rs.reduce((a,r)=>a+r.items[k][1],0),net=rs.reduce((a,r)=>a+r.net,0),v=g.shops.reduce((a,s)=>a+(s.owned?value(s.i):0),0)
+ panel('Finance department','<h2>Company overview</h2><div class=hero><small>Cash including savings</small><h2>'+aed(g.cash+g.fund)+'</h2>Property holdings · '+aed(v)+'</div><div class=opts>'+[1,7,30].map(j=>btn(j===1?'Last day':j+' days','finance('+j+')',n===j?'selected':'')).join('')+'</div><h3>Operating results · '+rs.length+' days</h3>'+['Sales','Ingredients','Payroll','Rent'].map((a,k)=>row(a,amount(sum(k)))).join('')+row('Operating profit',amount(net))+row('Margin',sum(0)?(net*100/sum(0)).toFixed(1)+'%':'—')+'<small>One-time purchases and property sales appear in Wio activity.</small><h3>Next trading day</h3>'+g.shops.map(s=>{let e=estimate(s);return action(e.name,e.cups+' cups · '+aed(e.pay)+' wages',aed(e.net)+' ›','site('+s.i+')')}).join('')+cta('Real estate portfolio','estate()')+btn('Daily reports','reports()','wide soft')+btn('Wio activity','activity()','wide soft'))
+}
+
 function trade(){
  const r=settle();if(!r)return;paint();cue('register')
  panel('Closing report · Day '+r.day,'<h2>Today’s takings</h2><div class=hero><small>Running total</small><h2 id=total>AED 0</h2></div><div id=lines></div><div id=finish>'+btn('Show full report','finishReport()','wide soft')+'</div>')
@@ -176,10 +265,10 @@ function trade(){
 function breakdown(r){return r.rows.map(a=>row('<b>'+a.name+'</b><small>'+a.cups+' served · '+(a.demand-a.cups)+' missed</small>',amount(a.net))).join('')}
 function finishReport(){
  let r=g.reports[0];cue(r.net>=0?'profit':'loss')
- panel('Day '+r.day+' · Settled','<h2>Daily profit</h2><h1>'+amount(r.net)+'</h1>'+r.items.map(([a,b])=>row(a,amount(b))).join('')+'<h3>By café</h3>'+breakdown(r)+'<div class=box>'+(r.rows.some(a=>a.demand>a.cups)?'You missed orders. Add a barista or raise prices to reduce queues.':'Capacity covered demand. Try a smaller shift if wages are eating into profit.')+'</div>'+cta('View Wio Business →','bank()')+btn('Plan day '+g.day,'closePanel()','wide soft'))
+ panel('Day '+r.day+' · Settled','<h2>Daily profit</h2><h1>'+amount(r.net)+'</h1>'+r.items.map(([a,b])=>row(a,amount(b))).join('')+'<h3>By café</h3>'+breakdown(r)+'<div class=box>'+(r.rows.some(a=>a.demand>a.cups)?'You missed orders. Check team and machine capacity before hiring.':'Capacity covered demand. Try a smaller shift if wages are eating into profit.')+'</div>'+cta('View Wio Business →','bank()')+btn('Plan day '+g.day,'closePanel()','wide soft'))
 }
 function reports(){let rs=g.reports.slice(0,7).reverse(),max=Math.max(1,...rs.map(r=>Math.abs(r.net)))
- panel('Reports · '+day(),'<h2>Trading history</h2><p>Daily profit after ingredients, wages and rent. Fit-out costs appear in Wio.</p>'+(rs.length?'<div class=bars>'+rs.map(r=>'<i class="'+(r.net<0?'down':'')+'" style="height:'+Math.max(3,Math.abs(r.net)*100/max)+'%"></i>').join('')+'</div>'+g.reports.map(r=>'<details><summary>Day '+r.day+' &nbsp; '+amount(r.net)+'</summary>'+breakdown(r)+'</details>').join(''):'<div class=box>Trade your first day to see the results.</div>')+soon('Monthly income statement'))}
+ panel('Reports · '+day(),'<h2>Trading history</h2><p>Daily profit after ingredients, wages and rent. Fit-out costs appear in Wio.</p>'+(rs.length?'<div class=bars>'+rs.map(r=>'<i class="'+(r.net<0?'down':'')+'" style="height:'+Math.max(3,Math.abs(r.net)*100/max)+'%"></i>').join('')+'</div>'+g.reports.map(r=>'<details><summary>Day '+r.day+' &nbsp; '+amount(r.net)+'</summary>'+breakdown(r)+'</details>').join(''):'<div class=box>Trade your first day to see the results.</div>')+btn('Finance department','finance()','wide soft'))}
 function ledger(n){return g.log.slice(0,n).map(([d,t,v])=>row('<span>'+t+'<small>Day '+d+' · Settled</small></span>',amount(v))).join('')}
 function bank(){
  let last=g.reports[0]
@@ -191,7 +280,7 @@ function transfer(dir){
  panel('Wio Business · Internal transfer','<h2>'+(dir===1?'Save for expansion':'Withdraw to account')+'</h2><p>Available '+aed(limit)+'</p><label>Amount in AED<input id=amt type=number inputmode=numeric min=1 max="'+limit+'" value="'+Math.max(0,Math.min(1000,limit))+'"></label><p id=error role=alert></p>'+cta('Confirm transfer','confirmMove('+dir+')')+btn(dir===1?'Withdraw instead':'Save instead','transfer('+(-dir)+')','wide soft'),'bank()')
 }
 function confirmMove(dir){let n=Number($('#amt').value);if(n>0&&moveCash(n*dir)){cue('bank');paint();bank()}else $('#error').textContent='Enter a whole amount within the available balance.'}
-function more(){panel('Café District · Demo','<h2>Company</h2>'+btn('How to play','welcome()','wide soft')+btn(mix.muted?'Enable sound':'Mute sound','toggleSound()','wide soft')+'<label>Volume<input type=range min=1 max=100 value="'+mix.volume+'" oninput="mix.volume=+this.value;mix.muted=!mix.muted;toggleSoundLevel()" onchange="cue(\'sale2\',true)"></label>'+'<h3>Next chapters</h3>'+soon('Roastery & sourcing')+soon('Head office & managers')+soon('Franchising')+btn('Restart café demo','restart()','wide')+'<small>Unofficial Wio concept · Progress saved on this device.</small>')}
+function more(){panel('Café District · Demo','<h2>Company</h2>'+btn('How to play','welcome()','wide soft')+btn(mix.muted?'Enable sound':'Mute sound','toggleSound()','wide soft')+'<label>Volume<input type=range min=1 max=100 value="'+mix.volume+'" oninput="mix.volume=+this.value;mix.muted=!mix.muted;toggleSoundLevel()" onchange="cue(\'sale2\',true)"></label>' +btn('Real estate','estate()','wide soft')+'<h3>Next chapters</h3>'+soon('Roastery & sourcing')+soon('Head office & managers')+soon('Franchising')+btn('Restart café demo','restart()','wide')+'<small>Unofficial Wio concept · Progress saved on this device.</small>')}
 function toggleSound(){toggleSoundLevel();more()}
 function toggleSoundLevel(){mix.muted=!mix.muted;localStorage.setItem(mixKey,JSON.stringify(mix));armSound();if(bus)bus.gain.value=mix.muted?0:mix.volume/100;}
 function restart(){panel('New game','<h2>Restart this café run?</h2><p>This clears café progress on this device. Your previous Business Empire save stays separate.</p>'+cta('Restart with AED 35,000','g=fresh();save();paint();centerMap();welcome()'),'more()')}
